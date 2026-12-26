@@ -73,11 +73,7 @@ async function compressImage(file: File, maxSize = 1200, quality = 0.78): Promis
         return;
       }
       ctx.drawImage(img, 0, 0, width, height);
-      canvas.toBlob(
-        (blob) => resolve(blob ?? file),
-        "image/jpeg",
-        quality
-      );
+      canvas.toBlob((blob) => resolve(blob ?? file), "image/jpeg", quality);
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
@@ -202,7 +198,669 @@ export default function HomePage() {
       for (const file of files) {
         if (file.size <= 0) continue;
         const compressed = await compressImage(file);
-       const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-const { error: uploadError } = await supabase.storage
-  .from("listings")
-  .upload(filePath, compressed, { contentType: "image/jpeg" });
+        const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+        const { error: uploadError } = await supabase.storage
+          .from("listings")
+          .upload(filePath, compressed, { contentType: "image/jpeg" });
+        if (uploadError) throw new Error(uploadError.message);
+        const publicUrl = supabase.storage
+          .from("listings")
+          .getPublicUrl(filePath).data.publicUrl;
+        uploadedUrls.push(publicUrl);
+      }
+
+      const { error: insertError } = await supabase.from("listings").insert({
+        title: title.trim(),
+        description: description.trim() || null,
+        city,
+        category,
+        seller_name: sellerName.trim(),
+        seller_phone: sellerPhone.trim(),
+        seller_address: sellerAddress.trim(),
+        image_url: uploadedUrls[0] ?? null,
+        image_urls: uploadedUrls.length > 0 ? uploadedUrls : null,
+      });
+      if (insertError) throw new Error(insertError.message);
+
+      setTitle("");
+      setDescription("");
+      setSellerName("");
+      setSellerPhone("");
+      setSellerAddress("");
+      setFiles([]);
+      setShowCreateForm(false);
+      setTab("home");
+      await loadListings();
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Xəta");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function openChat(listing: Listing) {
+    setError(null);
+    setActiveListing(listing);
+    const { data, error: err } = await supabase
+      .from("messages")
+      .select("id, body, sender_name, created_at")
+      .eq("listing_id", listing.id)
+      .order("created_at", { ascending: true });
+    if (err) setError(err.message);
+    else setMessages(data ?? []);
+  }
+
+  async function sendMessage(e: FormEvent) {
+    e.preventDefault();
+    if (!activeListing) return;
+
+    if (!msgSender.trim() || !msgText.trim()) {
+      setError("Mesaj yazmaq üçün adınızı və mesaj mətnini daxil edin.");
+      return;
+    }
+
+    setError(null);
+    const finalName = msgPhone.trim()
+      ? `${msgSender.trim()} (${msgPhone.trim()})`
+      : msgSender.trim();
+
+    const { error: err } = await supabase.from("messages").insert({
+      listing_id: activeListing.id,
+      sender_name: finalName,
+      body: msgText.trim(),
+    });
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setMsgText("");
+    await openChat(activeListing);
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#f4f6f5] text-slate-900 pb-20">
+      <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 shadow-xs">
+        <div className="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setTab("home");
+              setShowCreateForm(false);
+            }}
+            className="flex items-center gap-2 text-left cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg">
+              🤲💚
+            </div>
+            <div>
+              <h1 className="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                Pulsuz<span className="text-emerald-600">Bazar</span>
+              </h1>
+              <p className="text-[10px] text-slate-500 mt-0.5">
+                Qiymət yoxdur — gəl apar
+              </p>
+            </div>
+          </button>
+
+          <select
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none"
+          >
+            {CITIES.map((c) => (
+              <option key={c} value={c}>
+                📍 {c}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {!showCreateForm && (
+          <div className="max-w-5xl mx-auto px-3 pb-2.5 space-y-2">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="🔍 Nə axtarırsan? (gödəkçə, kitab, ayaqqabı...)"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-emerald-500 focus:outline-none"
+            />
+            <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+              {CATEGORIES.map((c) => {
+                const active = selectedCategory === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setSelectedCategory(c)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer ${
+                      active
+                        ? "bg-emerald-600 text-white border-emerald-600"
+                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                    }`}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1 max-w-5xl w-full mx-auto px-3 py-3 space-y-3">
+        {error && (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+            {error}
+          </div>
+        )}
+
+        {showCreateForm ? (
+          <section className="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">Yeni pulsuz elan</h2>
+                <p className="text-[11px] text-slate-500">
+                  Şəkillər avtomatik sıxılır, sürətli yüklənir.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowCreateForm(false)}
+                className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 cursor-pointer"
+              >
+                Ləğv et ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateListing} className="space-y-3">
+              <input
+                type="text"
+                placeholder="Əşyanın adı (məs: Qış gödəkçəsi M ölçü) *"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                required
+              />
+              <div className="grid grid-cols-2 gap-2.5">
+                <select
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                >
+                  {CITIES.filter((c) => c !== "Hamısı").map((c) => (
+                    <option key={c} value={c}>
+                      📍 {c}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                >
+                  {CATEGORIES.filter((c) => c !== "Hamısı").map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <input
+                type="text"
+                placeholder="Görüş yeri / Ünvan (məs: Gəncə, Mərkəz) *"
+                value={sellerAddress}
+                onChange={(e) => setSellerAddress(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                required
+              />
+              <div className="grid grid-cols-2 gap-2.5">
+                <input
+                  type="text"
+                  placeholder="Adınız *"
+                  value={sellerName}
+                  onChange={(e) => setSellerName(e.target.value)}
+                  className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                  required
+                />
+                <input
+                  type="tel"
+                  placeholder="Telefon (055...) *"
+                  value={sellerPhone}
+                  onChange={(e) => setSellerPhone(e.target.value)}
+                  className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                  required
+                />
+              </div>
+              <textarea
+                placeholder="Əşyanın vəziyyəti barədə qısa məlumat..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={2}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+              />
+
+              <label className="flex items-center justify-between rounded-xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 px-3.5 py-3 text-xs font-semibold text-emerald-700 cursor-pointer">
+                <span>📷 Şəkil çək / seç (bir neçə olar)</span>
+                <span className="text-[11px] text-slate-500">
+                  {files.length > 0 ? `${files.length} şəkil` : "Seç"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) =>
+                    setFiles((prev) => [...prev, ...Array.from(e.target.files ?? [])])
+                  }
+                  className="hidden"
+                />
+              </label>
+
+              {previews.length > 0 && (
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {previews.map((src, i) => (
+                    <div
+                      key={src}
+                      className="relative w-16 h-16 shrink-0 rounded-xl overflow-hidden border border-slate-200"
+                    >
+                      <img src={src} alt="Önizləmə" className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
+                        className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold flex items-center justify-center cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-3 text-sm font-bold shadow-sm disabled:opacity-50 cursor-pointer"
+              >
+                {busy ? "Yüklənir..." : "🚀 Elanı dərc et"}
+              </button>
+            </form>
+          </section>
+        ) : (
+          <>
+            {tab === "favorites" && (
+              <div className="flex items-center justify-between px-1">
+                <h2 className="text-sm font-bold text-slate-800">
+                  ❤️ Seçilmiş elanlar ({filteredItems.length})
+                </h2>
+              </div>
+            )}
+
+            {loading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="rounded-2xl bg-white border border-slate-200 h-56 animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : filteredItems.length === 0 ? (
+              <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center space-y-2">
+                <div className="text-3xl">{tab === "favorites" ? "🤍" : "📦"}</div>
+                <p className="text-sm font-bold text-slate-900">
+                  {tab === "favorites"
+                    ? "Hələ seçilmiş elan yoxdur"
+                    : "Uyğun elan tapılmadı"}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {tab === "favorites"
+                    ? "Bəyəndiyin elanın ürək işarəsinə basıb burada saxlaya bilərsən."
+                    : "İlk pulsuz elanı sən yerləşdir!"}
+                </p>
+              </div>
+            ) : (
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {filteredItems.map((item) => {
+                  const isRevealed = !!revealedPhones[item.id];
+                  const isFav = favorites.includes(item.id);
+                  const images = getListingImages(item);
+
+                  return (
+                    <li
+                      key={item.id}
+                      className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="relative aspect-[4/3] bg-slate-100">
+                          {images.length > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => setLightbox({ images, index: 0 })}
+                              className="w-full h-full block cursor-zoom-in"
+                            >
+                              <img
+                                src={images[0]}
+                                alt={item.title ?? "Elan"}
+                                className="w-full h-full object-cover"
+                              />
+                            </button>
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-3xl bg-emerald-50/60">
+                              🎁
+                            </div>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => toggleFavorite(item.id)}
+                            aria-label="Seçilmişlərə əlavə et"
+                            className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-sm cursor-pointer"
+                          >
+                            {isFav ? "❤️" : "🤍"}
+                          </button>
+
+                          <span className="absolute bottom-1.5 left-1.5 rounded-md bg-emerald-600/90 text-white text-[10px] font-bold px-1.5 py-0.5">
+                            PULSUZ
+                          </span>
+
+                          {images.length > 1 && (
+                            <span className="absolute bottom-1.5 right-1.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold px-1.5 py-0.5">
+                              +{images.length - 1}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="p-2.5 space-y-1">
+                          <h3 className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2 leading-snug">
+                            {item.title ?? `Elan #${item.id}`}
+                          </h3>
+                          <p className="text-[11px] text-slate-500 truncate">
+                            {item.city || "Azərbaycan"} · {item.category || "Digər"}
+                          </p>
+                          {item.seller_address && (
+                            <p className="text-[10px] text-slate-400 truncate">
+                              📍 {item.seller_address}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="px-2.5 pb-2.5 space-y-1.5">
+                        {item.seller_phone &&
+                          (isRevealed ? (
+                            <a
+                              href={`tel:${item.seller_phone}`}
+                              className="block w-full text-center rounded-lg bg-slate-100 text-slate-800 py-1.5 text-[11px] font-bold"
+                            >
+                              📞 {item.seller_phone}
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setRevealedPhones((prev) => ({
+                                  ...prev,
+                                  [item.id]: true,
+                                }))
+                              }
+                              className="w-full rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 text-[11px] font-semibold cursor-pointer"
+                            >
+                              Nömrəni göstər
+                            </button>
+                          ))}
+
+                        <button
+                          onClick={() => openChat(item)}
+                          className="w-full rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-1.5 text-[11px] font-bold cursor-pointer"
+                        >
+                          💬 Mesaj yaz
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            <footer className="mt-6 pt-4 border-t border-slate-200 text-center text-[11px] text-slate-500 space-y-1">
+              <p>
+                Ehtiyacı olanlara kömək məqsədilə{" "}
+                <span className="font-bold text-emerald-700">Əli Məmmədov</span>{" "}
+                tərəfindən yaradılıb
+              </p>
+              <p>
+                Əlaqə:{" "}
+                <a href="tel:+994558202244" className="font-bold text-emerald-700">
+                  +994 55 820 22 44
+                </a>
+                {" · "}
+                <a
+                  href="https://wa.me/994558202244"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-emerald-600 underline"
+                >
+                  WhatsApp
+                </a>
+              </p>
+            </footer>
+          </>
+        )}
+      </main>
+
+      <nav className="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
+        <div className="max-w-md mx-auto grid grid-cols-3 items-center py-1.5 px-2">
+          <button
+            type="button"
+            onClick={() => {
+              setTab("home");
+              setShowCreateForm(false);
+            }}
+            className={`flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold cursor-pointer ${
+              tab === "home" && !showCreateForm ? "text-emerald-600" : "text-slate-500"
+            }`}
+          >
+            <span className="text-lg leading-none">🏠</span>
+            <span>Ana səhifə</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setShowCreateForm(true);
+            }}
+            className="flex flex-col items-center justify-center -mt-4 cursor-pointer"
+          >
+            <span className="w-12 h-12 rounded-full bg-emerald-600 text-white shadow-md flex items-center justify-center text-2xl font-bold border-4 border-white">
+              +
+            </span>
+            <span className="text-[10px] font-bold text-emerald-700 mt-0.5">Elan ver</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setTab("favorites");
+              setShowCreateForm(false);
+            }}
+            className={`flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold cursor-pointer ${
+              tab === "favorites" && !showCreateForm ? "text-emerald-600" : "text-slate-500"
+            }`}
+          >
+            <span className="text-lg leading-none">
+              {tab === "favorites" ? "❤️" : "🤍"}
+            </span>
+            <span>Seçilmişlər</span>
+          </button>
+        </div>
+      </nav>
+
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-950/95 flex items-center justify-center p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            className="absolute top-4 right-4 rounded-xl bg-white/15 text-white px-3 py-1.5 text-xs font-bold cursor-pointer"
+          >
+            Bağla ✕
+          </button>
+
+          {lightbox.images.length > 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightbox((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                      }
+                    : null
+                );
+              }}
+              className="absolute left-3 rounded-full bg-white/15 text-white w-10 h-10 text-xl font-bold cursor-pointer"
+            >
+              ‹
+            </button>
+          )}
+
+          <img
+            src={lightbox.images[lightbox.index]}
+            alt="Böyüdülmüş şəkil"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain"
+          />
+
+          {lightbox.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox((prev) =>
+                    prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+                  );
+                }}
+                className="absolute right-3 rounded-full bg-white/15 text-white w-10 h-10 text-xl font-bold cursor-pointer"
+              >
+                ›
+              </button>
+              <div className="absolute bottom-5 rounded-full bg-black/60 text-white text-xs font-semibold px-3 py-1">
+                {lightbox.index + 1} / {lightbox.images.length}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {activeListing && (
+        <div className="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-4">
+          <section className="w-full max-w-lg rounded-t-2xl sm:rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 bg-emerald-600 text-white">
+              <div className="min-w-0">
+                <h2 className="font-bold text-sm truncate">{activeListing.title}</h2>
+                <p className="text-[11px] text-emerald-100">
+                  {activeListing.seller_name || "Satıcı"} · {activeListing.city || "Azərbaycan"}
+                </p>
+              </div>
+              <button
+                onClick={() => setActiveListing(null)}
+                className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold cursor-pointer"
+              >
+                Bağla ✕
+              </button>
+            </div>
+
+            {activeListing.seller_phone && (
+              <div className="grid grid-cols-2 gap-2 px-4 pt-3">
+                <a
+                  href={`tel:${activeListing.seller_phone}`}
+                  className="text-center rounded-xl bg-slate-100 text-slate-800 py-2 text-xs font-bold"
+                >
+                  📞 Zəng et
+                </a>
+                <a
+                  href={`https://wa.me/${formatWaNumber(activeListing.seller_phone)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 py-2 text-xs font-bold"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            )}
+
+            <div className="p-4 space-y-3 overflow-y-auto flex-1">
+              <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+                {messages.length === 0 ? (
+                  <p className="text-xs text-slate-500 text-center py-4">
+                    Hələ mesaj yoxdur. Aşağıdakı hazır mesajlardan birini seçə bilərsən.
+                  </p>
+                ) : (
+                  messages.map((m) => (
+                    <div
+                      key={m.id}
+                      className="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-sm"
+                    >
+                      <div className="text-xs font-bold text-emerald-700">
+                        {m.sender_name ?? "İstifadəçi"}
+                      </div>
+                      <div className="text-slate-800 mt-0.5">{m.body}</div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="flex gap-1.5 overflow-x-auto pb-1">
+                {QUICK_MESSAGES.map((qm) => (
+                  <button
+                    key={qm}
+                    type="button"
+                    onClick={() => setMsgText(qm)}
+                    className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 px-2.5 py-1 text-[11px] font-medium cursor-pointer"
+                  >
+                    {qm}
+                  </button>
+                ))}
+              </div>
+
+              <form onSubmit={sendMessage} className="space-y-2 pt-2 border-t border-slate-100">
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    value={msgSender}
+                    onChange={(e) => setMsgSender(e.target.value)}
+                    placeholder="Adınız *"
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    required
+                  />
+                  <input
+                    value={msgPhone}
+                    onChange={(e) => setMsgPhone(e.target.value)}
+                    placeholder="Telefon (opsional)"
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    value={msgText}
+                    onChange={(e) => setMsgText(e.target.value)}
+                    placeholder="Mesaj yaz..."
+                    className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    required
+                  />
+                  <button className="rounded-xl bg-emerald-600 text-white px-4 py-2 text-sm font-semibold cursor-pointer">
+                    Göndər
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
