@@ -10,6 +10,7 @@ type Listing = {
   category?: string | null;
   city?: string | null;
   image_url?: string | null;
+  image_urls?: string[] | null;
   seller_name?: string | null;
   seller_phone?: string | null;
   seller_address?: string | null;
@@ -41,6 +42,13 @@ function categoryBadgeStyle(cat?: string | null) {
   }
 }
 
+function getListingImages(item: Listing): string[] {
+  if (Array.isArray(item.image_urls) && item.image_urls.length > 0) {
+    return item.image_urls;
+  }
+  return item.image_url ? [item.image_url] : [];
+}
+
 export default function HomePage() {
   const [items, setItems] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,13 +65,15 @@ export default function HomePage() {
   const [sellerName, setSellerName] = useState("");
   const [sellerPhone, setSellerPhone] = useState("");
   const [sellerAddress, setSellerAddress] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
 
   const [activeListing, setActiveListing] = useState<Listing | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [msgSender, setMsgSender] = useState("");
   const [msgPhone, setMsgPhone] = useState("");
   const [msgText, setMsgText] = useState("");
+
+  const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
 
   const [revealedPhones, setRevealedPhones] = useState<Record<string, boolean>>({});
   const [error, setError] = useState<string | null>(null);
@@ -120,15 +130,18 @@ export default function HomePage() {
 
     setBusy(true);
     try {
-      let imageUrl: string | null = null;
-      if (file && file.size > 0) {
+      const uploadedUrls: string[] = [];
+
+      for (const file of files) {
+        if (file.size <= 0) continue;
         const ext = (file.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
         const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext || "jpg"}`;
         const { error: uploadError } = await supabase.storage
           .from("listings")
           .upload(filePath, file, { contentType: file.type || "image/jpeg" });
         if (uploadError) throw new Error(uploadError.message);
-        imageUrl = supabase.storage.from("listings").getPublicUrl(filePath).data.publicUrl;
+        const publicUrl = supabase.storage.from("listings").getPublicUrl(filePath).data.publicUrl;
+        uploadedUrls.push(publicUrl);
       }
 
       const { error: insertError } = await supabase.from("listings").insert({
@@ -139,7 +152,8 @@ export default function HomePage() {
         seller_name: sellerName.trim(),
         seller_phone: sellerPhone.trim(),
         seller_address: sellerAddress.trim(),
-        image_url: imageUrl,
+        image_url: uploadedUrls[0] ?? null,
+        image_urls: uploadedUrls.length > 0 ? uploadedUrls : null,
       });
       if (insertError) throw new Error(insertError.message);
 
@@ -148,7 +162,7 @@ export default function HomePage() {
       setSellerName("");
       setSellerPhone("");
       setSellerAddress("");
-      setFile(null);
+      setFiles([]);
       setShowCreateForm(false);
       await loadListings();
     } catch (err: unknown) {
@@ -306,14 +320,15 @@ export default function HomePage() {
                 className="sm:col-span-2 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
               />
               <label className="sm:col-span-2 flex items-center justify-between rounded-xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 px-4 py-3 text-sm font-medium text-emerald-700 cursor-pointer hover:bg-emerald-50">
-                <span>📷 Şəkil əlavə et</span>
-                <span className="text-xs text-slate-600 truncate max-w-[240px]">
-                  {file ? file.name : "Fayl seçilməyib"}
+                <span>📷 Şəkil əlavə et (birdən çox seçə bilərsən)</span>
+                <span className="text-xs text-slate-600 truncate max-w-[200px]">
+                  {files.length > 0 ? `${files.length} şəkil seçildi` : "Fayl seçilməyib"}
                 </span>
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                  multiple
+                  onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
                   className="hidden"
                 />
               </label>
@@ -389,6 +404,8 @@ export default function HomePage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredItems.map((item) => {
               const isRevealed = !!revealedPhones[item.id];
+              const images = getListingImages(item);
+
               return (
                 <li
                   key={item.id}
@@ -423,12 +440,23 @@ export default function HomePage() {
                         )}
                       </div>
 
-                      {item.image_url ? (
-                        <img
-                          src={item.image_url}
-                          alt={item.title ?? "Elan şəkli"}
-                          className="w-20 h-20 shrink-0 rounded-xl object-cover border border-slate-100 bg-slate-50"
-                        />
+                      {images.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => setLightbox({ images, index: 0 })}
+                          className="relative w-20 h-20 shrink-0 rounded-xl overflow-hidden border border-slate-100 bg-slate-50 cursor-zoom-in"
+                        >
+                          <img
+                            src={images[0]}
+                            alt={item.title ?? "Elan şəkli"}
+                            className="w-full h-full object-cover"
+                          />
+                          {images.length > 1 && (
+                            <span className="absolute bottom-1 right-1 rounded-md bg-slate-900/75 text-white text-[10px] font-bold px-1.5 py-0.5">
+                              +{images.length - 1}
+                            </span>
+                          )}
+                        </button>
                       ) : (
                         <div className="w-20 h-20 shrink-0 rounded-xl border border-slate-100 bg-emerald-50/50 flex items-center justify-center text-2xl">
                           🎁
@@ -503,6 +531,68 @@ export default function HomePage() {
           </a>
         </p>
       </footer>
+
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-950/90 flex items-center justify-center p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            className="absolute top-4 right-4 rounded-xl bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 text-sm font-bold cursor-pointer"
+          >
+            Bağla ✕
+          </button>
+
+          {lightbox.images.length > 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightbox((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                      }
+                    : null
+                );
+              }}
+              className="absolute left-3 sm:left-6 rounded-full bg-white/15 hover:bg-white/25 text-white w-10 h-10 text-xl font-bold cursor-pointer"
+            >
+              ‹
+            </button>
+          )}
+
+          <img
+            src={lightbox.images[lightbox.index]}
+            alt="Böyüdülmüş şəkil"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
+          />
+
+          {lightbox.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightbox((prev) =>
+                    prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+                  );
+                }}
+                className="absolute right-3 sm:right-6 rounded-full bg-white/15 hover:bg-white/25 text-white w-10 h-10 text-xl font-bold cursor-pointer"
+              >
+                ›
+              </button>
+              <div className="absolute bottom-4 rounded-full bg-black/60 text-white text-xs font-semibold px-3 py-1">
+                {lightbox.index + 1} / {lightbox.images.length}
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {activeListing && (
         <div className="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4">
