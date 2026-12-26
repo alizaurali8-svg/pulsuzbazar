@@ -30,6 +30,8 @@ type Message = {
   created_at?: string;
 };
 
+type MessageSummary = Pick<Message, "id" | "listing_id" | "is_read" | "created_at">;
+
 type UserProfile = {
   name: string;
   phone: string;
@@ -205,7 +207,7 @@ async function compressImage(file: File, maxSize = 1200, quality = 0.78): Promis
 
 export default function HomePage() {
   const [items, setItems] = useState<Listing[]>([]);
-  const [allMessages, setAllMessages] = useState<Message[]>([]);
+  const [allMessages, setAllMessages] = useState<MessageSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -300,7 +302,7 @@ export default function HomePage() {
     const { data } = await supabase
       .from("messages")
       .select("id, listing_id, is_read, created_at");
-    setAllMessages(data ?? []);
+    setAllMessages((data ?? []) as MessageSummary[]);
   }
 
   async function loadListings() {
@@ -614,7 +616,7 @@ export default function HomePage() {
       setError(err.message);
       return;
     }
-    setMessages(data ?? []);
+    setMessages((data ?? []) as Message[]);
 
     if (listing.owner_key && listing.owner_key === ownerKey) {
       await supabase
