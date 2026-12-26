@@ -48,7 +48,7 @@ type UserProfile = {
   showAddressPublicly: boolean;
 };
 
-const ADMIN_PIN = process.env.NEXT_PUBLIC_ADMIN_PIN || "1234";
+const ADMIN_PIN = process.env.NEXT_PUBLIC_ADMIN_PIN || "25032005";
 
 const CITIES = ["Hamısı", "Gəncə", "Bakı", "Sumqayıt", "Şəki", "Lənkəran", "Digər"];
 const CATEGORIES = [
