@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
@@ -72,10 +72,12 @@ export default function HomePage() {
   async function loadListings() {
     setLoading(true);
     try {
-      const res = await fetch("/api/listings", { cache: "no-store" });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error || "Elanlar yüklənmədi");
-      setItems(json.data || []);
+      const { data, error: err } = await supabase
+        .from("listings")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (err) throw new Error(err.message);
+      setItems(data ?? []);
     } finally {
       setLoading(false);
     }
@@ -118,19 +120,28 @@ export default function HomePage() {
 
     setBusy(true);
     try {
-      const fd = new FormData();
-      fd.append("title", title.trim());
-      fd.append("description", description.trim());
-      fd.append("city", city);
-      fd.append("category", category);
-      fd.append("seller_name", sellerName.trim());
-      fd.append("seller_phone", sellerPhone.trim());
-      fd.append("seller_address", sellerAddress.trim());
-      if (file) fd.append("image", file);
+      let imageUrl: string | null = null;
+      if (file && file.size > 0) {
+        const ext = (file.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+        const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext || "jpg"}`;
+        const { error: uploadError } = await supabase.storage
+          .from("listings")
+          .upload(filePath, file, { contentType: file.type || "image/jpeg" });
+        if (uploadError) throw new Error(uploadError.message);
+        imageUrl = supabase.storage.from("listings").getPublicUrl(filePath).data.publicUrl;
+      }
 
-      const res = await fetch("/api/listings", { method: "POST", body: fd });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error || "Elan paylaşılmadı");
+      const { error: insertError } = await supabase.from("listings").insert({
+        title: title.trim(),
+        description: description.trim() || null,
+        city,
+        category,
+        seller_name: sellerName.trim(),
+        seller_phone: sellerPhone.trim(),
+        seller_address: sellerAddress.trim(),
+        image_url: imageUrl,
+      });
+      if (insertError) throw new Error(insertError.message);
 
       setTitle("");
       setDescription("");
@@ -188,7 +199,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f5f7f6] text-slate-900">
-      {/* Üst panel (Header) */}
       <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 shadow-xs">
         <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -224,7 +234,6 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Yeni elan formu (yalnız "+ Yeni Elan" düyməsinə basanda açılır) */}
         {showCreateForm && (
           <section className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
             <div className="mb-4">
@@ -321,7 +330,6 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* Axtarış və Filtrlər */}
         <section className="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-xs grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input
             type="search"
@@ -354,7 +362,6 @@ export default function HomePage() {
           </select>
         </section>
 
-        {/* Elan kartları */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -473,7 +480,6 @@ export default function HomePage() {
         )}
       </main>
 
-      {/* Alt hissə (Footer) */}
       <footer className="bg-white border-t border-slate-200 mt-10 py-6 px-4 text-center text-xs sm:text-sm text-slate-600 space-y-2">
         <p>
           Bu platforma ehtiyacı olanlara kömək məqsədilə{" "}
@@ -498,7 +504,6 @@ export default function HomePage() {
         </p>
       </footer>
 
-      {/* Mesajlaşma modalı */}
       {activeListing && (
         <div className="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4">
           <section className="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
