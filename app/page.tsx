@@ -494,7 +494,7 @@ export default function HomePage() {
 
                         <div className="p-2.5 space-y-1">
                           <h3 className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2 leading-snug">
-                            {item.title ?? `Elan #${item.id}`} </h3> <p className="text-[11px] text-slate-500 truncate"> {item.city \vert{}\vert{} "Azərbaycan"} · {item.category \vert{}\vert{} "Digər"} </p> {item.seller_address && ( <p className="text-[10px] text-slate-400 truncate"> 📍 {item.seller_address} </p> )} </div> </div>  <div className="px-2.5 pb-2.5 space-y-1.5"> {item.seller_phone && (isRevealed ? ( <a href={`tel:${item.seller_phone}`}
+                            {item.title ?? `Elan #${item.id}`} </h3> <p className="text-[11px] text-slate-500 truncate"> {item.city || "Azərbaycan"} · {item.category \vert{}\vert{} "Digər"} </p> {item.seller_address && ( <p className="text-[10px] text-slate-400 truncate"> 📍 {item.seller_address} </p> )} </div> </div>  <div className="px-2.5 pb-2.5 space-y-1.5"> {item.seller_phone && (isRevealed ? ( <a href={`tel:${item.seller_phone}`}
                               className="block w-full text-center rounded-lg bg-slate-100 text-slate-800 py-1.5 text-[11px] font-bold"
                             >
                               📞 {item.seller_phone}
