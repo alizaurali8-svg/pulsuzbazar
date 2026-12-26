@@ -78,17 +78,18 @@ const DEFAULT_PROFILE: UserProfile = {
 
 function PulsuzBazarLogo() {
   return (
-    <div className="flex items-center gap-2.5">
-      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center shadow-sm shrink-0">
-        <svg viewBox="0 0 32 32" className="w-6 h-6 text-white" fill="none" aria-hidden="true">
-          <path
-            d="M16 27.5C16 27.5 5 20.6 5 12.6C5 9.1 7.7 6.5 11 6.5C13.2 6.5 15.1 7.6 16 9.3C16.9 7.6 18.8 6.5 21 6.5C24.3 6.5 27 9.1 27 12.6C27 20.6 16 27.5 16 27.5Z"
-            fill="currentColor"
-            fillOpacity="0.22"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
+   <div className="relative min-h-screen flex flex-col bg-[#f3f8f6] text-slate-900 pb-20 overflow-x-clip">
+  <div
+    aria-hidden="true"
+    className="pointer-events-none fixed inset-0 -z-10"
+    style={{
+      backgroundImage: [
+        "radial-gradient(900px 420px at 10% -5%, rgba(16, 185, 129, 0.16), transparent 65%)",
+        "radial-gradient(760px 380px at 92% 8%, rgba(20, 184, 166, 0.14), transparent 62%)",
+        "radial-gradient(640px 420px at 50% 100%, rgba(5, 150, 105, 0.08), transparent 70%)",
+      ].join(", "),
+    }}
+  />
           <path
             d="M9.5 17.5L14 21.5L23 12.5"
             stroke="currentColor"
