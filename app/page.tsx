@@ -3,12 +3,15 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
 
+type ListingStatus = "active" | "reserved" | "given";
+
 type Listing = {
   id: string;
   title?: string;
   description?: string | null;
   category?: string | null;
   city?: string | null;
+  status?: ListingStatus | string | null;
   image_url?: string | null;
   image_urls?: string[] | null;
   seller_name?: string | null;
@@ -20,8 +23,10 @@ type Listing = {
 
 type Message = {
   id: string;
+  listing_id?: string;
   body: string;
   sender_name?: string | null;
+  is_read?: boolean | null;
   created_at?: string;
 };
 
@@ -52,6 +57,13 @@ const QUICK_MESSAGES = [
   "Bu gün gəlib götürə bilərəm.",
   "Ünvanı dəqiqləşdirə bilərik?",
 ];
+const REPORT_REASONS = [
+  "Pul tələb edir (pulsuz deyil)",
+  "Spam / saxta elan",
+  "Artıq verilib",
+  "Uyğunsuz şəkil və ya mətn",
+];
+const PAGE_SIZE = 16;
 
 const DEFAULT_PROFILE: UserProfile = {
   name: "",
@@ -130,6 +142,16 @@ function AvatarBadge({
   );
 }
 
+function statusBadge(status?: string | null) {
+  if (status === "reserved") {
+    return { text: "REZERV", cls: "bg-amber-500/95 text-white" };
+  }
+  if (status === "given") {
+    return { text: "VERİLDİ", cls: "bg-slate-700/95 text-white" };
+  }
+  return { text: "PULSUZ", cls: "bg-emerald-600/90 text-white" };
+}
+
 function getListingImages(item: Listing): string[] {
   if (Array.isArray(item.image_urls) && item.image_urls.length > 0) {
     return item.image_urls;
@@ -183,13 +205,16 @@ async function compressImage(file: File, maxSize = 1200, quality = 0.78): Promis
 
 export default function HomePage() {
   const [items, setItems] = useState<Listing[]>([]);
+  const [allMessages, setAllMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const [tab, setTab] = useState<"home" | "favorites" | "profile">("home");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [ownerKey, setOwnerKey] = useState("");
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [profileSavedNote, setProfileSavedNote] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("Hamısı");
@@ -197,6 +222,7 @@ export default function HomePage() {
   const [onlyWithAddress, setOnlyWithAddress] = useState(false);
 
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [city, setCity] = useState("Gəncə");
@@ -215,16 +241,25 @@ export default function HomePage() {
     listings: Listing[];
   } | null>(null);
 
+  const [reportTarget, setReportTarget] = useState<Listing | null>(null);
+  const [reportReason, setReportReason] = useState(REPORT_REASONS[0]);
+
   const [activeListing, setActiveListing] = useState<Listing | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [msgSender, setMsgSender] = useState("");
   const [msgPhone, setMsgPhone] = useState("");
   const [msgText, setMsgText] = useState("");
+  const [lastSentWaUrl, setLastSentWaUrl] = useState<string | null>(null);
 
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
   const [revealedPhones, setRevealedPhones] = useState<Record<string, boolean>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  function showToast(text: string) {
+    setToast(text);
+    setTimeout(() => setToast(null), 2600);
+  }
 
   useEffect(() => {
     try {
@@ -260,6 +295,64 @@ export default function HomePage() {
       urls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, [files]);
+
+  async function loadMessagesSummary() {
+    const { data } = await supabase
+      .from("messages")
+      .select("id, listing_id, is_read, created_at");
+    setAllMessages(data ?? []);
+  }
+
+  async function loadListings() {
+    setLoading(true);
+    try {
+      const { data, error: err } = await supabase
+        .from("listings")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (err) throw new Error(err.message);
+      const list = data ?? [];
+      setItems(list);
+      await loadMessagesSummary();
+
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get("elan");
+        if (targetId) {
+          const found = list.find((x) => String(x.id) === String(targetId));
+          if (found) {
+            setActiveListing(found);
+          }
+        }
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadListings().catch((e: unknown) => setError(e instanceof Error ? e.message : "Xəta"));
+  }, []);
+
+  const myListings = useMemo(() => {
+    if (!ownerKey) return [];
+    return items.filter((item) => item.owner_key === ownerKey);
+  }, [items, ownerKey]);
+
+  const unreadByListing = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const m of allMessages) {
+      if (!m.listing_id) continue;
+      if (m.is_read === false || m.is_read === null || m.is_read === undefined) {
+        map[m.listing_id] = (map[m.listing_id] || 0) + 1;
+      }
+    }
+    return map;
+  }, [allMessages]);
+
+  const myUnreadCount = useMemo(() => {
+    return myListings.reduce((sum, l) => sum + (unreadByListing[l.id] || 0), 0);
+  }, [myListings, unreadByListing]);
 
   function saveProfile(e: FormEvent) {
     e.preventDefault();
@@ -321,50 +414,50 @@ export default function HomePage() {
     });
   }
 
-  async function loadListings() {
-    setLoading(true);
-    try {
-      const { data, error: err } = await supabase
-        .from("listings")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (err) throw new Error(err.message);
-      setItems(data ?? []);
-    } finally {
-      setLoading(false);
-    }
+  function startCreate() {
+    setEditingId(null);
+    setTitle("");
+    setDescription("");
+    setCity(profile.city || "Gəncə");
+    setCategory("Paltar");
+    setSellerName(profile.name);
+    setSellerPhone(profile.phone);
+    setSellerAddress(profile.address);
+    setFiles([]);
+    setError(null);
+    setShowCreateForm(true);
   }
 
-  useEffect(() => {
-    loadListings().catch((e: unknown) => setError(e instanceof Error ? e.message : "Xəta"));
-  }, []);
+  function startEdit(item: Listing) {
+    setEditingId(item.id);
+    setTitle(item.title || "");
+    setDescription(item.description || "");
+    setCity(item.city || "Gəncə");
+    setCategory(item.category || "Paltar");
+    setSellerName(item.seller_name || "");
+    setSellerPhone(item.seller_phone || "");
+    setSellerAddress(item.seller_address || "");
+    setFiles([]);
+    setError(null);
+    setShowCreateForm(true);
+  }
 
-  const myListings = useMemo(() => {
-    if (!ownerKey) return [];
-    return items.filter((item) => item.owner_key === ownerKey);
-  }, [items, ownerKey]);
-
-  const filteredItems = useMemo(() => {
-    return items.filter((item) => {
-      if (tab === "favorites" && !favorites.includes(item.id)) return false;
-      if (onlyWithAddress && !item.seller_address) return false;
-      const matchesCat =
-        selectedCategory === "Hamısı" || (item.category || "Digər") === selectedCategory;
-      const matchesCity =
-        selectedCity === "Hamısı" ||
-        String(item.city || item.seller_address || "")
-          .toLowerCase()
-          .includes(selectedCity.toLowerCase());
-      const q = search.trim().toLowerCase();
-      const matchesQuery =
-        !q ||
-        String(item.title || "").toLowerCase().includes(q) ||
-        String(item.description || "").toLowerCase().includes(q) ||
-        String(item.seller_address || "").toLowerCase().includes(q) ||
-        String(item.seller_name || "").toLowerCase().includes(q);
-      return matchesCat && matchesCity && matchesQuery;
-    });
-  }, [items, tab, favorites, onlyWithAddress, search, selectedCity, selectedCategory]);
+  async function handleStatusChange(id: string, status: ListingStatus) {
+    setError(null);
+    const { error: err } = await supabase.from("listings").update({ status }).eq("id", id);
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setItems((prev) => prev.map((x) => (x.id === id ? { ...x, status } : x)));
+    showToast(
+      status === "given"
+        ? "Elan 'Verildi' kimi işarələndi."
+        : status === "reserved"
+        ? "Elan 'Rezerv' edildi."
+        : "Elan yenidən aktivdir."
+    );
+  }
 
   async function handleDeleteMyListing(id: string) {
     setError(null);
@@ -374,6 +467,44 @@ export default function HomePage() {
       return;
     }
     setItems((prev) => prev.filter((x) => x.id !== id));
+    showToast("Elan silindi.");
+  }
+
+  async function handleShareListing(item: Listing) {
+    const base =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://pulsuzbazar-az.vercel.app";
+    const url = `${base}/?elan=${item.id}`;
+    const text = `PulsuzBazar: ${item.title || "Pulsuz elan"} (${item.city || "Azərbaycan"})`;
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({ title: text, text, url });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Elanın linki kopyalandı!");
+    } catch {
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank");
+    }
+  }
+
+  async function submitReport(e: FormEvent) {
+    e.preventDefault();
+    if (!reportTarget) return;
+    setError(null);
+    const { error: err } = await supabase.from("reports").insert({
+      listing_id: String(reportTarget.id),
+      reason: reportReason,
+    });
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setReportTarget(null);
+    showToast("Şikayətiniz göndərildi. Təşəkkürlər!");
   }
 
   async function handleCreateListing(e: FormEvent) {
@@ -401,20 +532,45 @@ export default function HomePage() {
         uploadedUrls.push(publicUrl);
       }
 
-      const { error: insertError } = await supabase.from("listings").insert({
-        title: title.trim(),
-        description: description.trim() || null,
-        city,
-        category,
-        seller_name: sellerName.trim(),
-        seller_phone: sellerPhone.trim(),
-        seller_address: sellerAddress.trim(),
-        owner_key: ownerKey || null,
-        image_url: uploadedUrls[0] ?? null,
-        image_urls: uploadedUrls.length > 0 ? uploadedUrls : null,
-      });
-      if (insertError) throw new Error(insertError.message);
+      if (editingId) {
+        const updateData: Record<string, unknown> = {
+          title: title.trim(),
+          description: description.trim() || null,
+          city,
+          category,
+          seller_name: sellerName.trim(),
+          seller_phone: sellerPhone.trim(),
+          seller_address: sellerAddress.trim(),
+        };
+        if (uploadedUrls.length > 0) {
+          updateData.image_url = uploadedUrls[0];
+          updateData.image_urls = uploadedUrls;
+        }
+        const { error: updateErr } = await supabase
+          .from("listings")
+          .update(updateData)
+          .eq("id", editingId);
+        if (updateErr) throw new Error(updateErr.message);
+        showToast("Elan yeniləndi!");
+      } else {
+        const { error: insertError } = await supabase.from("listings").insert({
+          title: title.trim(),
+          description: description.trim() || null,
+          city,
+          category,
+          status: "active",
+          seller_name: sellerName.trim(),
+          seller_phone: sellerPhone.trim(),
+          seller_address: sellerAddress.trim(),
+          owner_key: ownerKey || null,
+          image_url: uploadedUrls[0] ?? null,
+          image_urls: uploadedUrls.length > 0 ? uploadedUrls : null,
+        });
+        if (insertError) throw new Error(insertError.message);
+        showToast("Elan dərc olundu!");
+      }
 
+      setEditingId(null);
       setTitle("");
       setDescription("");
       setFiles([]);
@@ -446,14 +602,28 @@ export default function HomePage() {
 
   async function openChat(listing: Listing) {
     setError(null);
+    setLastSentWaUrl(null);
     setActiveListing(listing);
+
     const { data, error: err } = await supabase
       .from("messages")
-      .select("id, body, sender_name, created_at")
+      .select("id, listing_id, body, sender_name, is_read, created_at")
       .eq("listing_id", listing.id)
       .order("created_at", { ascending: true });
-    if (err) setError(err.message);
-    else setMessages(data ?? []);
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setMessages(data ?? []);
+
+    if (listing.owner_key && listing.owner_key === ownerKey) {
+      await supabase
+        .from("messages")
+        .update({ is_read: true })
+        .eq("listing_id", listing.id)
+        .or("is_read.is.null,is_read.eq.false");
+      await loadMessagesSummary();
+    }
   }
 
   async function sendMessage(e: FormEvent) {
@@ -466,6 +636,7 @@ export default function HomePage() {
     }
 
     setError(null);
+    const cleanText = msgText.trim();
     const finalName = msgPhone.trim()
       ? `${msgSender.trim()} (${msgPhone.trim()})`
       : msgSender.trim();
@@ -473,18 +644,58 @@ export default function HomePage() {
     const { error: err } = await supabase.from("messages").insert({
       listing_id: activeListing.id,
       sender_name: finalName,
-      body: msgText.trim(),
+      body: cleanText,
+      is_read: false,
     });
     if (err) {
       setError(err.message);
       return;
     }
+
+    const waNum = formatWaNumber(activeListing.seller_phone);
+    if (waNum) {
+      const waText = `Salam, PulsuzBazar-da "${activeListing.title || "elan"}" üçün mesaj yazdım: ${cleanText}`;
+      setLastSentWaUrl(`https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`);
+    }
+
     setMsgText("");
+    showToast("Mesaj göndərildi!");
     await openChat(activeListing);
+    await loadMessagesSummary();
   }
+
+  const filteredItems = useMemo(() => {
+    return items.filter((item) => {
+      if (tab === "favorites" && !favorites.includes(item.id)) return false;
+      if (onlyWithAddress && !item.seller_address) return false;
+      const matchesCat =
+        selectedCategory === "Hamısı" || (item.category || "Digər") === selectedCategory;
+      const matchesCity =
+        selectedCity === "Hamısı" ||
+        String(item.city || item.seller_address || "")
+          .toLowerCase()
+          .includes(selectedCity.toLowerCase());
+      const q = search.trim().toLowerCase();
+      const matchesQuery =
+        !q ||
+        String(item.title || "").toLowerCase().includes(q) ||
+        String(item.description || "").toLowerCase().includes(q) ||
+        String(item.seller_address || "").toLowerCase().includes(q) ||
+        String(item.seller_name || "").toLowerCase().includes(q);
+      return matchesCat && matchesCity && matchesQuery;
+    });
+  }, [items, tab, favorites, onlyWithAddress, search, selectedCity, selectedCategory]);
+
+  const visibleItems = filteredItems.slice(0, visibleCount);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f4f6f5] text-slate-900 pb-20">
+      {toast && (
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-semibold shadow-lg">
+          {toast}
+        </div>
+      )}
+
       <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 shadow-xs">
         <div className="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
           <button
@@ -501,7 +712,10 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <select
               value={selectedCity}
-              onChange={(e) => setSelectedCity(e.target.value)}
+              onChange={(e) => {
+                setSelectedCity(e.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
               className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none"
             >
               {CITIES.map((c) => (
@@ -516,7 +730,7 @@ export default function HomePage() {
                 setTab("profile");
                 setShowCreateForm(false);
               }}
-              className="cursor-pointer"
+              className="relative cursor-pointer"
               title="Profilim"
             >
               <AvatarBadge
@@ -524,6 +738,11 @@ export default function HomePage() {
                 avatarPreset={profile.avatarPreset}
                 size="sm"
               />
+              {myUnreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-extrabold flex items-center justify-center px-1">
+                  {myUnreadCount}
+                </span>
+              )}
             </button>
           </div>
         </div>
@@ -533,7 +752,10 @@ export default function HomePage() {
             <input
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
               placeholder="🔍 Nə axtarırsan? (gödəkçə, kitab, ayaqqabı...)"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-emerald-500 focus:outline-none"
             />
@@ -544,7 +766,10 @@ export default function HomePage() {
                   <button
                     key={c}
                     type="button"
-                    onClick={() => setSelectedCategory(c)}
+                    onClick={() => {
+                      setSelectedCategory(c);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
                     className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer ${
                       active
                         ? "bg-emerald-600 text-white border-emerald-600"
@@ -582,14 +807,21 @@ export default function HomePage() {
           <section className="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900">Yeni pulsuz elan</h2>
+                <h2 className="text-base font-bold text-slate-900">
+                  {editingId ? "Elana düzəliş et" : "Yeni pulsuz elan"}
+                </h2>
                 <p className="text-[11px] text-slate-500">
-                  Profil məlumatların avtomatik doldurulur.
+                  {editingId
+                    ? "Dəyişikliklər dərhal yadda saxlanacaq."
+                    : "Profil məlumatların avtomatik doldurulur."}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setShowCreateForm(false)}
+                onClick={() => {
+                  setShowCreateForm(false);
+                  setEditingId(null);
+                }}
                 className="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 cursor-pointer"
               >
                 Ləğv et ✕
@@ -664,7 +896,11 @@ export default function HomePage() {
               />
 
               <label className="flex items-center justify-between rounded-xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 px-3.5 py-3 text-xs font-semibold text-emerald-700 cursor-pointer">
-                <span>📷 Şəkil çək / seç (bir neçə olar)</span>
+                <span>
+                  {editingId
+                    ? "📷 Yeni şəkil yüklə (köhnəni dəyişmək üçün)"
+                    : "📷 Şəkil çək / seç (bir neçə olar)"}
+                </span>
                 <span className="text-[11px] text-slate-500">
                   {files.length > 0 ? `${files.length} şəkil` : "Seç"}
                 </span>
@@ -704,7 +940,11 @@ export default function HomePage() {
                 disabled={busy}
                 className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-3 text-sm font-bold shadow-sm disabled:opacity-50 cursor-pointer"
               >
-                {busy ? "Yüklənir..." : "🚀 Elanı dərc et"}
+                {busy
+                  ? "Yüklənir..."
+                  : editingId
+                  ? "💾 Dəyişiklikləri yadda saxla"
+                  : "🚀 Elanı dərc et"}
               </button>
             </form>
           </section>
@@ -725,13 +965,18 @@ export default function HomePage() {
                     📍 {profile.city || "Gəncə"}
                     {profile.address ? ` · ${profile.address}` : ""}
                   </p>
-                  <div className="flex gap-2 mt-1.5 text-[11px] font-semibold">
+                  <div className="flex flex-wrap gap-1.5 mt-1.5 text-[11px] font-semibold">
                     <span className="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5">
                       {myListings.length} elanım
                     </span>
                     <span className="rounded-full bg-slate-100 text-slate-700 px-2.5 py-0.5">
                       {favorites.length} seçilmiş
                     </span>
+                    {myUnreadCount > 0 && (
+                      <span className="rounded-full bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5">
+                        {myUnreadCount} yeni mesaj
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -841,7 +1086,7 @@ export default function HomePage() {
                 </h3>
                 <button
                   type="button"
-                  onClick={() => setShowCreateForm(true)}
+                  onClick={startCreate}
                   className="text-xs font-bold text-emerald-700 cursor-pointer"
                 >
                   + Yeni elan
@@ -852,27 +1097,84 @@ export default function HomePage() {
                   Bu cihazdan hələ elan paylaşmamısan.
                 </p>
               ) : (
-                <div className="space-y-2">
-                  {myListings.map((l) => (
-                    <div
-                      key={l.id}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 truncate">{l.title}</p>
-                        <p className="text-[11px] text-slate-500 truncate">
-                          {l.city || "Azərbaycan"} · {l.seller_address || "Ünvan yoxdur"}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteMyListing(l.id)}
-                        className="shrink-0 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 text-[11px] font-bold cursor-pointer"
+                <div className="space-y-2.5">
+                  {myListings.map((l) => {
+                    const unread = unreadByListing[l.id] || 0;
+                    return (
+                      <div
+                        key={l.id}
+                        className="rounded-xl border border-slate-200 p-3 space-y-2"
                       >
-                        Sil
-                      </button>
-                    </div>
-                  ))}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <p className="text-xs font-bold text-slate-900 truncate">{l.title}</p>
+                              {unread > 0 && (
+                                <span className="shrink-0 rounded-full bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5">
+                                  {unread} yeni mesaj
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-[11px] text-slate-500 truncate">
+                              {l.city || "Azərbaycan"} · {l.seller_address || "Ünvan yoxdur"}
+                            </p>
+                          </div>
+                          <span
+                            className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                              statusBadge(l.status).cls
+                            }`}
+                          >
+                            {statusBadge(l.status).text}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => openChat(l)}
+                            className="rounded-lg bg-emerald-600 text-white px-2 py-1 text-[10px] font-bold cursor-pointer"
+                          >
+                            💬 Mesajlar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStatusChange(l.id, "active")}
+                            className="rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                          >
+                            Aktiv
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStatusChange(l.id, "reserved")}
+                            className="rounded-lg bg-amber-50 text-amber-700 border border-amber-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                          >
+                            Rezerv
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStatusChange(l.id, "given")}
+                            className="rounded-lg bg-slate-100 text-slate-700 border border-slate-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                          >
+                            Verildi
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => startEdit(l)}
+                            className="rounded-lg bg-sky-50 text-sky-700 border border-sky-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                          >
+                            Düzəliş
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteMyListing(l.id)}
+                            className="rounded-lg bg-rose-50 text-rose-700 border border-rose-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                          >
+                            Sil
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -909,114 +1211,149 @@ export default function HomePage() {
                 </p>
               </div>
             ) : (
-              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-                {filteredItems.map((item) => {
-                  const isRevealed = !!revealedPhones[item.id];
-                  const isFav = favorites.includes(item.id);
-                  const images = getListingImages(item);
+              <>
+                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                  {visibleItems.map((item) => {
+                    const isRevealed = !!revealedPhones[item.id];
+                    const isFav = favorites.includes(item.id);
+                    const images = getListingImages(item);
+                    const badge = statusBadge(item.status);
+                    const isMine = item.owner_key && item.owner_key === ownerKey;
+                    const unread = isMine ? unreadByListing[item.id] || 0 : 0;
 
-                  return (
-                    <li
-                      key={item.id}
-                      className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="relative aspect-[4/3] bg-slate-100">
-                          {images.length > 0 ? (
+                    return (
+                      <li
+                        key={item.id}
+                        className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="relative aspect-[4/3] bg-slate-100">
+                            {images.length > 0 ? (
+                              <button
+                                type="button"
+                                onClick={() => setLightbox({ images, index: 0 })}
+                                className="w-full h-full block cursor-zoom-in"
+                              >
+                                <img
+                                  src={images[0]}
+                                  alt={item.title ?? "Elan"}
+                                  className="w-full h-full object-cover"
+                                />
+                              </button>
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-3xl bg-emerald-50/60">
+                                🎁
+                              </div>
+                            )}
+
                             <button
                               type="button"
-                              onClick={() => setLightbox({ images, index: 0 })}
-                              className="w-full h-full block cursor-zoom-in"
+                              onClick={() => toggleFavorite(item.id)}
+                              aria-label="Seçilmişlərə əlavə et"
+                              className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-sm cursor-pointer"
                             >
-                              <img
-                                src={images[0]}
-                                alt={item.title ?? "Elan"}
-                                className="w-full h-full object-cover"
-                              />
+                              {isFav ? "❤️" : "🤍"}
                             </button>
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-3xl bg-emerald-50/60">
-                              🎁
-                            </div>
-                          )}
 
-                          <button
-                            type="button"
-                            onClick={() => toggleFavorite(item.id)}
-                            aria-label="Seçilmişlərə əlavə et"
-                            className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-sm cursor-pointer"
-                          >
-                            {isFav ? "❤️" : "🤍"}
-                          </button>
-
-                          <span className="absolute bottom-1.5 left-1.5 rounded-md bg-emerald-600/90 text-white text-[10px] font-bold px-1.5 py-0.5">
-                            PULSUZ
-                          </span>
-
-                          {images.length > 1 && (
-                            <span className="absolute bottom-1.5 right-1.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold px-1.5 py-0.5">
-                              +{images.length - 1}
+                            <span
+                              className={`absolute bottom-1.5 left-1.5 rounded-md text-[10px] font-bold px-1.5 py-0.5 ${badge.cls}`}
+                            >
+                              {badge.text}
                             </span>
-                          )}
-                        </div>
 
-                        <div className="p-2.5 space-y-1">
-                          <h3 className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2 leading-snug">
-                            {item.title ?? `Elan #${item.id}`}
-                          </h3>
-                          <p className="text-[11px] text-slate-500 truncate">
-                            {item.city || "Azərbaycan"} · {item.category || "Digər"}
-                          </p>
-                          {item.seller_address && (
-                            <p className="text-[10px] text-slate-500 truncate">
-                              📍 {item.seller_address}
+                            {unread > 0 && (
+                              <span className="absolute top-1.5 left-1.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold px-1.5 py-0.5">
+                                {unread} yeni
+                              </span>
+                            )}
+
+                            {images.length > 1 && (
+                              <span className="absolute bottom-1.5 right-1.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold px-1.5 py-0.5">
+                                +{images.length - 1}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="p-2.5 space-y-1">
+                            <h3 className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2 leading-snug">
+                              {item.title ?? `Elan #${item.id}`}
+                            </h3>
+                            <p className="text-[11px] text-slate-500 truncate">
+                              {item.city || "Azərbaycan"} · {item.category || "Digər"}
                             </p>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => openSellerProfile(item)}
-                            className="text-[10px] font-semibold text-emerald-700 hover:underline truncate block cursor-pointer"
-                          >
-                            👤 {item.seller_name || "İstifadəçi"} (profil)
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="px-2.5 pb-2.5 space-y-1.5">
-                        {item.seller_phone &&
-                          (isRevealed ? (
-                            <a
-                              href={`tel:${item.seller_phone}`}
-                              className="block w-full text-center rounded-lg bg-slate-100 text-slate-800 py-1.5 text-[11px] font-bold"
-                            >
-                              📞 {item.seller_phone}
-                            </a>
-                          ) : (
+                            {item.seller_address && (
+                              <p className="text-[10px] text-slate-500 truncate">
+                                📍 {item.seller_address}
+                              </p>
+                            )}
                             <button
                               type="button"
-                              onClick={() =>
-                                setRevealedPhones((prev) => ({
-                                  ...prev,
-                                  [item.id]: true,
-                                }))
-                              }
-                              className="w-full rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 text-[11px] font-semibold cursor-pointer"
+                              onClick={() => openSellerProfile(item)}
+                              className="text-[10px] font-semibold text-emerald-700 hover:underline truncate block cursor-pointer"
                             >
-                              Nömrəni göstər
+                              👤 {item.seller_name || "İstifadəçi"} (profil)
                             </button>
-                          ))}
+                          </div>
+                        </div>
 
-                        <button
-                          onClick={() => openChat(item)}
-                          className="w-full rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-1.5 text-[11px] font-bold cursor-pointer"
-                        >
-                          💬 Mesaj yaz
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+                        <div className="px-2.5 pb-2.5 space-y-1.5">
+                          {item.seller_phone &&
+                            (isRevealed ? (
+                              <a
+                                href={`tel:${item.seller_phone}`}
+                                className="block w-full text-center rounded-lg bg-slate-100 text-slate-800 py-1.5 text-[11px] font-bold"
+                              >
+                                📞 {item.seller_phone}
+                              </a>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setRevealedPhones((prev) => ({
+                                    ...prev,
+                                    [item.id]: true,
+                                  }))
+                                }
+                                className="w-full rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 text-[11px] font-semibold cursor-pointer"
+                              >
+                                Nömrəni göstər
+                              </button>
+                            ))}
+
+                          <div className="grid grid-cols-3 gap-1">
+                            <button
+                              onClick={() => openChat(item)}
+                              className="col-span-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-1.5 text-[11px] font-bold cursor-pointer"
+                            >
+                              💬 Mesaj
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleShareListing(item)}
+                              title="Paylaş"
+                              className="rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 py-1.5 text-[11px] font-bold cursor-pointer"
+                            >
+                              ↗
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {filteredItems.length > visibleCount && (
+                  <div className="pt-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                      className="rounded-xl bg-white border border-slate-200 hover:bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 cursor-pointer"
+                    >
+                      Daha çox göstər ({filteredItems.length - visibleCount})
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
             <footer className="mt-6 pt-4 border-t border-slate-200 text-center text-[11px] text-slate-500 space-y-1.5">
@@ -1066,10 +1403,7 @@ export default function HomePage() {
 
           <button
             type="button"
-            onClick={() => {
-              setError(null);
-              setShowCreateForm(true);
-            }}
+            onClick={startCreate}
             className="flex flex-col items-center justify-center -mt-4 cursor-pointer"
           >
             <span className="w-11 h-11 rounded-full bg-emerald-600 text-white shadow-md flex items-center justify-center text-2xl font-bold border-4 border-white">
@@ -1098,17 +1432,23 @@ export default function HomePage() {
               setTab("profile");
               setShowCreateForm(false);
             }}
-            className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold cursor-pointer ${
+            className={`relative flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold cursor-pointer ${
               tab === "profile" && !showCreateForm ? "text-emerald-600" : "text-slate-500"
             }`}
           >
-            <span className="text-lg leading-none">👤</span>
+            <span className="relative text-lg leading-none">
+              👤
+              {myUnreadCount > 0 && (
+                <span className="absolute -top-1 -right-2.5 min-w-3.5 h-3.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold flex items-center justify-center px-0.5">
+                  {myUnreadCount}
+                </span>
+              )}
+            </span>
             <span>Profilim</span>
           </button>
         </div>
       </nav>
 
-      {/* Satıcı profili pəncərəsi */}
       {sellerModal && (
         <div
           className="fixed inset-0 z-30 bg-slate-950/50 flex items-end sm:items-center justify-center sm:p-4"
@@ -1171,6 +1511,53 @@ export default function HomePage() {
               ))}
             </div>
           </section>
+        </div>
+      )}
+
+      {reportTarget && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-950/50 flex items-center justify-center p-4"
+          onClick={() => setReportTarget(null)}
+        >
+          <form
+            onSubmit={submitReport}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl bg-white border border-slate-200 p-4 space-y-3"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-extrabold text-slate-900">🚩 Elanı bildir</h3>
+              <button
+                type="button"
+                onClick={() => setReportTarget(null)}
+                className="text-xs font-bold text-slate-500 cursor-pointer"
+              >
+                Bağla ✕
+              </button>
+            </div>
+            <p className="text-xs text-slate-500 truncate">{reportTarget.title}</p>
+            <div className="space-y-1.5">
+              {REPORT_REASONS.map((r) => (
+                <label
+                  key={r}
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs cursor-pointer"
+                >
+                  <input
+                    type="radio"
+                    name="reason"
+                    checked={reportReason === r}
+                    onChange={() => setReportReason(r)}
+                  />
+                  <span>{r}</span>
+                </label>
+              ))}
+            </div>
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-rose-600 hover:bg-rose-700 text-white py-2 text-xs font-bold cursor-pointer"
+            >
+              Şikayəti göndər
+            </button>
+          </form>
         </div>
       )}
 
@@ -1255,21 +1642,48 @@ export default function HomePage() {
               </button>
             </div>
 
-            {activeListing.seller_phone && (
-              <div className="grid grid-cols-2 gap-2 px-4 pt-3">
+            <div className="grid grid-cols-3 gap-2 px-4 pt-3">
+              {activeListing.seller_phone ? (
+                <>
+                  <a
+                    href={`tel:${activeListing.seller_phone}`}
+                    className="text-center rounded-xl bg-slate-100 text-slate-800 py-2 text-xs font-bold"
+                  >
+                    📞 Zəng
+                  </a>
+                  <a
+                    href={`https://wa.me/${formatWaNumber(activeListing.seller_phone)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 py-2 text-xs font-bold"
+                  >
+                    WhatsApp
+                  </a>
+                </>
+              ) : (
+                <div className="col-span-2" />
+              )}
+              <button
+                type="button"
+                onClick={() => setReportTarget(activeListing)}
+                className="text-center rounded-xl bg-rose-50 border border-rose-200 text-rose-700 py-2 text-xs font-bold cursor-pointer"
+              >
+                🚩 Bildir
+              </button>
+            </div>
+
+            {lastSentWaUrl && (
+              <div className="mx-4 mt-2.5 rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-emerald-900">
+                  Satıcıya dərhal bildiriş göndər:
+                </span>
                 <a
-                  href={`tel:${activeListing.seller_phone}`}
-                  className="text-center rounded-xl bg-slate-100 text-slate-800 py-2 text-xs font-bold"
-                >
-                  📞 Zəng et
-                </a>
-                <a
-                  href={`https://wa.me/${formatWaNumber(activeListing.seller_phone)}`}
+                  href={lastSentWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 py-2 text-xs font-bold"
+                  className="shrink-0 rounded-lg bg-emerald-600 text-white px-3 py-1 text-[11px] font-bold"
                 >
-                  WhatsApp
+                  WhatsApp-da xəbər ver
                 </a>
               </div>
             )}
