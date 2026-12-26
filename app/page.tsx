@@ -14,6 +14,7 @@ type Listing = {
   seller_name?: string | null;
   seller_phone?: string | null;
   seller_address?: string | null;
+  owner_key?: string | null;
   created_at?: string;
 };
 
@@ -22,6 +23,17 @@ type Message = {
   body: string;
   sender_name?: string | null;
   created_at?: string;
+};
+
+type UserProfile = {
+  name: string;
+  phone: string;
+  city: string;
+  address: string;
+  bio: string;
+  avatarPreset: string;
+  avatarUrl: string;
+  showAddressPublicly: boolean;
 };
 
 const CITIES = ["Hamısı", "Gəncə", "Bakı", "Sumqayıt", "Şəki", "Lənkəran", "Digər"];
@@ -34,11 +46,23 @@ const CATEGORIES = [
   "Uşaq əşyaları",
   "Digər",
 ];
+const AVATAR_PRESETS = ["🧑🏽", "👩🏽", "🧔🏽", "👨🏽", "🧕🏽", "🤝", "💚", "⭐"];
 const QUICK_MESSAGES = [
   "Salam, bu əşya hələ qalırmı?",
   "Bu gün gəlib götürə bilərəm.",
   "Ünvanı dəqiqləşdirə bilərik?",
 ];
+
+const DEFAULT_PROFILE: UserProfile = {
+  name: "",
+  phone: "",
+  city: "Gəncə",
+  address: "",
+  bio: "",
+  avatarPreset: "🤝",
+  avatarUrl: "",
+  showAddressPublicly: true,
+};
 
 function PulsuzBazarLogo() {
   return (
@@ -73,6 +97,35 @@ function PulsuzBazarLogo() {
         </div>
         <p className="text-[10px] text-slate-500 mt-1">Qiymət yoxdur — gəl apar</p>
       </div>
+    </div>
+  );
+}
+
+function AvatarBadge({
+  avatarUrl,
+  avatarPreset,
+  size = "md",
+}: {
+  avatarUrl?: string;
+  avatarPreset?: string;
+  size?: "sm" | "md" | "lg";
+}) {
+  const sizeClass =
+    size === "lg" ? "w-16 h-16 text-3xl" : size === "sm" ? "w-7 h-7 text-sm" : "w-10 h-10 text-xl";
+  if (avatarUrl) {
+    return (
+      <img
+        src={avatarUrl}
+        alt="Profil şəkli"
+        className={`${sizeClass} rounded-full object-cover border border-emerald-200 shrink-0`}
+      />
+    );
+  }
+  return (
+    <div
+      className={`${sizeClass} rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0`}
+    >
+      {avatarPreset || "🤝"}
     </div>
   );
 }
@@ -132,12 +185,16 @@ export default function HomePage() {
   const [items, setItems] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [tab, setTab] = useState<"home" | "favorites">("home");
+  const [tab, setTab] = useState<"home" | "favorites" | "profile">("home");
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [ownerKey, setOwnerKey] = useState("");
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
+  const [profileSavedNote, setProfileSavedNote] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("Hamısı");
   const [selectedCategory, setSelectedCategory] = useState("Hamısı");
+  const [onlyWithAddress, setOnlyWithAddress] = useState(false);
 
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [title, setTitle] = useState("");
@@ -149,6 +206,14 @@ export default function HomePage() {
   const [sellerAddress, setSellerAddress] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
+
+  const [sellerModal, setSellerModal] = useState<{
+    name: string;
+    phone?: string | null;
+    city?: string | null;
+    address?: string | null;
+    listings: Listing[];
+  } | null>(null);
 
   const [activeListing, setActiveListing] = useState<Listing | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -163,8 +228,28 @@ export default function HomePage() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("pulsuzbazar_favs");
-      if (saved) setFavorites(JSON.parse(saved));
+      const savedFavs = localStorage.getItem("pulsuzbazar_favs");
+      if (savedFavs) setFavorites(JSON.parse(savedFavs));
+
+      let key = localStorage.getItem("pulsuzbazar_owner_key");
+      if (!key) {
+        key = `u_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem("pulsuzbazar_owner_key", key);
+      }
+      setOwnerKey(key);
+
+      const savedProfile = localStorage.getItem("pulsuzbazar_profile");
+      if (savedProfile) {
+        const parsed = JSON.parse(savedProfile) as Partial<UserProfile>;
+        const merged = { ...DEFAULT_PROFILE, ...parsed };
+        setProfile(merged);
+        setSellerName(merged.name);
+        setSellerPhone(merged.phone);
+        setSellerAddress(merged.address);
+        setCity(merged.city || "Gəncə");
+        setMsgSender(merged.name);
+        setMsgPhone(merged.phone);
+      }
     } catch {}
   }, []);
 
@@ -175,6 +260,56 @@ export default function HomePage() {
       urls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, [files]);
+
+  function saveProfile(e: FormEvent) {
+    e.preventDefault();
+    const cleaned: UserProfile = {
+      ...profile,
+      name: profile.name.trim(),
+      phone: profile.phone.trim(),
+      city: profile.city || "Gəncə",
+      address: profile.address.trim(),
+      bio: profile.bio.trim(),
+    };
+    setProfile(cleaned);
+    setSellerName(cleaned.name);
+    setSellerPhone(cleaned.phone);
+    setSellerAddress(cleaned.address);
+    setCity(cleaned.city);
+    setMsgSender(cleaned.name);
+    setMsgPhone(cleaned.phone);
+    try {
+      localStorage.setItem("pulsuzbazar_profile", JSON.stringify(cleaned));
+    } catch {}
+    setProfileSavedNote("Profil məlumatları yadda saxlandı.");
+    setTimeout(() => setProfileSavedNote(null), 2500);
+  }
+
+  async function handleAvatarUpload(file?: File) {
+    if (!file) return;
+    setError(null);
+    setBusy(true);
+    try {
+      const compressed = await compressImage(file, 400, 0.8);
+      const filePath = `avatars/${ownerKey || "anon"}-${Date.now()}.jpg`;
+      const { error: uploadError } = await supabase.storage
+        .from("listings")
+        .upload(filePath, compressed, { contentType: "image/jpeg" });
+      if (uploadError) throw new Error(uploadError.message);
+      const url = supabase.storage.from("listings").getPublicUrl(filePath).data.publicUrl;
+      setProfile((prev) => {
+        const next = { ...prev, avatarUrl: url };
+        try {
+          localStorage.setItem("pulsuzbazar_profile", JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Avatar yüklənmədi");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function toggleFavorite(id: string) {
     setFavorites((prev) => {
@@ -204,9 +339,15 @@ export default function HomePage() {
     loadListings().catch((e: unknown) => setError(e instanceof Error ? e.message : "Xəta"));
   }, []);
 
+  const myListings = useMemo(() => {
+    if (!ownerKey) return [];
+    return items.filter((item) => item.owner_key === ownerKey);
+  }, [items, ownerKey]);
+
   const filteredItems = useMemo(() => {
     return items.filter((item) => {
       if (tab === "favorites" && !favorites.includes(item.id)) return false;
+      if (onlyWithAddress && !item.seller_address) return false;
       const matchesCat =
         selectedCategory === "Hamısı" || (item.category || "Digər") === selectedCategory;
       const matchesCity =
@@ -223,7 +364,17 @@ export default function HomePage() {
         String(item.seller_name || "").toLowerCase().includes(q);
       return matchesCat && matchesCity && matchesQuery;
     });
-  }, [items, tab, favorites, search, selectedCity, selectedCategory]);
+  }, [items, tab, favorites, onlyWithAddress, search, selectedCity, selectedCategory]);
+
+  async function handleDeleteMyListing(id: string) {
+    setError(null);
+    const { error: delErr } = await supabase.from("listings").delete().eq("id", id);
+    if (delErr) {
+      setError(delErr.message);
+      return;
+    }
+    setItems((prev) => prev.filter((x) => x.id !== id));
+  }
 
   async function handleCreateListing(e: FormEvent) {
     e.preventDefault();
@@ -258,6 +409,7 @@ export default function HomePage() {
         seller_name: sellerName.trim(),
         seller_phone: sellerPhone.trim(),
         seller_address: sellerAddress.trim(),
+        owner_key: ownerKey || null,
         image_url: uploadedUrls[0] ?? null,
         image_urls: uploadedUrls.length > 0 ? uploadedUrls : null,
       });
@@ -265,9 +417,6 @@ export default function HomePage() {
 
       setTitle("");
       setDescription("");
-      setSellerName("");
-      setSellerPhone("");
-      setSellerAddress("");
       setFiles([]);
       setShowCreateForm(false);
       setTab("home");
@@ -277,6 +426,22 @@ export default function HomePage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function openSellerProfile(item: Listing) {
+    const seller = (item.seller_name || "İstifadəçi").trim();
+    const related = items.filter(
+      (x) =>
+        (x.owner_key && item.owner_key && x.owner_key === item.owner_key) ||
+        (x.seller_name || "").trim() === seller
+    );
+    setSellerModal({
+      name: seller,
+      phone: item.seller_phone,
+      city: item.city,
+      address: item.seller_address,
+      listings: related,
+    });
   }
 
   async function openChat(listing: Listing) {
@@ -333,20 +498,37 @@ export default function HomePage() {
             <PulsuzBazarLogo />
           </button>
 
-          <select
-            value={selectedCity}
-            onChange={(e) => setSelectedCity(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none"
-          >
-            {CITIES.map((c) => (
-              <option key={c} value={c}>
-                📍 {c}
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-2">
+            <select
+              value={selectedCity}
+              onChange={(e) => setSelectedCity(e.target.value)}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none"
+            >
+              {CITIES.map((c) => (
+                <option key={c} value={c}>
+                  📍 {c}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => {
+                setTab("profile");
+                setShowCreateForm(false);
+              }}
+              className="cursor-pointer"
+              title="Profilim"
+            >
+              <AvatarBadge
+                avatarUrl={profile.avatarUrl}
+                avatarPreset={profile.avatarPreset}
+                size="sm"
+              />
+            </button>
+          </div>
         </div>
 
-        {!showCreateForm && (
+        {!showCreateForm && tab !== "profile" && (
           <div className="max-w-5xl mx-auto px-3 pb-2.5 space-y-2">
             <input
               type="search"
@@ -355,7 +537,7 @@ export default function HomePage() {
               placeholder="🔍 Nə axtarırsan? (gödəkçə, kitab, ayaqqabı...)"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-emerald-500 focus:outline-none"
             />
-            <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
               {CATEGORIES.map((c) => {
                 const active = selectedCategory === c;
                 return (
@@ -373,6 +555,17 @@ export default function HomePage() {
                   </button>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => setOnlyWithAddress((v) => !v)}
+                className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer ${
+                  onlyWithAddress
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-slate-50 text-slate-600 border-slate-200"
+                }`}
+              >
+                📍 Ünvanlı
+              </button>
             </div>
           </div>
         )}
@@ -391,7 +584,7 @@ export default function HomePage() {
               <div>
                 <h2 className="text-base font-bold text-slate-900">Yeni pulsuz elan</h2>
                 <p className="text-[11px] text-slate-500">
-                  Şəkillər avtomatik sıxılır, sürətli yüklənir.
+                  Profil məlumatların avtomatik doldurulur.
                 </p>
               </div>
               <button
@@ -515,6 +708,175 @@ export default function HomePage() {
               </button>
             </form>
           </section>
+        ) : tab === "profile" ? (
+          <section className="space-y-4">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs space-y-4">
+              <div className="flex items-center gap-3.5">
+                <AvatarBadge
+                  avatarUrl={profile.avatarUrl}
+                  avatarPreset={profile.avatarPreset}
+                  size="lg"
+                />
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-extrabold text-slate-900 truncate">
+                    {profile.name || "Profilim"}
+                  </h2>
+                  <p className="text-xs text-slate-500 truncate">
+                    📍 {profile.city || "Gəncə"}
+                    {profile.address ? ` · ${profile.address}` : ""}
+                  </p>
+                  <div className="flex gap-2 mt-1.5 text-[11px] font-semibold">
+                    <span className="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5">
+                      {myListings.length} elanım
+                    </span>
+                    <span className="rounded-full bg-slate-100 text-slate-700 px-2.5 py-0.5">
+                      {favorites.length} seçilmiş
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-xs font-bold text-slate-700">Profil şəkli seç</p>
+                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                  {AVATAR_PRESETS.map((av) => (
+                    <button
+                      key={av}
+                      type="button"
+                      onClick={() => setProfile((p) => ({ ...p, avatarPreset: av, avatarUrl: "" }))}
+                      className={`w-10 h-10 rounded-full border text-lg flex items-center justify-center shrink-0 cursor-pointer ${
+                        !profile.avatarUrl && profile.avatarPreset === av
+                          ? "border-emerald-600 bg-emerald-50"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    >
+                      {av}
+                    </button>
+                  ))}
+                  <label className="shrink-0 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 px-3 py-2 text-xs font-semibold text-emerald-700 cursor-pointer">
+                    📷 Şəkil yüklə
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleAvatarUpload(e.target.files?.[0])}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <form onSubmit={saveProfile} className="space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input
+                    type="text"
+                    value={profile.name}
+                    onChange={(e) => setProfile((p) => ({ ...p, name: e.target.value }))}
+                    placeholder="Ad və soyad"
+                    className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  />
+                  <input
+                    type="tel"
+                    value={profile.phone}
+                    onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))}
+                    placeholder="Telefon nömrəsi (055...)"
+                    className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <select
+                    value={profile.city}
+                    onChange={(e) => setProfile((p) => ({ ...p, city: e.target.value }))}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  >
+                    {CITIES.filter((c) => c !== "Hamısı").map((c) => (
+                      <option key={c} value={c}>
+                        📍 {c}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    value={profile.address}
+                    onChange={(e) => setProfile((p) => ({ ...p, address: e.target.value }))}
+                    placeholder="Ünvan / Görüş yeri (məs: Gəncə, Nizami pr.)"
+                    className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <textarea
+                  value={profile.bio}
+                  onChange={(e) => setProfile((p) => ({ ...p, bio: e.target.value }))}
+                  placeholder="Qısa məlumat (məs: Artıq paltar və kitabları paylaşıram)"
+                  rows={2}
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                />
+                <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={profile.showAddressPublicly}
+                    onChange={(e) =>
+                      setProfile((p) => ({ ...p, showAddressPublicly: e.target.checked }))
+                    }
+                    className="rounded border-slate-300 text-emerald-600"
+                  />
+                  <span>Elanlarımda ünvanım digər istifadəçilərə görünsün</span>
+                </label>
+
+                {profileSavedNote && (
+                  <p className="text-xs font-semibold text-emerald-700">{profileSavedNote}</p>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-sm font-bold cursor-pointer"
+                >
+                  💾 Profili yadda saxla
+                </button>
+              </form>
+            </div>
+
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-extrabold text-slate-900">
+                  📦 Mənim elanlarım ({myListings.length})
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowCreateForm(true)}
+                  className="text-xs font-bold text-emerald-700 cursor-pointer"
+                >
+                  + Yeni elan
+                </button>
+              </div>
+              {myListings.length === 0 ? (
+                <p className="text-xs text-slate-500 py-3 text-center">
+                  Bu cihazdan hələ elan paylaşmamısan.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {myListings.map((l) => (
+                    <div
+                      key={l.id}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-900 truncate">{l.title}</p>
+                        <p className="text-[11px] text-slate-500 truncate">
+                          {l.city || "Azərbaycan"} · {l.seller_address || "Ünvan yoxdur"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteMyListing(l.id)}
+                        className="shrink-0 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 text-[11px] font-bold cursor-pointer"
+                      >
+                        Sil
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
         ) : (
           <>
             {tab === "favorites" && (
@@ -606,10 +968,17 @@ export default function HomePage() {
                             {item.city || "Azərbaycan"} · {item.category || "Digər"}
                           </p>
                           {item.seller_address && (
-                            <p className="text-[10px] text-slate-400 truncate">
+                            <p className="text-[10px] text-slate-500 truncate">
                               📍 {item.seller_address}
                             </p>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => openSellerProfile(item)}
+                            className="text-[10px] font-semibold text-emerald-700 hover:underline truncate block cursor-pointer"
+                          >
+                            👤 {item.seller_name || "İstifadəçi"} (profil)
+                          </button>
                         </div>
                       </div>
 
@@ -680,14 +1049,14 @@ export default function HomePage() {
       </main>
 
       <nav className="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
-        <div className="max-w-md mx-auto grid grid-cols-3 items-center py-1.5 px-2">
+        <div className="max-w-md mx-auto grid grid-cols-4 items-center py-1.5 px-1">
           <button
             type="button"
             onClick={() => {
               setTab("home");
               setShowCreateForm(false);
             }}
-            className={`flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold cursor-pointer ${
               tab === "home" && !showCreateForm ? "text-emerald-600" : "text-slate-500"
             }`}
           >
@@ -703,7 +1072,7 @@ export default function HomePage() {
             }}
             className="flex flex-col items-center justify-center -mt-4 cursor-pointer"
           >
-            <span className="w-12 h-12 rounded-full bg-emerald-600 text-white shadow-md flex items-center justify-center text-2xl font-bold border-4 border-white">
+            <span className="w-11 h-11 rounded-full bg-emerald-600 text-white shadow-md flex items-center justify-center text-2xl font-bold border-4 border-white">
               +
             </span>
             <span className="text-[10px] font-bold text-emerald-700 mt-0.5">Elan ver</span>
@@ -715,15 +1084,95 @@ export default function HomePage() {
               setTab("favorites");
               setShowCreateForm(false);
             }}
-            className={`flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold cursor-pointer ${
               tab === "favorites" && !showCreateForm ? "text-emerald-600" : "text-slate-500"
             }`}
           >
             <span className="text-lg leading-none">{tab === "favorites" ? "❤️" : "🤍"}</span>
             <span>Seçilmişlər</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setTab("profile");
+              setShowCreateForm(false);
+            }}
+            className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold cursor-pointer ${
+              tab === "profile" && !showCreateForm ? "text-emerald-600" : "text-slate-500"
+            }`}
+          >
+            <span className="text-lg leading-none">👤</span>
+            <span>Profilim</span>
+          </button>
         </div>
       </nav>
+
+      {/* Satıcı profili pəncərəsi */}
+      {sellerModal && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-950/50 flex items-end sm:items-center justify-center sm:p-4"
+          onClick={() => setSellerModal(null)}
+        >
+          <section
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-t-2xl sm:rounded-2xl bg-white border border-slate-200 p-4 space-y-3 max-h-[85vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <AvatarBadge avatarPreset="👤" size="md" />
+                <div>
+                  <h3 className="font-extrabold text-sm text-slate-900">{sellerModal.name}</h3>
+                  <p className="text-[11px] text-slate-500">
+                    📍 {sellerModal.city || "Azərbaycan"}
+                    {sellerModal.address ? ` · ${sellerModal.address}` : ""}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSellerModal(null)}
+                className="text-xs font-bold text-slate-500 cursor-pointer"
+              >
+                Bağla ✕
+              </button>
+            </div>
+
+            {sellerModal.phone && (
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={`tel:${sellerModal.phone}`}
+                  className="text-center rounded-xl bg-slate-100 text-slate-800 py-2 text-xs font-bold"
+                >
+                  📞 {sellerModal.phone}
+                </a>
+                <a
+                  href={`https://wa.me/${formatWaNumber(sellerModal.phone)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 py-2 text-xs font-bold"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            )}
+
+            <div className="space-y-2 pt-2 border-t border-slate-100">
+              <p className="text-xs font-bold text-slate-700">
+                Paylaşdığı elanlar ({sellerModal.listings.length})
+              </p>
+              {sellerModal.listings.map((l) => (
+                <div key={l.id} className="rounded-xl border border-slate-200 p-2.5 text-xs">
+                  <p className="font-bold text-slate-900">{l.title}</p>
+                  <p className="text-[11px] text-slate-500">
+                    {l.category || "Digər"} · {l.seller_address || l.city || "Azərbaycan"}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
 
       {lightbox && (
         <div
@@ -795,6 +1244,7 @@ export default function HomePage() {
                 <h2 className="font-bold text-sm truncate">{activeListing.title}</h2>
                 <p className="text-[11px] text-emerald-100">
                   {activeListing.seller_name || "Satıcı"} · {activeListing.city || "Azərbaycan"}
+                  {activeListing.seller_address ? ` · ${activeListing.seller_address}` : ""}
                 </p>
               </div>
               <button
