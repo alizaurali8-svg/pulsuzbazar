@@ -30,6 +30,13 @@ type Message = {
   created_at?: string;
 };
 
+type ReportItem = {
+  id: string;
+  listing_id: string;
+  reason: string;
+  created_at?: string;
+};
+
 type UserProfile = {
   name: string;
   phone: string;
@@ -40,6 +47,8 @@ type UserProfile = {
   avatarUrl: string;
   showAddressPublicly: boolean;
 };
+
+const ADMIN_PIN = process.env.NEXT_PUBLIC_ADMIN_PIN || "1234";
 
 const CITIES = ["Hamısı", "Gəncə", "Bakı", "Sumqayıt", "Şəki", "Lənkəran", "Digər"];
 const CATEGORIES = [
@@ -78,18 +87,17 @@ const DEFAULT_PROFILE: UserProfile = {
 
 function PulsuzBazarLogo() {
   return (
-   <div className="relative min-h-screen flex flex-col bg-[#f3f8f6] text-slate-900 pb-20 overflow-x-clip">
-  <div
-    aria-hidden="true"
-    className="pointer-events-none fixed inset-0 -z-10"
-    style={{
-      backgroundImage: [
-        "radial-gradient(900px 420px at 10% -5%, rgba(16, 185, 129, 0.16), transparent 65%)",
-        "radial-gradient(760px 380px at 92% 8%, rgba(20, 184, 166, 0.14), transparent 62%)",
-        "radial-gradient(640px 420px at 50% 100%, rgba(5, 150, 105, 0.08), transparent 70%)",
-      ].join(", "),
-    }}
-  />
+    <div className="flex items-center gap-2.5">
+      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center shadow-sm shrink-0">
+        <svg viewBox="0 0 32 32" className="w-6 h-6 text-white" fill="none" aria-hidden="true">
+          <path
+            d="M16 27.5C16 27.5 5 20.6 5 12.6C5 9.1 7.7 6.5 11 6.5C13.2 6.5 15.1 7.6 16 9.3C16.9 7.6 18.8 6.5 21 6.5C24.3 6.5 27 9.1 27 12.6C27 20.6 16 27.5 16 27.5Z"
+            fill="currentColor"
+            fillOpacity="0.22"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
           <path
             d="M9.5 17.5L14 21.5L23 12.5"
             stroke="currentColor"
@@ -214,6 +222,7 @@ async function compressImage(file: File, maxSize = 1200, quality = 0.78): Promis
 export default function HomePage() {
   const [items, setItems] = useState<Listing[]>([]);
   const [allMessages, setAllMessages] = useState<Message[]>([]);
+  const [reports, setReports] = useState<ReportItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -223,6 +232,11 @@ export default function HomePage() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [profileSavedNote, setProfileSavedNote] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminPinInput, setAdminPinInput] = useState("");
+  const [adminError, setAdminError] = useState<string | null>(null);
+  const [adminTab, setAdminTab] = useState<"listings" | "reports">("listings");
 
   const [search, setSearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("Hamısı");
@@ -281,6 +295,10 @@ export default function HomePage() {
       }
       setOwnerKey(key);
 
+      if (localStorage.getItem("pulsuzbazar_admin") === "1") {
+        setIsAdmin(true);
+      }
+
       const savedProfile = localStorage.getItem("pulsuzbazar_profile");
       if (savedProfile) {
         const parsed = JSON.parse(savedProfile) as Partial<UserProfile>;
@@ -312,6 +330,44 @@ export default function HomePage() {
     setAllMessages((data ?? []) as Message[]);
   }
 
+  async function loadReports() {
+    const { data } = await supabase
+      .from("reports")
+      .select("id, listing_id, reason, created_at")
+      .order("created_at", { ascending: false });
+    setReports((data ?? []) as ReportItem[]);
+  }
+
+  useEffect(() => {
+    if (isAdmin) {
+      loadReports().catch(() => {});
+    }
+  }, [isAdmin]);
+
+  function handleAdminLogin(e: FormEvent) {
+    e.preventDefault();
+    setAdminError(null);
+    if (adminPinInput.trim() === ADMIN_PIN) {
+      setIsAdmin(true);
+      setAdminPinInput("");
+      try {
+        localStorage.setItem("pulsuzbazar_admin", "1");
+      } catch {}
+      showToast("Admin rejimi aktivləşdirildi.");
+      loadReports().catch(() => {});
+    } else {
+      setAdminError("PIN kod yanlışdır.");
+    }
+  }
+
+  function handleAdminLogout() {
+    setIsAdmin(false);
+    try {
+      localStorage.removeItem("pulsuzbazar_admin");
+    } catch {}
+    showToast("Admin rejimindən çıxıldı.");
+  }
+
   async function loadListings() {
     setLoading(true);
     try {
@@ -320,7 +376,7 @@ export default function HomePage() {
         .select("*")
         .order("created_at", { ascending: false });
       if (err) throw new Error(err.message);
-      const list = data ?? [];
+      const list = (data ?? []) as Listing[];
       setItems(list);
       await loadMessagesSummary();
 
@@ -364,7 +420,10 @@ export default function HomePage() {
   }, [myListings, unreadByListing]);
 
   const threads = useMemo(() => {
-    const byListing: Record<string, { listing: Listing; lastMessage: Message; unread: number; count: number }> = {};
+    const byListing: Record<
+      string,
+      { listing: Listing; lastMessage: Message; unread: number; count: number }
+    > = {};
     const listingMap = new Map(items.map((x) => [x.id, x]));
 
     for (const m of allMessages) {
@@ -377,7 +436,7 @@ export default function HomePage() {
       const myNameLower = (profile.name || "").trim().toLowerCase();
       const sentByMe = !!(myNameLower && senderLower.includes(myNameLower));
 
-      if (!isMine && !isFav && !sentByMe) continue;
+      if (!isAdmin && !isMine && !isFav && !sentByMe) continue;
 
       if (!byListing[m.listing_id]) {
         byListing[m.listing_id] = {
@@ -396,7 +455,7 @@ export default function HomePage() {
       const tb = b.lastMessage.created_at ? new Date(b.lastMessage.created_at).getTime() : 0;
       return tb - ta;
     });
-  }, [allMessages, items, ownerKey, favorites, profile.name, unreadByListing]);
+  }, [allMessages, items, ownerKey, favorites, profile.name, unreadByListing, isAdmin]);
 
   function saveProfile(e: FormEvent) {
     e.preventDefault();
@@ -503,7 +562,7 @@ export default function HomePage() {
     );
   }
 
-  async function handleDeleteMyListing(id: string) {
+  async function handleDeleteListing(id: string) {
     setError(null);
     const { error: delErr } = await supabase.from("listings").delete().eq("id", id);
     if (delErr) {
@@ -512,6 +571,16 @@ export default function HomePage() {
     }
     setItems((prev) => prev.filter((x) => x.id !== id));
     showToast("Elan silindi.");
+  }
+
+  async function handleDeleteReport(id: string) {
+    const { error: err } = await supabase.from("reports").delete().eq("id", id);
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setReports((prev) => prev.filter((r) => r.id !== id));
+    showToast("Şikayət bağlandı.");
   }
 
   async function handleShareListing(item: Listing) {
@@ -549,6 +618,7 @@ export default function HomePage() {
     }
     setReportTarget(null);
     showToast("Şikayətiniz göndərildi. Təşəkkürlər!");
+    if (isAdmin) await loadReports();
   }
 
   async function handleCreateListing(e: FormEvent) {
@@ -660,7 +730,7 @@ export default function HomePage() {
     }
     setMessages((data ?? []) as Message[]);
 
-    if (listing.owner_key && listing.owner_key === ownerKey) {
+    if (isAdmin || (listing.owner_key && listing.owner_key === ownerKey)) {
       await supabase
         .from("messages")
         .update({ is_read: true })
@@ -733,14 +803,26 @@ export default function HomePage() {
   const visibleItems = filteredItems.slice(0, visibleCount);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f6f5] text-slate-900 pb-20">
+    <div className="relative min-h-screen flex flex-col bg-[#f3f8f6] text-slate-900 pb-20 overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10"
+        style={{
+          backgroundImage: [
+            "radial-gradient(900px 420px at 10% -5%, rgba(16, 185, 129, 0.16), transparent 65%)",
+            "radial-gradient(760px 380px at 92% 8%, rgba(20, 184, 166, 0.14), transparent 62%)",
+            "radial-gradient(640px 420px at 50% 100%, rgba(5, 150, 105, 0.08), transparent 70%)",
+          ].join(", "),
+        }}
+      />
+
       {toast && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-semibold shadow-lg">
           {toast}
         </div>
       )}
 
-      <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 shadow-xs">
+      <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
         <div className="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -754,6 +836,11 @@ export default function HomePage() {
           </button>
 
           <div className="flex items-center gap-2">
+            {isAdmin && (
+              <span className="rounded-md bg-amber-100 border border-amber-300 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                ADMIN
+              </span>
+            )}
             <select
               value={selectedCity}
               onChange={(e) => {
@@ -998,7 +1085,11 @@ export default function HomePage() {
               <div>
                 <h2 className="text-base font-extrabold text-slate-900">💬 Mesajlar</h2>
                 <p className="text-[11px] text-slate-500">
-                  Elanların üzrə yazışmalar · {myUnreadCount > 0 ? `${myUnreadCount} oxunmamış` : "Hamısı oxunub"}
+                  {isAdmin
+                    ? "Admin görünüşü: bütün elanların yazışmaları"
+                    : `Elanların üzrə yazışmalar · ${
+                        myUnreadCount > 0 ? `${myUnreadCount} oxunmamış` : "Hamısı oxunub"
+                      }`}
                 </p>
               </div>
               <button
@@ -1031,7 +1122,11 @@ export default function HomePage() {
                     >
                       <div className="w-12 h-12 rounded-xl overflow-hidden bg-emerald-50 border border-slate-200 shrink-0 flex items-center justify-center text-xl">
                         {thumb ? (
-                          <img src={thumb} alt={listing.title || "Elan"} className="w-full h-full object-cover" />
+                          <img
+                            src={thumb}
+                            alt={listing.title || "Elan"}
+                            className="w-full h-full object-cover"
+                          />
                         ) : (
                           "🎁"
                         )}
@@ -1281,7 +1376,7 @@ export default function HomePage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleDeleteMyListing(l.id)}
+                            onClick={() => handleDeleteListing(l.id)}
                             className="rounded-lg bg-rose-50 text-rose-700 border border-rose-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
                           >
                             Sil
@@ -1290,6 +1385,145 @@ export default function HomePage() {
                       </div>
                     );
                   })}
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs space-y-3">
+              {!isAdmin ? (
+                <form onSubmit={handleAdminLogin} className="space-y-2.5">
+                  <h3 className="text-sm font-extrabold text-slate-900">🛡️ Admin girişi</h3>
+                  <p className="text-[11px] text-slate-500">
+                    Bütün elanları idarə etmək və şikayətlərə baxmaq üçün PIN daxil et.
+                  </p>
+                  <div className="flex gap-2">
+                    <input
+                      type="password"
+                      value={adminPinInput}
+                      onChange={(e) => setAdminPinInput(e.target.value)}
+                      placeholder="PIN kod"
+                      className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-bold cursor-pointer"
+                    >
+                      Daxil ol
+                    </button>
+                  </div>
+                  {adminError && (
+                    <p className="text-xs font-semibold text-rose-600">{adminError}</p>
+                  )}
+                </form>
+              ) : (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm font-extrabold text-slate-900">🛡️ Admin panel</h3>
+                      <p className="text-[11px] text-slate-500">
+                        {items.length} elan · {reports.length} şikayət
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAdminLogout}
+                      className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 cursor-pointer"
+                    >
+                      Çıxış
+                    </button>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAdminTab("listings")}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                        adminTab === "listings"
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      Elanlar ({items.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAdminTab("reports");
+                        loadReports().catch(() => {});
+                      }}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                        adminTab === "reports"
+                          ? "bg-rose-600 text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      Şikayətlər ({reports.length})
+                    </button>
+                  </div>
+
+                  {adminTab === "reports" ? (
+                    reports.length === 0 ? (
+                      <p className="text-xs text-slate-500 py-4 text-center">
+                        Aktiv şikayət yoxdur.
+                      </p>
+                    ) : (
+                      <div className="space-y-2">
+                        {reports.map((r) => (
+                          <div
+                            key={r.id}
+                            className="rounded-xl border border-rose-200 bg-rose-50/40 p-3 flex items-center justify-between gap-2"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-slate-900">{r.reason}</p>
+                              <p className="text-[11px] text-slate-500 truncate">
+                                Elan ID: {r.listing_id}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteReport(r.id)}
+                              className="shrink-0 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 cursor-pointer"
+                            >
+                              Bağla
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )
+                  ) : (
+                    <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+                      {items.map((l) => (
+                        <div
+                          key={l.id}
+                          className="rounded-xl border border-slate-200 p-2.5 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 truncate">{l.title}</p>
+                            <p className="text-[10px] text-slate-500 truncate">
+                              {l.seller_name || "İstifadəçi"} · {l.city || "Azərbaycan"} ·{" "}
+                              {statusBadge(l.status).text}
+                            </p>
+                          </div>
+                          <div className="flex gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleStatusChange(l.id, "given")}
+                              className="rounded-lg bg-slate-100 text-slate-700 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                            >
+                              Verildi
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteListing(l.id)}
+                              className="rounded-lg bg-rose-50 text-rose-700 border border-rose-200 px-2 py-1 text-[10px] font-bold cursor-pointer"
+                            >
+                              Sil
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
