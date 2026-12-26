@@ -16,13 +16,20 @@ export const metadata: Metadata = {
   title: "PulsuzBazar — 0 AZN Elan Platforması",
   description:
     "Azərbaycanda hər şeyin pulsuz paylaşıldığı elan saytı. Ehtiyacı olan gəlib götürsün.",
-};google: "8xhfdo9Yq8Vj7y3J68Dj2GMNJ1QHZoqf1rqxEDIJ9Rs",
-  },keywords: ["pulsuzbazar", "pulsuz elanlar", "azərbaycan", "pulsuz əşyalar"]
+  keywords: ["pulsuzbazar", "pulsuz elanlar", "azərbaycan", "pulsuz əşyalar"],
+  verification: {
+    google: "8xhfdo9Yq8Vj7y3J68Dj2GMNJ1QHZoqf1rqxEDIJ9Rs",
+  },
+};
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
-      lang="en"
+      lang="az"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
