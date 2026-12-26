@@ -202,5 +202,7 @@ export default function HomePage() {
       for (const file of files) {
         if (file.size <= 0) continue;
         const compressed = await compressImage(file);
-        const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-        const { error: uploadError } = await supabase.storage
+       const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+const { error: uploadError } = await supabase.storage
+  .from("listings")
+  .upload(filePath, compressed, { contentType: "image/jpeg" });
