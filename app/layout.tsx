@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="az"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body <InstallBanner />className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
-}
+    <body className="min-h-full flex flex-col">
+  <InstallBanner />
+  {children}
+</body>
