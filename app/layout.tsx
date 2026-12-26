@@ -1,5 +1,6 @@
-import InstallBanner from "@/components/InstallBanner"; import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import InstallBanner from "@/components/InstallBanner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,13 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PulsuzBazar — 0 AZN Elan Platforması",
-  description:
-    "Azərbaycanda hər şeyin pulsuz paylaşıldığı elan saytı. Ehtiyacı olan gəlib götürsün.",
-  keywords: ["pulsuzbazar", "pulsuz elanlar", "azərbaycan", "pulsuz əşyalar"],
-  verification: {
-    google: "8xhfdo9Yq8Vj7y3J68Dj2GMNJ1QHZoqf1rqxEDIJ9Rs",
-  },
+  title: "PulsuzBazar",
+  description: "Qiymət yoxdur",
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -28,11 +25,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="az"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-    <body className="min-h-full flex flex-col">
-  <InstallBanner />
-  {children}
-</body>
+    <html lang="az">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} min-h-full flex flex-col antialiased`}
+      >
+        <InstallBanner />
+        {children}
+      </body>
+    </html>
+  );
+}
