@@ -1,287 +1,574 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { supabase } from "@/lib/supabase";
 
-type Elan = {
-  id: number;
-  title: string;
-  city: string;
-  category: string;
-  description: string;
-  contact: string;
-  status: "Aktiv" | "Rezerv edilib" | "Verildi";
+type Listing = {
+  id: string;
+  title?: string;
+  description?: string | null;
+  category?: string | null;
+  city?: string | null;
+  image_url?: string | null;
+  seller_name?: string | null;
+  seller_phone?: string | null;
+  seller_address?: string | null;
+  created_at?: string;
 };
 
-const ilkinElanlar: Elan[] = [
-  {
-    id: 1,
-    title: "Qış gödəkçəsi (L ölçü, təmiz)",
-    city: "Bakı",
-    category: "Paltar",
-    description: "Az geyinilib, heç bir cırığı yoxdur. Ehtiyacı olan gəlib götürə bilər.",
-    contact: "Metro: 28 May / Əlaqə: 050-000-00-00",
-    status: "Aktiv",
-  },
-  {
-    id: 2,
-    title: "Uşaq kitabları dəsti (10 ədəd)",
-    city: "Gəncə",
-    category: "Kitab",
-    description: "Məktəblilər üçün nağıl və dərsdənkənar kitablar. Hamısı yaxşı vəziyyətdədir.",
-    contact: "Mərkəz / Əlaqə: 055-000-00-00",
-    status: "Aktiv",
-  },
-  {
-    id: 3,
-    title: "İş masası (kiçik ölçü)",
-    city: "Sumqayıt",
-    category: "Mebel",
-    description: "Təmirə görə yer yoxdur, pulsuz veririk. Özünüz aparmalısınız.",
-    contact: "4-cü mkr / Əlaqə: 070-000-00-00",
-    status: "Rezerv edilib",
-  },
-];
+type Message = {
+  id: string;
+  body: string;
+  sender_name?: string | null;
+  created_at?: string;
+};
 
-const seherler = ["Hamısı", "Bakı", "Gəncə", "Sumqayıt", "Mingəçevir", "Şəki", "Lənkəran"];
-const kateqoriyalar = ["Hamısı", "Paltar", "Mebel", "Texnika", "Uşaq əşyaları", "Kitab", "Digər"];
+const CITIES = ["Hamısı", "Gəncə", "Bakı", "Sumqayıt", "Şəki", "Lənkəran", "Digər"];
+const CATEGORIES = ["Hamısı", "Paltar", "Kitab", "Mebel", "Elektronika", "Uşaq əşyaları", "Digər"];
 
-export default function Home() {
-  const [elanlar, setElanlar] = useState<Elan[]>(ilkinElanlar);
-  const [axtaris, setAxtaris] = useState("");
-  const [secilmisSeher, setSecilmisSeher] = useState("Hamısı");
-  const [secilmisKateqoriya, setSecilmisKateqoriya] = useState("Hamısı");
-  const [formaAcik, setFormaAcik] = useState(false);
+function categoryBadgeStyle(cat?: string | null) {
+  switch (cat) {
+    case "Paltar":
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    case "Kitab":
+      return "bg-sky-50 text-sky-700 border-sky-200";
+    case "Mebel":
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    case "Elektronika":
+      return "bg-violet-50 text-violet-700 border-violet-200";
+    default:
+      return "bg-slate-100 text-slate-700 border-slate-200";
+  }
+}
 
-  const [basliq, setBasliq] = useState("");
-  const [seher, setSeher] = useState("Bakı");
-  const [kateqoriya, setKateqoriya] = useState("Paltar");
-  const [tesvir, setTesvir] = useState("");
-  const [elaqe, setElaqe] = useState("");
+export default function HomePage() {
+  const [items, setItems] = useState<Listing[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const filtrlenmisElanlar = elanlar.filter((elan) => {
-    const axtarisUygun =
-      elan.title.toLowerCase().includes(axtaris.toLowerCase()) ||
-      elan.description.toLowerCase().includes(axtaris.toLowerCase());
-    const seherUygun = secilmisSeher === "Hamısı" || elan.city === secilmisSeher;
-    const kateqoriyaUygun =
-      secilmisKateqoriya === "Hamısı" || elan.category === secilmisKateqoriya;
-    return axtarisUygun && seherUygun && kateqoriyaUygun;
-  });
+  const [search, setSearch] = useState("");
+  const [selectedCity, setSelectedCity] = useState("Hamısı");
+  const [selectedCategory, setSelectedCategory] = useState("Hamısı");
 
-  const elanElaveEt = (e: React.FormEvent) => {
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [city, setCity] = useState("Gəncə");
+  const [category, setCategory] = useState("Paltar");
+  const [sellerName, setSellerName] = useState("");
+  const [sellerPhone, setSellerPhone] = useState("");
+  const [sellerAddress, setSellerAddress] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+
+  const [activeListing, setActiveListing] = useState<Listing | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [msgSender, setMsgSender] = useState("");
+  const [msgPhone, setMsgPhone] = useState("");
+  const [msgText, setMsgText] = useState("");
+
+  const [revealedPhones, setRevealedPhones] = useState<Record<string, boolean>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function loadListings() {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/listings", { cache: "no-store" });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error || "Elanlar yüklənmədi");
+      setItems(json.data || []);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadListings().catch((e: unknown) =>
+      setError(e instanceof Error ? e.message : "Xəta")
+    );
+  }, []);
+
+  const filteredItems = useMemo(() => {
+    return items.filter((item) => {
+      const matchesCat =
+        selectedCategory === "Hamısı" || (item.category || "Digər") === selectedCategory;
+      const matchesCity =
+        selectedCity === "Hamısı" ||
+        String(item.city || item.seller_address || "")
+          .toLowerCase()
+          .includes(selectedCity.toLowerCase());
+      const q = search.trim().toLowerCase();
+      const matchesQuery =
+        !q ||
+        String(item.title || "").toLowerCase().includes(q) ||
+        String(item.description || "").toLowerCase().includes(q) ||
+        String(item.seller_address || "").toLowerCase().includes(q) ||
+        String(item.seller_name || "").toLowerCase().includes(q);
+      return matchesCat && matchesCity && matchesQuery;
+    });
+  }, [items, search, selectedCity, selectedCategory]);
+
+  async function handleCreateListing(e: FormEvent) {
     e.preventDefault();
-    if (!basliq.trim() || !elaqe.trim()) return;
+    setError(null);
 
-    const yeniElan: Elan = {
-      id: Date.now(),
-      title: basliq.trim(),
-      city: seher,
-      category: kateqoriya,
-      description: tesvir.trim() || "Əlavə qeyd yazılmayıb.",
-      contact: elaqe.trim(),
-      status: "Aktiv",
-    };
+    if (!title.trim() || !sellerName.trim() || !sellerPhone.trim() || !sellerAddress.trim()) {
+      setError("Başlıq, ad, telefon nömrəsi və ünvan mütləq doldurulmalıdır.");
+      return;
+    }
 
-    setElanlar([yeniElan, ...elanlar]);
-    setBasliq("");
-    setTesvir("");
-    setElaqe("");
-    setFormaAcik(false);
-  };
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("title", title.trim());
+      fd.append("description", description.trim());
+      fd.append("city", city);
+      fd.append("category", category);
+      fd.append("seller_name", sellerName.trim());
+      fd.append("seller_phone", sellerPhone.trim());
+      fd.append("seller_address", sellerAddress.trim());
+      if (file) fd.append("image", file);
+
+      const res = await fetch("/api/listings", { method: "POST", body: fd });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error || "Elan paylaşılmadı");
+
+      setTitle("");
+      setDescription("");
+      setSellerName("");
+      setSellerPhone("");
+      setSellerAddress("");
+      setFile(null);
+      setShowCreateForm(false);
+      await loadListings();
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Xəta");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function openChat(listing: Listing) {
+    setError(null);
+    setActiveListing(listing);
+    const { data, error: err } = await supabase
+      .from("messages")
+      .select("id, body, sender_name, created_at")
+      .eq("listing_id", listing.id)
+      .order("created_at", { ascending: true });
+    if (err) setError(err.message);
+    else setMessages(data ?? []);
+  }
+
+  async function sendMessage(e: FormEvent) {
+    e.preventDefault();
+    if (!activeListing) return;
+
+    if (!msgSender.trim() || !msgText.trim()) {
+      setError("Mesaj yazmaq üçün adınızı və mesaj mətnini daxil edin.");
+      return;
+    }
+
+    setError(null);
+    const finalName = msgPhone.trim()
+      ? `${msgSender.trim()} (${msgPhone.trim()})`
+      : msgSender.trim();
+
+    const { error: err } = await supabase.from("messages").insert({
+      listing_id: activeListing.id,
+      sender_name: finalName,
+      body: msgText.trim(),
+    });
+    if (err) {
+      setError(err.message);
+      return;
+    }
+    setMsgText("");
+    await openChat(activeListing);
+  }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Yuxarı başlıq (Header) */}
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-          <div>
-            <h1 className="text-2xl font-bold text-emerald-600">PulsuzBazar</h1>
-            <p className="text-xs text-slate-500">
-              Qiymət yoxdur — ehtiyacın varsa, gəl apar!
-            </p>
+    <div className="min-h-screen flex flex-col bg-[#f5f7f6] text-slate-900">
+      {/* Üst panel (Header) */}
+      <header className="sticky top-0 z-20 bg-white border-b border-slate-200/80 shadow-xs">
+        <div className="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl shadow-xs">
+              🤲💚
+            </div>
+            <div>
+              <h1 className="text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                Pulsuz<span className="text-emerald-600">Bazar</span>
+              </h1>
+              <p className="text-xs text-slate-500 mt-1">
+                Qiymət yoxdur — ehtiyacın varsa, gəl apar
+              </p>
+            </div>
           </div>
+
           <button
-            onClick={() => setFormaAcik(!formaAcik)}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+            onClick={() => {
+              setError(null);
+              setShowCreateForm((v) => !v);
+            }}
+            className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-semibold shadow-sm transition cursor-pointer"
           >
-            {formaAcik ? "Bağla" : "+ Pulsuz elan yerləşdir"}
+            {showCreateForm ? "Bağla ✕" : "+ Yeni Elan"}
           </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        {/* Yeni elan yerləşdirmə forması */}
-        {formaAcik && (
-          <form
-            onSubmit={elanElaveEt}
-            className="mb-6 rounded-xl border border-emerald-200 bg-white p-5 shadow-sm"
-          >
-            <h2 className="mb-4 text-lg font-semibold text-slate-800">
-              Yeni pulsuz elan əlavə et
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input
-                type="text"
-                placeholder="Əşyanın adı (məs: Qış ayaqqabısı 42 ölçü)"
-                value={basliq}
-                onChange={(e) => setBasliq(e.target.value)}
-                required
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
-              />
-              <input
-                type="text"
-                placeholder="Əlaqə / Görüş yeri (məs: Gəncə, Mərkəz)"
-                value={elaqe}
-                onChange={(e) => setElaqe(e.target.value)}
-                required
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
-              />
-              <select
-                value={seher}
-                onChange={(e) => setSeher(e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
-              >
-                {seherler
-                  .filter((s) => s !== "Hamısı")
-                  .map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-              </select>
-              <select
-                value={kateqoriya}
-                onChange={(e) => setKateqoriya(e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
-              >
-                {kateqoriyalar
-                  .filter((k) => k !== "Hamısı")
-                  .map((k) => (
-                    <option key={k} value={k}>
-                      {k}
-                    </option>
-                  ))}
-              </select>
-            </div>
-            <textarea
-              placeholder="Əşyanın vəziyyəti barədə qısa məlumat..."
-              value={tesvir}
-              onChange={(e) => setTesvir(e.target.value)}
-              rows={3}
-              className="mt-4 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
-            />
-            <button
-              type="submit"
-              className="mt-4 rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
-            >
-              Elanı dərc et
-            </button>
-          </form>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+        {error && (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+            {error}
+          </div>
         )}
 
-        {/* Axtarış və filtrlər */}
-        <div className="mb-6 grid gap-3 rounded-xl bg-white p-4 shadow-sm sm:grid-cols-3">
+        {/* Yeni elan formu (yalnız "+ Yeni Elan" düyməsinə basanda açılır) */}
+        {showCreateForm && (
+          <section className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <div className="mb-4">
+              <h2 className="text-lg font-bold text-slate-900">Yeni pulsuz elan əlavə et</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Qeydiyyat tələb olunmur — yalnız ad, telefon və ünvan qeyd etmək mütləqdir.
+              </p>
+            </div>
+
+            <form onSubmit={handleCreateListing} className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input
+                type="text"
+                placeholder="Əşyanın adı (məs: Qış ayaqqabısı 42 ölçü) *"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                required
+              />
+              <input
+                type="text"
+                placeholder="Əlaqə / Görüş yeri (məs: Gəncə, Mərkəz) *"
+                value={sellerAddress}
+                onChange={(e) => setSellerAddress(e.target.value)}
+                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                required
+              />
+              <select
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+              >
+                {CITIES.filter((c) => c !== "Hamısı").map((c) => (
+                  <option key={c} value={c}>
+                    📍 {c}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+              >
+                {CATEGORIES.filter((c) => c !== "Hamısı").map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="text"
+                placeholder="Adınız *"
+                value={sellerName}
+                onChange={(e) => setSellerName(e.target.value)}
+                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                required
+              />
+              <input
+                type="tel"
+                placeholder="Telefon nömrəsi (məs: 055-000-00-00) *"
+                value={sellerPhone}
+                onChange={(e) => setSellerPhone(e.target.value)}
+                className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+                required
+              />
+              <textarea
+                placeholder="Əşyanın vəziyyəti barədə qısa məlumat..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={3}
+                className="sm:col-span-2 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+              />
+              <label className="sm:col-span-2 flex items-center justify-between rounded-xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 px-4 py-3 text-sm font-medium text-emerald-700 cursor-pointer hover:bg-emerald-50">
+                <span>📷 Şəkil əlavə et</span>
+                <span className="text-xs text-slate-600 truncate max-w-[240px]">
+                  {file ? file.name : "Fayl seçilməyib"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                  className="hidden"
+                />
+              </label>
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-sm font-semibold shadow-sm disabled:opacity-50 cursor-pointer"
+                >
+                  {busy ? "Dərc olunur..." : "🚀 Elanı dərc et"}
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
+
+        {/* Axtarış və Filtrlər */}
+        <section className="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-xs grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input
-            type="text"
-            placeholder="Nə axtarırsan? (məs: gödəkçə, kitab...)"
-            value={axtaris}
-            onChange={(e) => setAxtaris(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="🔍 Nə axtarırsan? (məs: gödəkçə, kitab...)"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-emerald-500 focus:outline-none"
           />
           <select
-            value={secilmisSeher}
-            onChange={(e) => setSecilmisSeher(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-emerald-500 focus:outline-none"
           >
-            {seherler.map((s) => (
-              <option key={s} value={s}>
-                Şəhər: {s}
+            {CITIES.map((c) => (
+              <option key={c} value={c}>
+                Şəhər: {c}
               </option>
             ))}
           </select>
           <select
-            value={secilmisKateqoriya}
-            onChange={(e) => setSecilmisKateqoriya(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-emerald-500 focus:outline-none"
           >
-            {kateqoriyalar.map((k) => (
-              <option key={k} value={k}>
-                Kateqoriya: {k}
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                Kateqoriya: {c}
               </option>
             ))}
           </select>
-        </div>
+        </section>
 
-        {/* Elanlar siyahısı */}
-        {filtrlenmisElanlar.length === 0 ? (
-          <div className="rounded-xl bg-white p-8 text-center text-slate-500 shadow-sm">
-            Axtarışa uyğun pulsuz elan tapılmadı.
-          </div>
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtrlenmisElanlar.map((elan) => (
+        {/* Elan kartları */}
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Array.from({ length: 6 }).map((_, i) => (
               <div
-                key={elan.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md"
-              >
-                <div>
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-                      {elan.category}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        elan.status === "Aktiv"
-                          ? "bg-blue-50 text-blue-700"
-                          : "bg-amber-50 text-amber-700"
-                      }`}
-                    >
-                      {elan.status}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-semibold text-slate-900">{elan.title}</h3>
-                  <p className="mt-1 text-xs font-medium text-slate-500">{elan.city}</p>
-                  <p className="mt-2 text-sm text-slate-600">{elan.description}</p>
-                </div>
-
-                <div className="mt-4 border-t border-slate-100 pt-3">
-                  <p className="text-xs font-semibold text-slate-700">{elan.contact}</p>
-                </div>
-              </div>
+                key={i}
+                className="rounded-2xl bg-white border border-slate-200 p-4 h-44 animate-pulse"
+              />
             ))}
           </div>
+        ) : filteredItems.length === 0 ? (
+          <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center space-y-3">
+            <div className="text-3xl">📦</div>
+            <p className="text-base font-bold text-slate-900">Hələ uyğun elan yoxdur</p>
+            <p className="text-sm text-slate-500">
+              İlk pulsuz elanı sən yerləşdirib kiməsə kömək edə bilərsən.
+            </p>
+            <button
+              onClick={() => setShowCreateForm(true)}
+              className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold cursor-pointer"
+            >
+              + Yeni Elan
+            </button>
+          </div>
+        ) : (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredItems.map((item) => {
+              const isRevealed = !!revealedPhones[item.id];
+              return (
+                <li
+                  key={item.id}
+                  className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${categoryBadgeStyle(
+                          item.category
+                        )}`}
+                      >
+                        {item.category || "Digər"}
+                      </span>
+                      <span className="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 px-2.5 py-0.5 text-[11px] font-semibold">
+                        Aktiv
+                      </span>
+                    </div>
+
+                    <div className="flex gap-3 justify-between">
+                      <div className="min-w-0 space-y-1">
+                        <h3 className="font-bold text-base text-slate-900 line-clamp-2">
+                          {item.title ?? `Elan #${item.id}`}
+                        </h3>
+                        <p className="text-xs font-medium text-slate-500">
+                          {item.city || "Azərbaycan"}
+                        </p>
+                        {item.description && (
+                          <p className="text-xs text-slate-600 line-clamp-2 pt-0.5">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+
+                      {item.image_url ? (
+                        <img
+                          src={item.image_url}
+                          alt={item.title ?? "Elan şəkli"}
+                          className="w-20 h-20 shrink-0 rounded-xl object-cover border border-slate-100 bg-slate-50"
+                        />
+                      ) : (
+                        <div className="w-20 h-20 shrink-0 rounded-xl border border-slate-100 bg-emerald-50/50 flex items-center justify-center text-2xl">
+                          🎁
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-slate-600">
+                      <span className="truncate">
+                        {item.seller_address ? `📍 ${item.seller_address}` : ""}
+                      </span>
+                      {item.seller_phone &&
+                        (isRevealed ? (
+                          <a
+                            href={`tel:${item.seller_phone}`}
+                            className="font-bold text-emerald-700 hover:underline"
+                          >
+                            📞 {item.seller_phone}
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setRevealedPhones((prev) => ({
+                                ...prev,
+                                [item.id]: true,
+                              }))
+                            }
+                            className="font-semibold text-emerald-700 hover:underline cursor-pointer"
+                          >
+                            Əlaqə: Nömrəni göstər
+                          </button>
+                        ))}
+                    </div>
+
+                    <button
+                      onClick={() => openChat(item)}
+                      className="w-full rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-2 text-xs font-bold transition cursor-pointer"
+                    >
+                      💬 Mesaj yaz
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </main>
 
-      {/* Aşağı hissə (Footer - Müəllif imzası və əlaqə) */}
-      <footer className="mt-12 border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-6 text-center">
-          <p className="text-sm font-medium text-slate-700">
-            Bu platforma ehtiyacı olanlara kömək məqsədilə{" "}
-            <span className="font-bold text-emerald-600">Əli Məmmədov</span>{" "}
-            tərəfindən sıfır büdcə ilə yaradılıb.
-          </p>
-          <p className="mt-2 text-sm text-slate-600">
-            Şikayət və tövsiyələr üçün əlaqə nömrəsi:{" "}
-            <a
-              href="tel:+994558202244"
-              className="font-semibold text-emerald-600 hover:underline"
-            >
-              +994 55 820 22 44
-            </a>
-          </p>
-          <div className="mt-3">
-            <a
-              href="https://wa.me/994558202244"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-lg bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
-            >
-              WhatsApp ilə əlaqə
-            </a>
-          </div>
-        </div>
+      {/* Alt hissə (Footer) */}
+      <footer className="bg-white border-t border-slate-200 mt-10 py-6 px-4 text-center text-xs sm:text-sm text-slate-600 space-y-2">
+        <p>
+          Bu platforma ehtiyacı olanlara kömək məqsədilə{" "}
+          <span className="font-bold text-emerald-700">Əli Məmmədov</span> tərəfindən
+          yaradılıb
+        </p>
+        <p>
+          Şikayət və tövsiyələr üçün əlaqə nömrəsi:{" "}
+          <a href="tel:+994558202244" className="font-bold text-emerald-700 hover:underline">
+            +994 55 820 22 44
+          </a>
+        </p>
+        <p>
+          <a
+            href="https://wa.me/994558202244"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 hover:text-emerald-700 hover:underline"
+          >
+            WhatsApp ilə əlaqə
+          </a>
+        </p>
       </footer>
+
+      {/* Mesajlaşma modalı */}
+      {activeListing && (
+        <div className="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <section className="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 bg-emerald-600 text-white">
+              <div className="min-w-0">
+                <h2 className="font-bold text-sm truncate">{activeListing.title}</h2>
+                <p className="text-[11px] text-emerald-100">Satıcı ilə mesajlaşma</p>
+              </div>
+              <button
+                onClick={() => setActiveListing(null)}
+                className="rounded-lg bg-white/15 hover:bg-white/25 px-2.5 py-1 text-xs font-semibold cursor-pointer"
+              >
+                Bağla ✕
+              </button>
+            </div>
+
+            <div className="p-4 space-y-3">
+              <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                {messages.length === 0 ? (
+                  <p className="text-xs text-slate-500 text-center py-6">
+                    Hələ mesaj yoxdur. İlk mesajı sən yaz.
+                  </p>
+                ) : (
+                  messages.map((m) => (
+                    <div
+                      key={m.id}
+                      className="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-sm"
+                    >
+                      <div className="text-xs font-bold text-emerald-700">
+                        {m.sender_name ?? "İstifadəçi"}
+                      </div>
+                      <div className="text-slate-800 mt-0.5">{m.body}</div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <form onSubmit={sendMessage} className="space-y-2 pt-2 border-t border-slate-100">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    value={msgSender}
+                    onChange={(e) => setMsgSender(e.target.value)}
+                    placeholder="Adınız *"
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    required
+                  />
+                  <input
+                    value={msgPhone}
+                    onChange={(e) => setMsgPhone(e.target.value)}
+                    placeholder="Telefon nömrəniz (opsional)"
+                    className="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    value={msgText}
+                    onChange={(e) => setMsgText(e.target.value)}
+                    placeholder="Mesaj yaz..."
+                    className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    required
+                  />
+                  <button className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold cursor-pointer">
+                    Göndər
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
