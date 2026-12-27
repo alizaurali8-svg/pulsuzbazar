@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+const WHATSAPP_NUMBER = "994558202244";
+const CURRENT_YEAR = 2026;
+
 const FEATURED_WATCHES = [
   {
     id: "vanguard-chrono",
@@ -30,9 +33,11 @@ const FEATURED_WATCHES = [
   },
 ];
 
-export default function HomePage() {
-  const whatsappNumber = "994500000000"; // öz WhatsApp nömrənizi yazın
+function getWhatsAppUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
+export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
       {/* Yuxarı Menyu */}
@@ -60,9 +65,9 @@ export default function HomePage() {
           </nav>
 
           <a
-            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+            href={getWhatsAppUrl(
               "Salam, WATCHAM saatları barədə məlumat almaq istəyirəm."
-            )}`}
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded border border-[#d4af37]/60 px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#e8cf7d] transition hover:bg-[#d4af37] hover:text-black"
@@ -98,9 +103,9 @@ export default function HomePage() {
                 KOLLEKSİYAYA BAX
               </Link>
               <a
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                href={getWhatsAppUrl(
                   "Salam, saat seçimi üçün kömək istəyirəm."
-                )}`}
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded border border-white/25 px-6 py-3 text-xs font-medium tracking-[0.16em] text-zinc-100 transition hover:border-[#d4af37] hover:text-[#e8cf7d]"
@@ -167,12 +172,12 @@ export default function HomePage() {
                   {watch.price}
                 </span>
                 <a
-                  href={`https://wa.me/${+994558202244}?text=${encodeURIComponent(
+                  href={getWhatsAppUrl(
                     `Salam, WATCHAM "${watch.name}" (${watch.price}) saatını sifariş etmək istəyirəm.`
-                  )}`}
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded px-3.5 py-1.5 text-[11px] font-medium tracking-[0.12em] uppercase transition ${
+                  className={`rounded px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition ${
                     watch.badgeStyle === "gold"
                       ? "border border-[#d4af37]/70 bg-[#d4af37]/10 text-[#e8cf7d] hover:bg-[#d4af37] hover:text-black"
                       : "border border-white/20 text-zinc-200 hover:border-[#d4af37] hover:text-[#e8cf7d]"
@@ -193,8 +198,15 @@ export default function HomePage() {
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <span>↓ KƏŞF ET</span>
-          <span>WATCHAM © {new Date().getFullYear()}</span>
-          <span>IG · TT · WA</span>
+          <span>WATCHAM © {CURRENT_YEAR}</span>
+          <a
+            href={getWhatsAppUrl("Salam, WATCHAM ilə əlaqə saxlayıram.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition hover:text-[#e8cf7d]"
+          >
+            IG · TT · WA
+          </a>
         </div>
       </footer>
     </div>
