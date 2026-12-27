@@ -1,15 +1,25 @@
 {
-  "name": "WATCHAM — Lüks Saatlar",
+  "name": "WATCHAM — Saat Kolleksiyası",
   "short_name": "WATCHAM",
-  "theme_color": "#0a0a0c",
-  "background_color": "#0a0a0c",
-  "display": "standalone",
+  "description": "Saffir və mineral şüşə, paslanmaz polad və mexaniki qol saatları. Gəncə, Bakı və bütün Azərbaycan üzrə çatdırılma.",
   "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0b09",
+  "theme_color": "#0c0b09",
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
