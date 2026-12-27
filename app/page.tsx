@@ -10,7 +10,7 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-open-heart",
     name: "RADO AUTOMATIC OPEN HEART",
-    category: "Kişi qol saatı",
+    category: "Kişi və qadın (Unisex)",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Açıq mexanik pəncərəli klassik RADO modeli. Qalın polad qolbağı və dəqiq mexaniki işləməsi ilə gündəlik və rəsmi geyimlər üçün ideal seçimdir.",
@@ -22,7 +22,7 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-all-black",
     name: "RADO AUTOMATIC NOIR",
-    category: "Kişi qol saatı",
+    category: "Kişi və qadın (Unisex)",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Tam qara korpus və qolbaq ilə minimalist lüks görünüş. Rəngi getməyən örtük və mineral şüşə ilə uzunömürlü istifadə.",
@@ -34,7 +34,7 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-blue",
     name: "RADO AUTOMATIC MIDNIGHT BLUE",
-    category: "Kişi qol saatı",
+    category: "Kişi və qadın (Unisex)",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Tünd göy siferblat və mat gümüşü polad korpusun zövqlü harmoniyası. Təqvim göstəricili mexaniki model.",
@@ -46,7 +46,7 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-black-dial",
     name: "RADO AUTOMATIC ONYX STEEL",
-    category: "Kişi qol saatı",
+    category: "Kişi və qadın (Unisex)",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Klassik qara siferblat, gümüşü polad qolbaq və təqvim pəncərəsi. Dəqiq mexanizm və möhkəm mineral şüşə.",
@@ -58,7 +58,7 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-slate-gold",
     name: "RADO AUTOMATIC GRAPHITE GOLD",
-    category: "Kişi qol saatı",
+    category: "Kişi və qadın (Unisex)",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Boz-qrafit tonlarda siferblat və qızılı/gümüşü indeks seçimləri ilə xüsusi seriya.",
@@ -104,7 +104,7 @@ export default function HomePage() {
 
           <a
             href={getWhatsAppUrl(
-              "Salam, WATCHAM saatları barədə məlumat almaq istəyirəm."
+              "Salam, WATCHAM kişi və qadın saatları barədə məlumat almaq istəyirəm."
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -129,9 +129,9 @@ export default function HomePage() {
               <span className="text-[#e8cf7d]">ŞEDEVRLƏRİ</span>
             </h1>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Polad material, mineral şüşə və mexaniki işləmə ilə seçilmiş RADO
-              kişi qol saatları. Rəngi getmir. Gəncə, Bakı və bütün Azərbaycan
-              üzrə sürətli çatdırılma.
+              Polad material, mineral şüşə və mexaniki işləmə ilə seçilmiş kişi
+              və qadın qol saatları. Rəngi getmir. Gəncə, Bakı və bütün
+              Azərbaycan üzrə sürətli çatdırılma.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -143,7 +143,7 @@ export default function HomePage() {
               </Link>
               <a
                 href={getWhatsAppUrl(
-                  "Salam, RADO saat seçimi üçün kömək istəyirəm."
+                  "Salam, kişi və ya qadın saat seçimi üçün kömək istəyirəm."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -154,7 +154,7 @@ export default function HomePage() {
             </div>
 
             <p className="mt-8 text-[11px] tracking-[0.22em] text-zinc-500">
-              MEXANİKA · POLAD MATERIAL · MİNERAL ŞÜŞƏ · RƏNGİ GETMİR
+              KİŞİ &amp; QADIN · MEXANİKA · POLAD MATERIAL · MİNERAL ŞÜŞƏ
             </p>
           </div>
 
@@ -249,9 +249,9 @@ export default function HomePage() {
             HAQQIMIZDA
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-            WATCHAM — seçilmiş kişi qol saatlarının rəqəmsal vitrinidir.
-            Bütün sifarişlər birbaşa WhatsApp (+994558202244) üzərindən
-            təsdiqlənir.
+            WATCHAM — kişi və qadın üçün seçilmiş qol saatlarının rəqəmsal
+            vitrinidir. Bütün sifarişlər birbaşa WhatsApp (+994558202244)
+            üzərindən təsdiqlənir.
           </p>
         </div>
       </section>
