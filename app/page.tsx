@@ -29,8 +29,8 @@ type WatchItem = {
 
 const FEATURED_WATCHES: WatchItem[] = [
   {
-    id: "patek-nautilus-silver-blue",
-    name: "PATEK PHILIPPE NAUTILUS (GÖY)",
+    id: "hublot-silver-blue",
+    name: "HUBLOT CLASSIC (GÖY)",
     category: "Kişi qol saatı",
     specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
     description:
@@ -46,8 +46,8 @@ const FEATURED_WATCHES: WatchItem[] = [
     ],
   },
   {
-    id: "patek-nautilus-silver-black",
-    name: "PATEK PHILIPPE NAUTILUS (QARA)",
+    id: "hublot-silver-black",
+    name: "HUBLOT CLASSIC (QARA)",
     category: "Kişi qol saatı",
     specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
     description:
@@ -62,8 +62,8 @@ const FEATURED_WATCHES: WatchItem[] = [
     ],
   },
   {
-    id: "patek-nautilus-silver-green",
-    name: "PATEK PHILIPPE NAUTILUS (YAŞIL)",
+    id: "hublot-silver-green",
+    name: "HUBLOT CLASSIC (YAŞIL)",
     category: "Kişi qol saatı",
     specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
     description:
@@ -78,8 +78,8 @@ const FEATURED_WATCHES: WatchItem[] = [
     ],
   },
   {
-    id: "patek-nautilus-full-black",
-    name: "PATEK PHILIPPE NAUTILUS (TAM QARA)",
+    id: "hublot-full-black",
+    name: "HUBLOT CLASSIC (TAM QARA)",
     category: "Kişi qol saatı",
     specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
     description:
