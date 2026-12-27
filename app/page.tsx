@@ -533,7 +533,6 @@ export default function HomePage() {
   };
 
   return (
-    <WatchamVideoStrip />
     <div className="relative min-h-screen overflow-x-hidden bg-[#0c0b09] text-zinc-100">
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -left-28 top-24 h-80 w-80 rounded-full bg-[#d4af37]/14 blur-[110px]" />
@@ -676,6 +675,16 @@ export default function HomePage() {
         id="kolleksiya"
         className="relative z-10 mx-auto max-w-7xl px-2.5 py-8 sm:px-6 sm:py-16"
       >
+        <div className="mb-6">
+          <WatchamVideoStrip
+            onSelectModel={(video) => {
+              if (video.modelQuery) {
+                setSearchQuery(video.modelQuery);
+              }
+            }}
+          />
+        </div>
+
         <div className="mb-4 flex flex-col gap-3 border-b border-[#d4af37]/20 pb-4 sm:mb-8">
           <div className="flex items-end justify-between gap-2">
             <div>
@@ -735,7 +744,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-2 gap-1.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           {filteredWatches.map((watch) => {
             const activeVariantIndex = selectedVariants[watch.id] ?? 0;
             const activeVariant = watch.variants?.[activeVariantIndex];
@@ -753,19 +762,19 @@ export default function HomePage() {
             return (
               <div
                 key={watch.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#d4af37]/25 bg-gradient-to-b from-[#1a1610] to-[#12110e] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition hover:border-[#e8cf7d]/60 sm:rounded-xl sm:p-6"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#d4af37]/25 bg-gradient-to-b from-[#1a1610] to-[#12110e] p-2 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition hover:border-[#e8cf7d]/60 sm:rounded-xl sm:p-5"
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#e8cf7d]/60 to-transparent" />
 
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#d4af37] sm:text-[10px] sm:tracking-[0.2em]">
+                    <p className="truncate text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#d4af37] sm:text-[10px] sm:tracking-[0.2em]">
                       {watch.category}
                     </p>
                     <button
                       type="button"
                       onClick={() => toggleSaved(watch.id)}
-                      className={`rounded px-1.5 py-0.5 text-[9px] transition sm:text-[10px] ${
+                      className={`shrink-0 rounded px-1.5 py-0.5 text-[8.5px] transition sm:text-[10px] ${
                         isSaved
                           ? "bg-[#e8cf7d] font-semibold text-black"
                           : "border border-[#d4af37]/30 text-zinc-300 hover:border-[#e8cf7d]"
@@ -775,15 +784,15 @@ export default function HomePage() {
                     </button>
                   </div>
 
-                  <h3 className="mt-0.5 line-clamp-2 font-serif text-xs tracking-wide text-zinc-100 sm:text-lg sm:tracking-wider">
+                  <h3 className="mt-0.5 line-clamp-2 font-serif text-[10.5px] leading-[1.25] tracking-wide text-zinc-100 sm:text-lg sm:tracking-wider">
                     {activeName}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-[10px] text-zinc-400 sm:text-xs">
+                  <p className="mt-1 line-clamp-2 text-[9px] leading-[1.25] text-zinc-400 sm:text-xs">
                     {watch.specs}
                   </p>
 
                   {watch.variants && (
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       {watch.variants.map((v, i) => (
                         <button
                           key={v.label}
@@ -795,7 +804,7 @@ export default function HomePage() {
                             }))
                           }
                           title={v.label}
-                          className={`h-4 w-4 rounded-full border transition sm:h-5 sm:w-5 ${
+                          className={`h-3.5 w-3.5 rounded-full border transition sm:h-5 sm:w-5 ${
                             i === activeVariantIndex
                               ? "scale-110 border-[#f5df8e] ring-2 ring-[#e8cf7d]/50"
                               : "border-white/30 opacity-80 hover:opacity-100"
@@ -818,7 +827,7 @@ export default function HomePage() {
                       details: watch.details,
                     })
                   }
-                  className="relative my-3 flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-4 sm:h-52 sm:aspect-auto sm:rounded-lg"
+                  className="relative my-2 flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-4 sm:h-52 sm:aspect-auto sm:rounded-lg"
                   title="Şəkli böyüt"
                 >
                   <img
@@ -833,13 +842,13 @@ export default function HomePage() {
                   )}
                 </button>
 
-                <p className="mb-3 line-clamp-3 text-[10px] leading-snug text-zinc-300/85 sm:mb-4 sm:line-clamp-none sm:text-xs sm:leading-relaxed">
+                <p className="mb-2.5 line-clamp-3 text-[9.5px] leading-[1.35] text-zinc-300/85 sm:mb-4 sm:text-xs sm:leading-relaxed">
                   {watch.description}
                 </p>
 
-                <div className="space-y-2 border-t border-[#d4af37]/20 pt-2.5 sm:pt-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-medium text-[#f0d884] sm:text-lg">
+                <div className="space-y-1.5 border-t border-[#d4af37]/20 pt-2 sm:space-y-2 sm:pt-4">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-semibold text-[#f0d884] sm:text-lg">
                       {watch.price}
                     </span>
                     <button
@@ -850,31 +859,31 @@ export default function HomePage() {
                           price: watch.price,
                         })
                       }
-                      className={`rounded px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.1em] transition sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em] ${
+                      className={`rounded px-2 py-1 text-[9px] font-medium uppercase tracking-[0.08em] transition sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.12em] ${
                         watch.badgeStyle === "gold"
-                          ? "border border-[#e8cf7d]/80 bg-[#d4af37]/15 text-[#f0d884] hover:bg-[#d4af37] hover:text-black"
-                          : "border border-[#d4af37]/35 text-zinc-100 hover:border-[#e8cf7d] hover:text-[#e8cf7d]"
+                          ? "border border-[#e8cf7d]/70 bg-gradient-to-r from-[#d4af37]/30 to-[#f5df8e]/20 text-[#fff0b8] hover:from-[#d4af37] hover:to-[#e8cf7d] hover:text-black"
+                          : "border border-[#d4af37]/40 bg-zinc-900/80 text-zinc-200 hover:border-[#e8cf7d] hover:text-[#f0d884]"
                       }`}
                     >
                       {watch.badge}
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 text-[10px] text-zinc-400">
+                  <div className="flex items-center justify-between gap-1 text-[9px] sm:text-[11px]">
                     <button
                       type="button"
                       onClick={() => handleCopyLink(watch)}
-                      className="transition hover:text-[#e8cf7d]"
+                      className="truncate text-zinc-400 transition hover:text-[#e8cf7d]"
                     >
                       {copiedId === watch.id ? "✓ Kopyalandı" : "Linki kopyala"}
                     </button>
                     <a
                       href={getWhatsAppUrl(
-                        `Salam, WATCHAM "${activeName}" (${watch.price}) saatını sifariş etmək istəyirəm.`
+                        `Salam, WATCHAM-dan "${activeName}" (${watch.price}) saatı ilə maraqlanıram.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#e8cf7d]/90 hover:underline"
+                      className="shrink-0 text-[#d4af37] hover:underline"
                     >
                       Birbaşa WA →
                     </a>
@@ -888,33 +897,59 @@ export default function HomePage() {
 
       <section
         id="vitrin"
-        className="relative z-10 border-t border-[#d4af37]/20 bg-gradient-to-b from-[#17130c] to-[#110f0b] px-3 py-10 sm:px-6 sm:py-14"
+        className="relative z-10 border-t border-[#d4af37]/20 bg-[#110f0b]/80 py-12 sm:py-16"
       >
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-6 text-center text-xs font-medium tracking-[0.25em] text-[#e8cf7d] sm:mb-8">
-            ✦ VİTRİN & DETALLAR ✦
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+          <div className="mb-6 flex flex-col justify-between gap-2 sm:mb-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[10px] tracking-[0.24em] text-[#d4af37] sm:text-xs">
+                CANLI DETALLAR
+              </p>
+              <h2 className="mt-1 font-serif text-xl text-zinc-100 sm:text-3xl">
+                WATCHAM Vitrin Anları
+              </h2>
+            </div>
+            <div className="flex gap-3 text-xs">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-[#d4af37]/40 px-3 py-1.5 text-[#f0d884] transition hover:bg-[#d4af37]/15"
+              >
+                Instagram
+              </a>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-[#d4af37]/40 px-3 py-1.5 text-[#f0d884] transition hover:bg-[#d4af37]/15"
+              >
+                TikTok
+              </a>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3 sm:gap-6">
             {SHOWCASE_MOMENTS.map((m) => (
               <div
                 key={m.title}
-                className="overflow-hidden rounded-xl border border-[#d4af37]/25 bg-[#19150e]"
+                className="overflow-hidden rounded-xl border border-[#d4af37]/25 bg-[#17140e]"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-black/40">
+                <div className="aspect-[4/3] overflow-hidden bg-black/50">
                   <img
                     src={m.image}
                     alt={m.title}
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="p-4 sm:p-5">
-                  <p className="text-[10px] tracking-[0.2em] text-[#d4af37]">
+                <div className="p-4">
+                  <span className="text-[10px] tracking-[0.2em] text-[#d4af37]">
                     {m.tag}
-                  </p>
-                  <h3 className="mt-1 font-serif text-base text-[#f0d884]">
+                  </span>
+                  <h3 className="mt-1 font-serif text-base text-zinc-100">
                     {m.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-zinc-300/85">{m.note}</p>
+                  <p className="mt-1 text-xs text-zinc-400">{m.note}</p>
                 </div>
               </div>
             ))}
@@ -924,15 +959,21 @@ export default function HomePage() {
 
       <section
         id="olcu"
-        className="relative z-10 border-t border-[#d4af37]/20 bg-[#0e0c09] px-3 py-10 sm:px-6 sm:py-14"
+        className="relative z-10 border-t border-[#d4af37]/20 bg-[#13110d]/90 py-12 sm:py-16"
       >
-        <div className="mx-auto max-w-3xl rounded-2xl border border-[#d4af37]/30 bg-[#17140d] p-5 sm:p-7">
-          <h2 className="text-center text-xs font-medium tracking-[0.25em] text-[#e8cf7d]">
-            ✦ BİLƏK ÖLÇÜSÜ BƏLƏDÇİSİ ✦
-          </h2>
-          <div className="mt-5 flex flex-col items-center gap-4 sm:flex-row">
-            <label className="w-full text-xs text-zinc-300 sm:w-auto">
-              Bilək çevrəsi (sm):
+        <div className="mx-auto grid max-w-7xl gap-6 px-3 sm:px-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-[#d4af37]/25 bg-[#18150f] p-5 sm:p-6">
+            <p className="text-[10px] tracking-[0.22em] text-[#d4af37]">
+              ÖLÇÜ BƏLƏDÇİSİ
+            </p>
+            <h2 className="mt-1 font-serif text-xl text-zinc-100 sm:text-2xl">
+              Biləyinizə Uyğun Saat Seçimi
+            </h2>
+            <p className="mt-2 text-xs text-zinc-400 sm:text-sm">
+              Bilək çevrənizi santimetrlə daxil edin — qolbaq və kəmər üçün qısa
+              tövsiyə görəcəksiniz.
+            </p>
+            <div className="mt-4 flex items-center gap-3">
               <input
                 type="number"
                 step="0.5"
@@ -940,36 +981,25 @@ export default function HomePage() {
                 max="25"
                 value={wristCm}
                 onChange={(e) => setWristCm(e.target.value)}
-                className="ml-2 w-24 rounded-lg border border-[#d4af37]/40 bg-black/50 px-3 py-2 text-sm text-[#f0d884] focus:border-[#e8cf7d] focus:outline-none"
+                className="w-28 rounded-lg border border-[#d4af37]/40 bg-[#0e0c09] px-3 py-2 text-sm text-[#f5df8e] focus:border-[#e8cf7d] focus:outline-none"
               />
-            </label>
-            <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
+              <span className="text-xs text-zinc-400">sm</span>
+            </div>
+            <p className="mt-3 rounded-lg border border-[#d4af37]/20 bg-[#110f0b] p-3 text-xs leading-relaxed text-zinc-200 sm:text-sm">
               {wristAdvice}
             </p>
           </div>
-        </div>
-      </section>
 
-      <section
-        id="catdirilma"
-        className="relative z-10 border-t border-[#d4af37]/20 bg-[#12100b] px-3 py-10 sm:px-6 sm:py-14"
-      >
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-6 text-center text-xs font-medium tracking-[0.25em] text-[#e8cf7d] sm:mb-8">
-            ✦ ÇATDIRILMA VƏ XİDMƏT ✦
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
-            {DELIVERY_FEATURES.map((item) => (
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            {DELIVERY_FEATURES.map((f) => (
               <div
-                key={item.title}
-                className="rounded-xl border border-[#d4af37]/25 bg-[#19150e]/90 p-5 sm:p-6"
+                key={f.title}
+                className="rounded-xl border border-[#d4af37]/20 bg-[#18150f] p-4"
               >
-                <h3 className="font-serif text-base text-[#f0d884]">
-                  {item.title}
+                <h3 className="font-serif text-sm text-[#e8cf7d] sm:text-base">
+                  {f.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-300/85 sm:text-sm">
-                  {item.text}
-                </p>
+                <p className="mt-1 text-xs text-zinc-400">{f.text}</p>
               </div>
             ))}
           </div>
@@ -978,27 +1008,25 @@ export default function HomePage() {
 
       <section
         id="faq"
-        className="relative z-10 border-t border-[#d4af37]/20 bg-[#0e0c09] px-3 py-10 sm:px-6 sm:py-14"
+        className="relative z-10 border-t border-[#d4af37]/20 bg-[#0f0d0a] py-12 sm:py-16"
       >
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-6 text-center text-xs font-medium tracking-[0.25em] text-[#e8cf7d] sm:mb-8">
-            ✦ TEZ-TEZ VERİLƏN SUALLAR ✦
+        <div className="mx-auto max-w-4xl px-3 sm:px-6">
+          <p className="text-center text-[10px] tracking-[0.24em] text-[#d4af37] sm:text-xs">
+            MƏLUMAT MƏRKƏZİ
+          </p>
+          <h2 className="mt-1 text-center font-serif text-xl text-zinc-100 sm:text-3xl">
+            Tez-tez Verilən Suallar
           </h2>
-          <div className="space-y-3 sm:space-y-4">
+          <div className="mt-6 space-y-3">
             {FAQ_ITEMS.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-xl border border-[#d4af37]/25 bg-[#17140d] p-4 sm:p-5"
+                className="group rounded-xl border border-[#d4af37]/25 bg-[#17140e] p-4"
               >
-                <summary className="cursor-pointer list-none text-sm font-medium text-zinc-100 marker:hidden">
-                  <div className="flex items-center justify-between gap-4">
-                    <span>{item.q}</span>
-                    <span className="shrink-0 text-lg leading-none text-[#e8cf7d] transition group-open:rotate-45">
-                      +
-                    </span>
-                  </div>
+                <summary className="cursor-pointer list-none text-sm font-medium text-[#f0d884]">
+                  {item.q}
                 </summary>
-                <p className="mt-3 border-t border-[#d4af37]/20 pt-3 text-xs leading-relaxed text-zinc-300/85 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-zinc-300 sm:text-sm">
                   {item.a}
                 </p>
               </details>
@@ -1007,245 +1035,131 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer
-        id="elaqe"
-        className="relative z-10 border-t border-[#d4af37]/25 bg-[#0c0b09] px-3 pb-24 pt-6 text-[11px] tracking-[0.16em] text-zinc-400 sm:px-6 sm:pb-6 sm:tracking-[0.2em]"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <span className="text-[#e8cf7d]/80">WATCHAM © {CURRENT_YEAR}</span>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+      <footer className="relative z-10 border-t border-[#d4af37]/25 bg-[#0b0a08] py-8 text-center text-xs text-zinc-400">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
+          <span className="font-serif tracking-[0.2em] text-[#e8cf7d]">
+            WATCHAM · © {CURRENT_YEAR}
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition hover:text-[#e8cf7d]"
+              className="hover:text-[#e8cf7d]"
             >
-              INSTAGRAM · WATCHAM.AZ
+              Instagram
             </a>
             <a
               href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition hover:text-[#e8cf7d]"
+              className="hover:text-[#e8cf7d]"
             >
-              TIKTOK · WATCHAM.AZ
+              TikTok
             </a>
             <a
-              href={getWhatsAppUrl("Salam, WATCHAM ilə əlaqə saxlayıram.")}
+              href={getWhatsAppUrl("Salam, WATCHAM əlaqə.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition hover:text-[#e8cf7d]"
+              className="text-[#f0d884] hover:underline"
             >
-              WA · +994558202244
+              WhatsApp: +994 55 820 22 44
             </a>
           </div>
         </div>
       </footer>
 
-      <a
-        href={getWhatsAppUrl("Salam, WATCHAM saatları barədə yazmaq istəyirəm.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp ilə əlaqə"
-        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-[#e8cf7d]/80 bg-gradient-to-r from-[#231c0f] to-[#14110b] px-4 py-2.5 text-xs font-semibold tracking-wider text-[#f0d884] shadow-[0_10px_30px_rgba(212,175,55,0.28)] backdrop-blur-md transition hover:scale-105 hover:bg-[#d4af37] hover:text-black sm:bottom-5 sm:right-5 sm:py-3"
-      >
-        <span>WhatsApp</span>
-      </a>
-
-      {orderModal && (
+      {selectedWatch && (
         <div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm"
-          onClick={() => setOrderModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+          onClick={() => setSelectedWatch(null)}
         >
-          <form
-            onSubmit={submitQuickOrder}
+          <div
+            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#e8cf7d]/40 bg-[#14120d] p-4 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md space-y-3.5 rounded-2xl border border-[#e8cf7d]/50 bg-[#14110b] p-5"
           >
-            <div className="flex items-start justify-between gap-2">
+            <div className="mb-3 flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-[#d4af37]">
-                  SÜRƏTLİ SİFARİŞ
-                </p>
-                <h3 className="font-serif text-base text-zinc-100">
-                  {orderModal.watchName}
+                <h3 className="font-serif text-base text-[#f5df8e] sm:text-xl">
+                  {selectedWatch.name}
                 </h3>
-                <p className="text-sm font-medium text-[#f0d884]">
-                  {orderModal.price}
+                <p className="text-sm font-medium text-zinc-200">
+                  {selectedWatch.price}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setOrderModal(null)}
-                className="rounded-full border border-white/20 px-2.5 py-1 text-xs text-zinc-300"
+                onClick={() => setSelectedWatch(null)}
+                className="rounded border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-[#e8cf7d]"
               >
-                ✕
+                Bağla ✕
               </button>
             </div>
 
-            <input
-              type="text"
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              placeholder="Adınız (ixtiyari)"
-              className="w-full rounded-lg border border-[#d4af37]/30 bg-black/50 px-3 py-2 text-xs text-zinc-100 focus:border-[#e8cf7d] focus:outline-none"
-            />
-
-            <select
-              value={customerCity}
-              onChange={(e) => setCustomerCity(e.target.value)}
-              className="w-full rounded-lg border border-[#d4af37]/30 bg-black/50 px-3 py-2 text-xs text-zinc-100 focus:border-[#e8cf7d] focus:outline-none"
-            >
-              <option value="Gəncə">Gəncə</option>
-              <option value="Bakı">Bakı</option>
-              <option value="Digər bölgə">Digər bölgə</option>
-            </select>
-
-            <label className="flex items-center gap-2 text-xs text-zinc-300">
-              <input
-                type="checkbox"
-                checked={giftWrap}
-                onChange={(e) => setGiftWrap(e.target.checked)}
-                className="accent-[#d4af37]"
-              />
-              Hədiyyə qablaşdırması istəyirəm
-            </label>
-
-            <button
-              type="submit"
-              className="w-full rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] py-2.5 text-xs font-semibold uppercase tracking-wider text-black"
-            >
-              WhatsApp-a göndər
-            </button>
-          </form>
-        </div>
-      )}
-
-      {selectedWatch && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-4"
-          onClick={() => setSelectedWatch(null)}
-        >
-          <div
-            className="relative flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border border-[#e8cf7d]/50 bg-[#14110b] p-3.5 shadow-2xl sm:p-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedWatch(null)}
-              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/40 bg-black/75 text-lg text-zinc-200 transition hover:border-[#e8cf7d] hover:text-[#e8cf7d] sm:right-4 sm:top-4"
-              aria-label="Bağla"
-            >
-              ✕
-            </button>
-
             <div
-              className="relative flex items-center justify-center"
+              className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-[#d4af37]/25 bg-black"
               onTouchStart={(e) => {
-                touchStartX.current = e.touches[0].clientX;
+                touchStartX.current = e.touches[0]?.clientX ?? null;
               }}
               onTouchEnd={(e) => {
-                if (
-                  touchStartX.current === null ||
-                  selectedWatch.images.length < 2
-                )
-                  return;
-                const delta = e.changedTouches[0].clientX - touchStartX.current;
-                if (delta > 40) showPrev();
-                if (delta < -40) showNext();
+                if (touchStartX.current === null) return;
+                const diff =
+                  touchStartX.current - (e.changedTouches[0]?.clientX ?? 0);
+                if (diff > 40) showNext();
+                if (diff < -40) showPrev();
                 touchStartX.current = null;
               }}
             >
               <img
                 src={selectedWatch.images[selectedWatch.index]}
                 alt={selectedWatch.name}
-                className="max-h-[54dvh] w-full select-none rounded-xl object-contain sm:max-h-[60vh]"
+                className="h-full w-full object-contain"
               />
-
               {selectedWatch.images.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={showPrev}
-                    className="absolute left-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/70 text-xl text-[#f0d884] transition hover:bg-[#d4af37] hover:text-black"
-                    aria-label="Əvvəlki şəkil"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-[#f5df8e]"
                   >
                     ‹
                   </button>
                   <button
                     type="button"
                     onClick={showNext}
-                    className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/70 text-xl text-[#f0d884] transition hover:bg-[#d4af37] hover:text-black"
-                    aria-label="Növbəti şəkil"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-[#f5df8e]"
                   >
                     ›
                   </button>
+                  <span className="absolute bottom-2 right-3 rounded bg-black/75 px-2 py-0.5 text-xs text-[#f0d884]">
+                    {selectedWatch.index + 1} / {selectedWatch.images.length}
+                  </span>
                 </>
               )}
             </div>
 
-            {selectedWatch.images.length > 1 && (
-              <div className="mt-3 flex items-center justify-center gap-2">
-                {selectedWatch.images.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() =>
-                      setSelectedWatch({ ...selectedWatch, index: i })
-                    }
-                    className={`h-2 rounded-full transition-all ${
-                      i === selectedWatch.index
-                        ? "w-6 bg-[#e8cf7d]"
-                        : "w-2 bg-zinc-600 hover:bg-zinc-400"
-                    }`}
-                    aria-label={`Şəkil ${i + 1}`}
-                  />
-                ))}
-              </div>
-            )}
-
-            <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-[#d4af37]/20 bg-black/35 p-3 text-[11px] sm:grid-cols-3">
-              <div>
-                <span className="text-zinc-500">Mexanizm:</span>{" "}
-                <span className="text-zinc-200">
+            <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
+              <div className="rounded-lg border border-[#d4af37]/20 bg-[#1b1710] p-2.5">
+                <span className="text-zinc-400">Mexanizm:</span>{" "}
+                <span className="text-zinc-100">
                   {selectedWatch.details.movement}
                 </span>
               </div>
-              <div>
-                <span className="text-zinc-500">Şüşə:</span>{" "}
-                <span className="text-zinc-200">
+              <div className="rounded-lg border border-[#d4af37]/20 bg-[#1b1710] p-2.5">
+                <span className="text-zinc-400">Şüşə:</span>{" "}
+                <span className="text-zinc-100">
                   {selectedWatch.details.glass}
                 </span>
               </div>
-              <div>
-                <span className="text-zinc-500">Kilid:</span>{" "}
-                <span className="text-zinc-200">
+              <div className="rounded-lg border border-[#d4af37]/20 bg-[#1b1710] p-2.5">
+                <span className="text-zinc-400">Kilid:</span>{" "}
+                <span className="text-zinc-100">
                   {selectedWatch.details.clasp}
-                </span>
-              </div>
-              <div className="col-span-2 sm:col-span-2">
-                <span className="text-zinc-500">Material:</span>{" "}
-                <span className="text-zinc-200">
-                  {selectedWatch.details.material}
-                </span>
-              </div>
-              <div>
-                <span className="text-zinc-500">Su:</span>{" "}
-                <span className="text-zinc-200">
-                  {selectedWatch.details.water}
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col gap-3 border-t border-[#d4af37]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="font-serif text-sm tracking-wider text-zinc-100 sm:text-base">
-                  {selectedWatch.name}
-                </p>
-                <p className="text-sm font-medium text-[#f0d884]">
-                  {selectedWatch.price}
-                </p>
-              </div>
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -1256,12 +1170,79 @@ export default function HomePage() {
                     price: current.price,
                   });
                 }}
-                className="w-full rounded bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:brightness-110 sm:w-auto sm:py-2.5"
+                className="rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-5 py-2.5 text-xs font-semibold tracking-wider text-black"
               >
-                Sürətli sifariş
+                Sürətli Sifariş
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {orderModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm"
+          onClick={() => setOrderModal(null)}
+        >
+          <form
+            onSubmit={submitQuickOrder}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl border border-[#e8cf7d]/40 bg-[#14120d] p-5 shadow-2xl"
+          >
+            <h3 className="font-serif text-lg text-[#f5df8e]">
+              Sürətli WhatsApp Sifariş
+            </h3>
+            <p className="mt-1 text-xs text-zinc-300">
+              {orderModal.watchName} —{" "}
+              <span className="text-[#f0d884]">{orderModal.price}</span>
+            </p>
+
+            <div className="mt-4 space-y-3 text-xs">
+              <div>
+                <label className="mb-1 block text-zinc-400">Adınız</label>
+                <input
+                  type="text"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Məs: Əli"
+                  className="w-full rounded-lg border border-[#d4af37]/30 bg-[#0d0b08] px-3 py-2 text-zinc-100 focus:border-[#e8cf7d] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-zinc-400">Şəhər / Bölgə</label>
+                <input
+                  type="text"
+                  value={customerCity}
+                  onChange={(e) => setCustomerCity(e.target.value)}
+                  className="w-full rounded-lg border border-[#d4af37]/30 bg-[#0d0b08] px-3 py-2 text-zinc-100 focus:border-[#e8cf7d] focus:outline-none"
+                />
+              </div>
+              <label className="flex items-center gap-2 text-zinc-300">
+                <input
+                  type="checkbox"
+                  checked={giftWrap}
+                  onChange={(e) => setGiftWrap(e.target.checked)}
+                />
+                Hədiyyə qablaşdırması istəyirəm
+              </label>
+            </div>
+
+            <div className="mt-5 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setOrderModal(null)}
+                className="flex-1 rounded-lg border border-zinc-700 py-2.5 text-xs text-zinc-300"
+              >
+                Ləğv et
+              </button>
+              <button
+                type="submit"
+                className="flex-1 rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] py-2.5 text-xs font-semibold text-black"
+              >
+                WhatsApp-a Göndər
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>
