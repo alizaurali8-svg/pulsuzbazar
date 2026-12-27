@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const WHATSAPP_NUMBER = "994558202244";
@@ -14,7 +14,87 @@ const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@watcham.az",
 };
 
-const FEATURED_WATCHES = [
+type WatchItem = {
+  id: string;
+  name: string;
+  category: string;
+  specs: string;
+  description: string;
+  price: string;
+  badge: string;
+  badgeStyle: "gold" | "default";
+  image: string;
+  gallery?: string[];
+};
+
+const FEATURED_WATCHES: WatchItem[] = [
+  {
+    id: "patek-nautilus-silver-blue",
+    name: "PATEK PHILIPPE NAUTILUS (GÖY)",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
+    description:
+      "Parlaq boz paslanmaz polad korpus, tünd göy siferblat və rəngi getməyən örtük. Şəklə toxunub yana çəkərək arxa mexanizminə baxa bilərsiniz.",
+    price: "160 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5296608662648466052%20(1).jpg",
+    gallery: [
+      "/watches/5296608662648466052%20(1).jpg",
+      "/watches/5296608662648466061%20(1).jpg",
+      "/watches/5296608662648466049%20(1).jpg",
+    ],
+  },
+  {
+    id: "patek-nautilus-silver-black",
+    name: "PATEK PHILIPPE NAUTILUS (QARA)",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
+    description:
+      "Parlaq boz paslanmaz polad, qara siferblat və açıq mexanik görünüş. Şəklə toxunub yana çəkərək arxa hissəsinə baxa bilərsiniz.",
+    price: "160 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5296608662648466062%20(1).jpg",
+    gallery: [
+      "/watches/5296608662648466062%20(1).jpg",
+      "/watches/5296608662648466049%20(1).jpg",
+    ],
+  },
+  {
+    id: "patek-nautilus-silver-green",
+    name: "PATEK PHILIPPE NAUTILUS (YAŞIL)",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
+    description:
+      "Parlaq boz paslanmaz polad korpus və yaşıl siferblat. Şəklə toxunub yana çəkərək arxa mexanizminə baxa bilərsiniz.",
+    price: "160 AZN",
+    badge: "Məhdud say",
+    badgeStyle: "gold",
+    image: "/watches/5296608662648466048%20(1).jpg",
+    gallery: [
+      "/watches/5296608662648466048%20(1).jpg",
+      "/watches/5296608662648466049%20(1).jpg",
+    ],
+  },
+  {
+    id: "patek-nautilus-full-black",
+    name: "PATEK PHILIPPE NAUTILUS (TAM QARA)",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
+    description:
+      "Tam qara korpus və qolbaq, rəngi getməyən örtük və açıq mexanik pəncərə. Şəklə toxunub yana çəkərək arxa mexanizminə baxa bilərsiniz.",
+    price: "160 AZN",
+    badge: "Məhdud say",
+    badgeStyle: "gold",
+    image: "/watches/5296608662648466056%20(1).jpg",
+    gallery: [
+      "/watches/5296608662648466056%20(1).jpg",
+      "/watches/5296608662648466055%20(1).jpg",
+      "/watches/5296608662648466054%20(1).jpg",
+      "/watches/5296608662648466053%20(1).jpg",
+    ],
+  },
   {
     id: "patek-philippe-silver-green",
     name: "PATEK PHILIPPE (GÜMÜŞÜ KORPUS)",
@@ -23,7 +103,7 @@ const FEATURED_WATCHES = [
     description:
       "Tünd yaşıl siferblatlı və açıq mexanik pəncərəli Patek Philippe modeli. Qəhvəyi dəri kəmər və orijinal PP Eurozamok kilidi ilə.",
     price: "145 AZN",
-    badge: "Yeni",
+    badge: "Sifariş et",
     badgeStyle: "gold",
     image: "/watches/5298860462462148568.jpg",
   },
@@ -140,20 +220,47 @@ function getWhatsAppUrl(message: string) {
 }
 
 export default function HomePage() {
-  const [selectedImage, setSelectedImage] = useState<{
-    src: string;
+  const [selectedWatch, setSelectedWatch] = useState<{
+    images: string[];
+    index: number;
     name: string;
     price: string;
   } | null>(null);
 
+  const touchStartX = useRef<number | null>(null);
+
+  const showPrev = () => {
+    setSelectedWatch((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.images.length) % prev.images.length,
+          }
+        : null
+    );
+  };
+
+  const showNext = () => {
+    setSelectedWatch((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index + 1) % prev.images.length,
+          }
+        : null
+    );
+  };
+
   useEffect(() => {
-    if (!selectedImage) return;
+    if (!selectedWatch) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedImage(null);
+      if (e.key === "Escape") setSelectedWatch(null);
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedImage]);
+  }, [selectedWatch]);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#0c0b09] text-zinc-100">
@@ -206,7 +313,6 @@ export default function HomePage() {
             SİFARİŞ ET
           </a>
         </div>
-        {/* Başlıq altı qızılı bəzək xətti */}
         <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#e8cf7d]/80 to-transparent" />
       </header>
 
@@ -240,9 +346,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-zinc-300/90 sm:mt-6 sm:text-base lg:mx-0">
-              Polad material, mineral şüşə və mexaniki işləmə ilə seçilmiş kişi
-              və qadın qol saatları. Gəncə, Bakı və bütün Azərbaycan üzrə
-              sürətli çatdırılma.
+              Polad material, mineral və saffir şüşə, mexaniki işləmə ilə
+              seçilmiş kişi və qadın qol saatları. Gəncə, Bakı və bütün
+              Azərbaycan üzrə sürətli çatdırılma.
             </p>
 
             <div className="mt-5 flex flex-row flex-wrap justify-center gap-2.5 sm:mt-8 sm:gap-4 lg:justify-start">
@@ -299,7 +405,7 @@ export default function HomePage() {
               SEÇİLMİŞ MODELLƏR
             </h2>
             <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">
-              Böyütmək üçün şəklin üzərinə toxunun
+              Böyütmək və arxasına baxmaq üçün şəklin üzərinə toxunun
             </p>
           </div>
           <span className="shrink-0 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2.5 py-0.5 text-[11px] tracking-[0.14em] text-[#e8cf7d] sm:px-3 sm:text-xs">
@@ -308,69 +414,82 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-          {FEATURED_WATCHES.map((watch) => (
-            <div
-              key={watch.id}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#d4af37]/25 bg-gradient-to-b from-[#1a1610] to-[#12110e] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition hover:border-[#e8cf7d]/60 sm:rounded-xl sm:p-6"
-            >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#e8cf7d]/60 to-transparent" />
+          {FEATURED_WATCHES.map((watch) => {
+            const gallery = watch.gallery?.length
+              ? watch.gallery
+              : [watch.image];
+            const hasMorePhotos = gallery.length > 1;
 
-              <div>
-                <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#d4af37] sm:text-[10px] sm:tracking-[0.2em]">
-                  {watch.category}
-                </p>
-                <h3 className="mt-0.5 line-clamp-2 font-serif text-xs tracking-wide text-zinc-100 sm:text-lg sm:tracking-wider">
-                  {watch.name}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-[10px] text-zinc-400 sm:text-xs">
-                  {watch.specs}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedImage({
-                    src: watch.image,
-                    name: watch.name,
-                    price: watch.price,
-                  })
-                }
-                className="my-3 flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-5 sm:h-56 sm:aspect-auto sm:rounded-lg"
-                title="Şəkli böyüt"
+            return (
+              <div
+                key={watch.id}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#d4af37]/25 bg-gradient-to-b from-[#1a1610] to-[#12110e] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition hover:border-[#e8cf7d]/60 sm:rounded-xl sm:p-6"
               >
-                <img
-                  src={watch.image}
-                  alt={watch.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-              </button>
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#e8cf7d]/60 to-transparent" />
 
-              <p className="mb-3 line-clamp-3 text-[10px] leading-snug text-zinc-300/85 sm:mb-4 sm:line-clamp-none sm:text-xs sm:leading-relaxed">
-                {watch.description}
-              </p>
+                <div>
+                  <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#d4af37] sm:text-[10px] sm:tracking-[0.2em]">
+                    {watch.category}
+                  </p>
+                  <h3 className="mt-0.5 line-clamp-2 font-serif text-xs tracking-wide text-zinc-100 sm:text-lg sm:tracking-wider">
+                    {watch.name}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-[10px] text-zinc-400 sm:text-xs">
+                    {watch.specs}
+                  </p>
+                </div>
 
-              <div className="flex flex-col gap-2 border-t border-[#d4af37]/20 pt-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
-                <span className="text-sm font-medium text-[#f0d884] sm:text-lg">
-                  {watch.price}
-                </span>
-                <a
-                  href={getWhatsAppUrl(
-                    `Salam, WATCHAM "${watch.name}" (${watch.price}) saatını sifariş etmək istəyirəm.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`rounded px-2.5 py-1.5 text-center text-[10px] font-medium uppercase tracking-[0.1em] transition sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em] ${
-                    watch.badgeStyle === "gold"
-                      ? "border border-[#e8cf7d]/80 bg-[#d4af37]/15 text-[#f0d884] hover:bg-[#d4af37] hover:text-black"
-                      : "border border-[#d4af37]/35 text-zinc-100 hover:border-[#e8cf7d] hover:text-[#e8cf7d]"
-                  }`}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedWatch({
+                      images: gallery,
+                      index: 0,
+                      name: watch.name,
+                      price: watch.price,
+                    })
+                  }
+                  className="relative my-3 flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-5 sm:h-56 sm:aspect-auto sm:rounded-lg"
+                  title="Şəkli böyüt"
                 >
-                  {watch.badge}
-                </a>
+                  <img
+                    src={watch.image}
+                    alt={watch.name}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  {hasMorePhotos && (
+                    <span className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[9px] font-medium tracking-wider text-[#f0d884] backdrop-blur-sm sm:bottom-2 sm:right-2 sm:text-[10px]">
+                      1/{gallery.length} ⇄
+                    </span>
+                  )}
+                </button>
+
+                <p className="mb-3 line-clamp-3 text-[10px] leading-snug text-zinc-300/85 sm:mb-4 sm:line-clamp-none sm:text-xs sm:leading-relaxed">
+                  {watch.description}
+                </p>
+
+                <div className="flex flex-col gap-2 border-t border-[#d4af37]/20 pt-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
+                  <span className="text-sm font-medium text-[#f0d884] sm:text-lg">
+                    {watch.price}
+                  </span>
+                  <a
+                    href={getWhatsAppUrl(
+                      `Salam, WATCHAM "${watch.name}" (${watch.price}) saatını sifariş etmək istəyirəm.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`rounded px-2.5 py-1.5 text-center text-[10px] font-medium uppercase tracking-[0.1em] transition sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em] ${
+                      watch.badgeStyle === "gold"
+                        ? "border border-[#e8cf7d]/80 bg-[#d4af37]/15 text-[#f0d884] hover:bg-[#d4af37] hover:text-black"
+                        : "border border-[#d4af37]/35 text-zinc-100 hover:border-[#e8cf7d] hover:text-[#e8cf7d]"
+                    }`}
+                  >
+                    {watch.badge}
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -504,11 +623,11 @@ export default function HomePage() {
         <span>WhatsApp</span>
       </a>
 
-      {/* Böyüdülmüş Şəkil (Lightbox Modal) */}
-      {selectedImage && (
+      {/* Böyüdülmüş Şəkil və Qalereya (Swipe / Ox düymələri ilə) */}
+      {selectedWatch && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-4"
-          onClick={() => setSelectedImage(null)}
+          onClick={() => setSelectedWatch(null)}
         >
           <div
             className="relative flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e8cf7d]/50 bg-[#14110b] p-3.5 shadow-2xl sm:p-4"
@@ -516,31 +635,87 @@ export default function HomePage() {
           >
             <button
               type="button"
-              onClick={() => setSelectedImage(null)}
-              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/40 bg-black/75 text-lg text-zinc-200 transition hover:border-[#e8cf7d] hover:text-[#e8cf7d] sm:right-4 sm:top-4"
+              onClick={() => setSelectedWatch(null)}
+              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/40 bg-black/75 text-lg text-zinc-200 transition hover:border-[#e8cf7d] hover:text-[#e8cf7d] sm:right-4 sm:top-4"
               aria-label="Bağla"
             >
               ✕
             </button>
 
-            <img
-              src={selectedImage.src}
-              alt={selectedImage.name}
-              className="max-h-[62dvh] w-full rounded-xl object-contain sm:max-h-[70vh]"
-            />
+            <div
+              className="relative flex items-center justify-center"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null || selectedWatch.images.length < 2)
+                  return;
+                const delta = e.changedTouches[0].clientX - touchStartX.current;
+                if (delta > 40) showPrev();
+                if (delta < -40) showNext();
+                touchStartX.current = null;
+              }}
+            >
+              <img
+                src={selectedWatch.images[selectedWatch.index]}
+                alt={selectedWatch.name}
+                className="max-h-[60dvh] w-full select-none rounded-xl object-contain sm:max-h-[68vh]"
+              />
+
+              {selectedWatch.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    className="absolute left-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/70 text-xl text-[#f0d884] transition hover:bg-[#d4af37] hover:text-black"
+                    aria-label="Əvvəlki şəkil"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    className="absolute right-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/70 text-xl text-[#f0d884] transition hover:bg-[#d4af37] hover:text-black"
+                    aria-label="Növbəti şəkil"
+                  >
+                    ›
+                  </button>
+                </>
+              )}
+            </div>
+
+            {selectedWatch.images.length > 1 && (
+              <div className="mt-3 flex items-center justify-center gap-2">
+                {selectedWatch.images.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() =>
+                      setSelectedWatch({ ...selectedWatch, index: i })
+                    }
+                    className={`h-2 rounded-full transition-all ${
+                      i === selectedWatch.index
+                        ? "w-6 bg-[#e8cf7d]"
+                        : "w-2 bg-zinc-600 hover:bg-zinc-400"
+                    }`}
+                    aria-label={`Şəkil ${i + 1}`}
+                  />
+                ))}
+              </div>
+            )}
 
             <div className="mt-4 flex flex-col gap-3 border-t border-[#d4af37]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-serif text-sm tracking-wider text-zinc-100 sm:text-base">
-                  {selectedImage.name}
+                  {selectedWatch.name}
                 </p>
                 <p className="text-sm font-medium text-[#f0d884]">
-                  {selectedImage.price}
+                  {selectedWatch.price}
                 </p>
               </div>
               <a
                 href={getWhatsAppUrl(
-                  `Salam, WATCHAM "${selectedImage.name}" (${selectedImage.price}) saatını sifariş etmək istəyirəm.`
+                  `Salam, WATCHAM "${selectedWatch.name}" (${selectedWatch.price}) saatını sifariş etmək istəyirəm.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
