@@ -14,7 +14,93 @@ const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@watcham.az",
 };
 
-type BrandFilter = "all" | "HUBLOT" | "PATEK PHILIPPE" | "RADO";
+const POPULAR_WATCH_BRANDS = [
+  // Ən çox satılan kütləvi, büdcə və az tanınan / bazar seqmenti
+  "Naviforce",
+  "Curren",
+  "Skmei",
+  "Poedagar",
+  "Pagani Design",
+  "San Martin",
+  "Addiesdive",
+  "Steeldive",
+  "Benyar",
+  "Lige",
+  "Megir",
+  "Sanda",
+  "Nibosi",
+  "Olevs",
+  "Forsining",
+  "Tevise",
+  "Wwoor",
+  "Chenxi",
+  "Yazole",
+  "Winner",
+  "Q&Q",
+  "Armani Exchange",
+  "Michael Kors",
+  "Fossil",
+  "Daniel Wellington",
+  "Festina",
+  "Swatch",
+  "Timex",
+  "Invicta",
+  "Vostok",
+  "Raketa",
+  "Slava",
+  "Pobeda",
+  "Amazfit",
+  "Haylou",
+  "Xiaomi Watch",
+  "Huawei Watch",
+
+  // Tanınmış klassik və lüks markalar / modellər
+  "Rolex",
+  "Patek Philippe",
+  "Audemars Piguet",
+  "Hublot",
+  "Omega",
+  "Cartier",
+  "RADO",
+  "Tag Heuer",
+  "Breitling",
+  "IWC Schaffhausen",
+  "Vacheron Constantin",
+  "Jaeger-LeCoultre",
+  "Blancpain",
+  "Panerai",
+  "Tudor",
+  "Longines",
+  "Tissot",
+  "Seiko",
+  "Grand Seiko",
+  "Citizen",
+  "Casio",
+  "G-Shock",
+  "Orient",
+  "Hamilton",
+  "Oris",
+  "Zenith",
+  "Breguet",
+  "Chopard",
+  "Girard-Perregaux",
+  "Ulysse Nardin",
+  "Maurice Lacroix",
+  "Frederique Constant",
+  "Mido",
+  "Certina",
+  "Bulova",
+  "Rado Captain Cook",
+  "Nautilus",
+  "Royal Oak",
+  "Submariner",
+  "Daytona",
+  "Speedmaster",
+  "Santos de Cartier",
+  "Big Bang",
+  "Seamaster",
+  "PRX",
+] as const;
 
 type WatchVariant = {
   label: string;
@@ -25,7 +111,7 @@ type WatchVariant = {
 
 type WatchItem = {
   id: string;
-  brand: Exclude<BrandFilter, "all">;
+  brand: string;
   name: string;
   category: string;
   specs: string;
@@ -314,16 +400,14 @@ function getWhatsAppUrl(message: string) {
 }
 
 export default function HomePage() {
-  const [brandFilter, setBrandFilter] = useState<BrandFilter>("all");
+  const [brandFilter, setBrandFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedVariants, setSelectedVariants] = useState<Record<string, number>>({});
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Bilək ölçüsü kalkulyatoru
   const [wristCm, setWristCm] = useState("18");
 
-  // Sürətli Sifariş modalı
   const [orderModal, setOrderModal] = useState<{
     watchName: string;
     price: string;
@@ -332,7 +416,6 @@ export default function HomePage() {
   const [customerCity, setCustomerCity] = useState("Gəncə");
   const [giftWrap, setGiftWrap] = useState(true);
 
-  // Qalereya Lightbox
   const [selectedWatch, setSelectedWatch] = useState<{
     images: string[];
     index: number;
@@ -346,7 +429,10 @@ export default function HomePage() {
   const filteredWatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return FEATURED_WATCHES.filter((w) => {
-      const matchesBrand = brandFilter === "all" || w.brand === brandFilter;
+      const matchesBrand =
+        brandFilter === "all" ||
+        w.brand.toLowerCase().includes(brandFilter.toLowerCase()) ||
+        w.name.toLowerCase().includes(brandFilter.toLowerCase());
       if (!matchesBrand) return false;
       if (!q) return true;
       return (
@@ -447,7 +533,6 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#0c0b09] text-zinc-100">
-      {/* Qızılı yan və arxa fon bəzəkləri */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -left-28 top-24 h-80 w-80 rounded-full bg-[#d4af37]/14 blur-[110px]" />
         <div className="absolute -right-28 top-1/3 h-96 w-96 rounded-full bg-[#e8cf7d]/12 blur-[125px]" />
@@ -456,7 +541,6 @@ export default function HomePage() {
         <div className="inset-y-0 right-2 hidden w-px bg-gradient-to-b from-transparent via-[#d4af37]/30 to-transparent sm:fixed sm:block" />
       </div>
 
-      {/* Yuxarı Menyu */}
       <header className="sticky top-0 z-40 border-b border-[#d4af37]/25 bg-[#12100c]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
           <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -501,9 +585,7 @@ export default function HomePage() {
               </a>
             )}
             <a
-              href={getWhatsAppUrl(
-                "Salam, WATCHAM saatları barədə məlumat almaq istəyirəm."
-              )}
+              href={getWhatsAppUrl("Salam, WATCHAM saatları barədə məlumat almaq istəyirəm.")}
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 rounded border border-[#e8cf7d]/70 bg-[#d4af37]/10 px-3 py-1.5 text-[10px] font-medium tracking-[0.14em] text-[#f0d884] shadow-[0_0_16px_rgba(212,175,55,0.18)] transition hover:bg-[#d4af37] hover:text-black sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.16em]"
@@ -515,7 +597,6 @@ export default function HomePage() {
         <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#e8cf7d]/80 to-transparent" />
       </header>
 
-      {/* Hero Bölməsi */}
       <section className="relative z-10 overflow-hidden border-b border-[#d4af37]/20 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.16),transparent_62%)]">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-3 py-8 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-20">
           <div className="relative order-first flex items-center justify-center lg:order-last">
@@ -545,9 +626,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-zinc-300/90 sm:mt-6 sm:text-base lg:mx-0">
-              Hublot, Patek Philippe və RADO modelləri. Saffir/mineral şüşə,
-              paslanmaz polad və mexaniki dəqiqlik. Gəncə, Bakı və bütün
-              Azərbaycan üzrə sürətli çatdırılma.
+              Saffir və mineral şüşə, paslanmaz polad və mexaniki dəqiqlik.
+              Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.
             </p>
 
             <div className="mt-5 flex flex-row flex-wrap justify-center gap-2.5 sm:mt-8 sm:gap-4 lg:justify-start">
@@ -590,7 +670,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Seçilmiş Modellər + Filtr + Axtarış */}
       <section
         id="kolleksiya"
         className="relative z-10 mx-auto max-w-7xl px-2.5 py-8 sm:px-6 sm:py-16"
@@ -612,28 +691,36 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {(
-                [
-                  { id: "all", label: "Hamısı" },
-                  { id: "HUBLOT", label: "Hublot · 160 AZN" },
-                  { id: "PATEK PHILIPPE", label: "Patek · 145 AZN" },
-                  { id: "RADO", label: "RADO · 95 AZN" },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setBrandFilter(tab.id)}
-                  className={`rounded-full border px-3 py-1.5 text-[10px] font-medium tracking-wider transition sm:text-xs ${
-                    brandFilter === tab.id
-                      ? "border-[#e8cf7d] bg-[#d4af37] text-black"
-                      : "border-[#d4af37]/30 bg-[#17140d] text-zinc-300 hover:border-[#e8cf7d]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setBrandFilter("all")}
+                className={`rounded-full border px-3 py-1.5 text-[10px] font-medium tracking-wider transition sm:text-xs ${
+                  brandFilter === "all"
+                    ? "border-[#e8cf7d] bg-[#d4af37] text-black"
+                    : "border-[#d4af37]/30 bg-[#17140d] text-zinc-300 hover:border-[#e8cf7d]"
+                }`}
+              >
+                Hamısı
+              </button>
+
+              <select
+                value={brandFilter === "all" ? "" : brandFilter}
+                onChange={(e) =>
+                  setBrandFilter(e.target.value ? e.target.value : "all")
+                }
+                aria-label="Saat markası seç"
+                className="rounded-full border border-[#d4af37]/40 bg-[#17140d] px-3.5 py-1.5 text-[11px] font-medium text-[#f0d884] focus:border-[#e8cf7d] focus:outline-none sm:text-xs"
+              >
+                <option value="">
+                  Saat modelləri və markalar ({POPULAR_WATCH_BRANDS.length})
+                </option>
+                {POPULAR_WATCH_BRANDS.map((brand) => (
+                  <option key={brand} value={brand}>
+                    {brand}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <input
@@ -678,7 +765,7 @@ export default function HomePage() {
                       onClick={() => toggleSaved(watch.id)}
                       className={`rounded px-1.5 py-0.5 text-[9px] transition sm:text-[10px] ${
                         isSaved
-                          ? "bg-[#e8cf7d] text-black font-semibold"
+                          ? "bg-[#e8cf7d] font-semibold text-black"
                           : "border border-[#d4af37]/30 text-zinc-300 hover:border-[#e8cf7d]"
                       }`}
                     >
@@ -797,7 +884,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Reels / Qablaşdırma Vitrini */}
       <section
         id="vitrin"
         className="relative z-10 border-t border-[#d4af37]/20 bg-gradient-to-b from-[#17130c] to-[#110f0b] px-3 py-10 sm:px-6 sm:py-14"
@@ -834,7 +920,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bilək Ölçüsü Kalkulyatoru */}
       <section
         id="olcu"
         className="relative z-10 border-t border-[#d4af37]/20 bg-[#0e0c09] px-3 py-10 sm:px-6 sm:py-14"
@@ -863,7 +948,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Çatdırılma və Xidmət */}
       <section
         id="catdirilma"
         className="relative z-10 border-t border-[#d4af37]/20 bg-[#12100b] px-3 py-10 sm:px-6 sm:py-14"
@@ -890,7 +974,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section
         id="faq"
         className="relative z-10 border-t border-[#d4af37]/20 bg-[#0e0c09] px-3 py-10 sm:px-6 sm:py-14"
@@ -922,7 +1005,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer
         id="elaqe"
         className="relative z-10 border-t border-[#d4af37]/25 bg-[#0c0b09] px-3 pb-24 pt-6 text-[11px] tracking-[0.16em] text-zinc-400 sm:px-6 sm:pb-6 sm:tracking-[0.2em]"
@@ -958,7 +1040,6 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* Üzən WhatsApp Düyməsi */}
       <a
         href={getWhatsAppUrl("Salam, WATCHAM saatları barədə yazmaq istəyirəm.")}
         target="_blank"
@@ -969,7 +1050,6 @@ export default function HomePage() {
         <span>WhatsApp</span>
       </a>
 
-      {/* Sürətli Sifariş Modalı */}
       {orderModal && (
         <div
           className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm"
@@ -1039,7 +1119,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Böyüdülmüş Şəkil + Qalereya + Texniki Cədvəl */}
       {selectedWatch && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-4"
