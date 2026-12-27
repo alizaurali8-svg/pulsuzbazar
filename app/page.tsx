@@ -156,17 +156,17 @@ export default function HomePage() {
   }, [selectedImage]);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
+    <div className="min-h-screen overflow-x-hidden bg-[#0a0a0c] text-zinc-100">
       {/* Yuxarı Menyu */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a0c]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
-          <Link href="/" className="flex items-center gap-3">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a0c]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-3.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
               src={LOGO_IMAGE}
               alt="WATCHAM loqo"
-              className="h-10 w-10 rounded-full border border-[#d4af37]/50 bg-white object-cover"
+              className="h-9 w-9 shrink-0 rounded-full border border-[#d4af37]/50 bg-white object-cover sm:h-10 sm:w-10"
             />
-            <span className="font-serif text-lg tracking-[0.22em] text-[#e8cf7d]">
+            <span className="truncate font-serif text-base tracking-[0.18em] text-[#e8cf7d] sm:text-lg sm:tracking-[0.22em]">
               WATCHAM
             </span>
           </Link>
@@ -192,7 +192,7 @@ export default function HomePage() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded border border-[#d4af37]/60 px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#e8cf7d] transition hover:bg-[#d4af37] hover:text-black"
+            className="shrink-0 rounded border border-[#d4af37]/60 px-3 py-2 text-[10px] font-medium tracking-[0.14em] text-[#e8cf7d] transition hover:bg-[#d4af37] hover:text-black sm:px-4 sm:text-[11px] sm:tracking-[0.16em]"
           >
             SİFARİŞ ET
           </a>
@@ -203,25 +203,36 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(212,175,55,0.16),transparent_50%)]" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
-          <div className="relative z-10">
-            <p className="mb-4 text-xs tracking-[0.28em] text-[#d4af37]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
+          {/* Dairəvi Hero Loqosu (mobildə yuxarıda daha səliqəli görünür) */}
+          <div className="relative order-first flex items-center justify-center lg:order-last">
+            <div className="aspect-square w-full max-w-[230px] overflow-hidden rounded-full border border-[#d4af37]/40 bg-white p-4 shadow-[0_0_60px_rgba(212,175,55,0.2)] sm:max-w-sm sm:p-6 lg:max-w-md">
+              <img
+                src={HERO_WATCH_IMAGE}
+                alt="WATCHAM loqo"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="relative z-10 text-center lg:text-left">
+            <p className="mb-3 text-[11px] tracking-[0.24em] text-[#d4af37] sm:mb-4 sm:text-xs sm:tracking-[0.28em]">
               SAATÇILIQ SƏNƏTİ
             </p>
-            <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-wide text-zinc-100 sm:text-6xl">
+            <h1 className="font-serif text-3xl font-medium leading-[1.12] tracking-wide text-zinc-100 sm:text-5xl lg:text-6xl">
               ZAMAN VƏ DƏQİQLİK{" "}
               <span className="text-[#e8cf7d]">ŞEDEVRLƏRİ</span>
             </h1>
-            <p className="mt-6 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:mt-6 sm:text-base lg:mx-0">
               Polad material, mineral şüşə və mexaniki işləmə ilə seçilmiş kişi
               və qadın qol saatları. Gəncə, Bakı və bütün Azərbaycan üzrə
               sürətli çatdırılma.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4 lg:justify-start">
               <Link
                 href="#kolleksiya"
-                className="rounded bg-[#d4af37] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-black transition hover:bg-[#e5c457]"
+                className="w-full rounded bg-[#d4af37] px-6 py-3.5 text-center text-xs font-semibold tracking-[0.16em] text-black transition hover:bg-[#e5c457] sm:w-auto sm:py-3"
               >
                 KOLLEKSİYAYA BAX
               </Link>
@@ -231,13 +242,13 @@ export default function HomePage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded border border-white/25 px-6 py-3 text-xs font-medium tracking-[0.16em] text-zinc-100 transition hover:border-[#d4af37] hover:text-[#e8cf7d]"
+                className="w-full rounded border border-white/25 px-6 py-3.5 text-center text-xs font-medium tracking-[0.16em] text-zinc-100 transition hover:border-[#d4af37] hover:text-[#e8cf7d] sm:w-auto sm:py-3"
               >
                 WHATSAPP ƏLAQƏ
               </a>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-zinc-400">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400 lg:justify-start">
               <a
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
@@ -257,33 +268,22 @@ export default function HomePage() {
               </a>
             </div>
 
-            <p className="mt-6 text-[11px] tracking-[0.22em] text-zinc-500">
+            <p className="mt-5 text-[10px] tracking-[0.18em] text-zinc-500 sm:mt-6 sm:text-[11px] sm:tracking-[0.22em]">
               KİŞİ & QADIN · MEXANİKA · POLAD MATERIAL · MİNERAL ŞÜŞƏ
             </p>
-          </div>
-
-          {/* Dairəvi Hero Loqosu */}
-          <div className="relative flex items-center justify-center">
-            <div className="aspect-square w-full max-w-md overflow-hidden rounded-full border border-[#d4af37]/40 bg-white p-6 shadow-[0_0_80px_rgba(212,175,55,0.22)]">
-              <img
-                src={HERO_WATCH_IMAGE}
-                alt="WATCHAM loqo"
-                className="h-full w-full object-contain"
-              />
-            </div>
           </div>
         </div>
       </section>
 
       {/* Seçilmiş Modellər */}
-      <section id="kolleksiya" className="mx-auto max-w-7xl px-6 py-16">
-        <div className="mb-8 flex items-end justify-between">
+      <section id="kolleksiya" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-sm font-medium tracking-[0.25em] text-[#d4af37]">
+            <h2 className="text-xs font-medium tracking-[0.24em] text-[#d4af37] sm:text-sm sm:tracking-[0.25em]">
               SEÇİLMİŞ MODELLƏR
             </h2>
             <p className="mt-1 text-xs text-zinc-500">
-              Böyütmək üçün şəklin üzərinə klikləyin
+              Böyütmək üçün şəklin üzərinə toxunun
             </p>
           </div>
           <span className="text-xs tracking-[0.18em] text-zinc-400">
@@ -291,17 +291,17 @@ export default function HomePage() {
           </span>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {FEATURED_WATCHES.map((watch) => (
             <div
               key={watch.id}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#121216] p-6 transition hover:border-[#d4af37]/40"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#121216] p-5 transition hover:border-[#d4af37]/40 sm:p-6"
             >
               <div>
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#d4af37]/80">
                   {watch.category}
                 </p>
-                <h3 className="mt-1 font-serif text-lg tracking-wider text-zinc-100">
+                <h3 className="mt-1 font-serif text-base tracking-wider text-zinc-100 sm:text-lg">
                   {watch.name}
                 </h3>
                 <p className="mt-1 text-xs text-zinc-400">{watch.specs}</p>
@@ -316,7 +316,7 @@ export default function HomePage() {
                     price: watch.price,
                   })
                 }
-                className="my-5 flex h-56 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg bg-black/40"
+                className="my-4 flex h-52 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg bg-black/40 sm:my-5 sm:h-56"
                 title="Şəkli böyüt"
               >
                 <img
@@ -330,8 +330,8 @@ export default function HomePage() {
                 {watch.description}
               </p>
 
-              <div className="flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-lg font-medium text-[#e8cf7d]">
+              <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <span className="text-base font-medium text-[#e8cf7d] sm:text-lg">
                   {watch.price}
                 </span>
                 <a
@@ -340,7 +340,7 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition ${
+                  className={`rounded px-4 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition ${
                     watch.badgeStyle === "gold"
                       ? "border border-[#d4af37]/70 bg-[#d4af37]/10 text-[#e8cf7d] hover:bg-[#d4af37] hover:text-black"
                       : "border border-white/20 text-zinc-200 hover:border-[#d4af37] hover:text-[#e8cf7d]"
@@ -357,17 +357,17 @@ export default function HomePage() {
       {/* Çatdırılma və Ödəniş */}
       <section
         id="catdirilma"
-        className="border-t border-white/10 bg-[#0e0e12] px-6 py-14"
+        className="border-t border-white/10 bg-[#0e0e12] px-4 py-12 sm:px-6 sm:py-14"
       >
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-8 text-center text-xs font-medium tracking-[0.25em] text-[#d4af37]">
+          <h2 className="mb-6 text-center text-xs font-medium tracking-[0.25em] text-[#d4af37] sm:mb-8">
             ÇATDIRILMA VƏ XİDMƏT
           </h2>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {DELIVERY_FEATURES.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-white/10 bg-[#121216] p-6"
+                className="rounded-xl border border-white/10 bg-[#121216] p-5 sm:p-6"
               >
                 <h3 className="font-serif text-base text-[#e8cf7d]">
                   {item.title}
@@ -384,22 +384,22 @@ export default function HomePage() {
       {/* Tez-tez Verilən Suallar */}
       <section
         id="faq"
-        className="border-t border-white/10 bg-[#0a0a0c] px-6 py-14"
+        className="border-t border-white/10 bg-[#0a0a0c] px-4 py-12 sm:px-6 sm:py-14"
       >
         <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 text-center text-xs font-medium tracking-[0.25em] text-[#d4af37]">
+          <h2 className="mb-6 text-center text-xs font-medium tracking-[0.25em] text-[#d4af37] sm:mb-8">
             TEZ-TEZ VERİLƏN SUALLAR
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {FAQ_ITEMS.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-xl border border-white/10 bg-[#121216] p-5"
+                className="group rounded-xl border border-white/10 bg-[#121216] p-4 sm:p-5"
               >
                 <summary className="cursor-pointer list-none text-sm font-medium text-zinc-100 marker:hidden">
                   <div className="flex items-center justify-between gap-4">
                     <span>{item.q}</span>
-                    <span className="text-[#d4af37] transition group-open:rotate-45">
+                    <span className="shrink-0 text-lg leading-none text-[#d4af37] transition group-open:rotate-45">
                       +
                     </span>
                   </div>
@@ -416,7 +416,7 @@ export default function HomePage() {
       {/* Haqqımızda */}
       <section
         id="haqqinda"
-        className="border-t border-white/10 bg-[#0d0d10] px-6 py-12"
+        className="border-t border-white/10 bg-[#0d0d10] px-4 py-10 sm:px-6 sm:py-12"
       >
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <img
@@ -438,11 +438,11 @@ export default function HomePage() {
       {/* Footer */}
       <footer
         id="elaqe"
-        className="border-t border-white/10 px-6 py-6 text-[11px] tracking-[0.2em] text-zinc-500"
+        className="border-t border-white/10 px-4 pb-24 pt-6 text-[11px] tracking-[0.16em] text-zinc-500 sm:px-6 sm:pb-6 sm:tracking-[0.2em]"
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <span>WATCHAM © {CURRENT_YEAR}</span>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <a
               href={SOCIAL_LINKS.instagram}
               target="_blank"
@@ -477,7 +477,7 @@ export default function HomePage() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp ilə əlaqə"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-[#d4af37]/60 bg-[#121216]/95 px-4 py-3 text-xs font-semibold tracking-wider text-[#e8cf7d] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:scale-105 hover:bg-[#d4af37] hover:text-black"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-[#d4af37]/60 bg-[#121216]/95 px-4 py-3 text-xs font-semibold tracking-wider text-[#e8cf7d] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:scale-105 hover:bg-[#d4af37] hover:text-black sm:bottom-5 sm:right-5"
       >
         <span>WhatsApp</span>
       </a>
@@ -485,17 +485,17 @@ export default function HomePage() {
       {/* Böyüdülmüş Şəkil (Lightbox Modal) */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-4"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#121216] p-4 shadow-2xl"
+            className="relative flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#121216] p-3.5 shadow-2xl sm:p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedImage(null)}
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-lg text-zinc-200 transition hover:border-[#d4af37] hover:text-[#e8cf7d]"
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/75 text-lg text-zinc-200 transition hover:border-[#d4af37] hover:text-[#e8cf7d] sm:right-4 sm:top-4"
               aria-label="Bağla"
             >
               ✕
@@ -504,12 +504,12 @@ export default function HomePage() {
             <img
               src={selectedImage.src}
               alt={selectedImage.name}
-              className="max-h-[70vh] w-full rounded-xl object-contain"
+              className="max-h-[62dvh] w-full rounded-xl object-contain sm:max-h-[70vh]"
             />
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-serif text-base tracking-wider text-zinc-100">
+                <p className="font-serif text-sm tracking-wider text-zinc-100 sm:text-base">
                   {selectedImage.name}
                 </p>
                 <p className="text-sm font-medium text-[#e8cf7d]">
@@ -522,7 +522,7 @@ export default function HomePage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded bg-[#d4af37] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-[#e5c457]"
+                className="w-full rounded bg-[#d4af37] px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-[#e5c457] sm:w-auto sm:py-2.5"
               >
                 WhatsApp ilə sifariş et
               </a>
