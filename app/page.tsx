@@ -3,7 +3,10 @@ import Link from "next/link";
 const WHATSAPP_NUMBER = "994558202244";
 const CURRENT_YEAR = 2026;
 
-const HERO_WATCH_IMAGE = "/watches/rado-open-heart.jpg";
+const LOGO_IMAGE =
+  "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
+
+const HERO_WATCH_IMAGE = "/watches/5296604548069801069.jpg";
 
 const FEATURED_WATCHES = [
   {
@@ -16,7 +19,7 @@ const FEATURED_WATCHES = [
     price: "95 AZN",
     badge: "Sifariş et",
     badgeStyle: "gold",
-    image: "/watches/rado-open-heart.jpg",
+    image: "/watches/5296604548069801069.jpg",
   },
   {
     id: "rado-automatic-all-black",
@@ -28,7 +31,7 @@ const FEATURED_WATCHES = [
     price: "95 AZN",
     badge: "Sifariş et",
     badgeStyle: "default",
-    image: "/watches/rado-all-black.jpg",
+    image: "/watches/5296604548069801065.jpg",
   },
   {
     id: "rado-automatic-blue",
@@ -40,7 +43,7 @@ const FEATURED_WATCHES = [
     price: "95 AZN",
     badge: "Yeni",
     badgeStyle: "default",
-    image: "/watches/rado-blue-steel.jpg",
+    image: "/watches/5298860462462148390.jpg",
   },
   {
     id: "rado-automatic-black-dial",
@@ -52,7 +55,7 @@ const FEATURED_WATCHES = [
     price: "95 AZN",
     badge: "Sifariş et",
     badgeStyle: "default",
-    image: "/watches/rado-black-steel.jpg",
+    image: "/watches/5298860462462148389.jpg",
   },
   {
     id: "rado-automatic-slate-gold",
@@ -64,7 +67,7 @@ const FEATURED_WATCHES = [
     price: "95 AZN",
     badge: "Məhdud say",
     badgeStyle: "gold",
-    image: "/watches/rado-slate-duo.jpg",
+    image: "/watches/5298860462462148388.jpg",
   },
 ];
 
@@ -80,7 +83,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/logo.png"
+              src={LOGO_IMAGE}
               alt="WATCHAM loqo"
               className="h-10 w-10 rounded-full border border-[#d4af37]/50 bg-white object-cover"
             />
@@ -240,7 +243,7 @@ export default function HomePage() {
       >
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <img
-            src="/logo.png"
+            src={LOGO_IMAGE}
             alt="WATCHAM loqo"
             className="mb-4 h-16 w-16 rounded-full border border-[#d4af37]/40 bg-white object-cover"
           />
