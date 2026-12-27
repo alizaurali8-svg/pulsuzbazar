@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import WatchamVideoStrip from "./components/WatchamVideoStrip";
 import Link from "next/link";
 
 const WHATSAPP_NUMBER = "994558202244";
@@ -532,6 +533,7 @@ export default function HomePage() {
   };
 
   return (
+    <WatchamVideoStrip />
     <div className="relative min-h-screen overflow-x-hidden bg-[#0c0b09] text-zinc-100">
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -left-28 top-24 h-80 w-80 rounded-full bg-[#d4af37]/14 blur-[110px]" />
