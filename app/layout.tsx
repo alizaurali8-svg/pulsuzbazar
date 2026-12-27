@@ -16,7 +16,11 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "WATCHAM — Lüks Saat Kolleksiyası",
   description:
-    "Kişi və qadın üçün seçilmiş mexaniki, klassik və xronoqraf saatlar. Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.",
+    "Kişi qol saatları: RADO Automatic mexaniki modellər, polad korpus, mineral şüşə. Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
