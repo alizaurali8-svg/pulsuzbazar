@@ -16,21 +16,45 @@ const SOCIAL_LINKS = {
 
 const FEATURED_WATCHES = [
   {
+    id: "patek-philippe-silver-green",
+    name: "PATEK PHILIPPE (GÜMÜŞÜ KORPUS)",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Mineral şüşə · Dəri kəmər · PP Eurozamok",
+    description:
+      "Tünd yaşıl siferblatlı və açıq mexanik pəncərəli Patek Philippe modeli. Qəhvəyi dəri kəmər və orijinal PP Eurozamok kilidi ilə.",
+    price: "145 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5298860462462148568.jpg",
+  },
+  {
+    id: "patek-philippe-gold-green",
+    name: "PATEK PHILIPPE (QIZILI KORPUS)",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Mineral şüşə · Dəri kəmər · PP Eurozamok",
+    description:
+      "Qızılı korpus, tünd yaşıl siferblat və açıq mexanizm görünüşü ilə premium klassik model. Qəhvəyi dəri kəmər və PP Eurozamok.",
+    price: "145 AZN",
+    badge: "Məhdud say",
+    badgeStyle: "gold",
+    image: "/watches/5298856347883483619.jpg",
+  },
+  {
     id: "rado-automatic-open-heart",
     name: "RADO AUTOMATIC OPEN HEART",
-    category: "Kişi və qadın (Unisex)",
+    category: "Kişi qol saatı",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Açıq mexanik pəncərəli klassik RADO modeli. Qalın polad qolbağı və dəqiq mexaniki işləməsi ilə gündəlik və rəsmi geyimlər üçün ideal seçimdir.",
     price: "95 AZN",
     badge: "Sifariş et",
-    badgeStyle: "gold",
+    badgeStyle: "default",
     image: "/watches/5296604548069801069.jpg",
   },
   {
     id: "rado-automatic-all-black",
     name: "RADO AUTOMATIC NOIR",
-    category: "Kişi və qadın (Unisex)",
+    category: "Kişi qol saatı",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Tam qara korpus və qolbaq ilə minimalist lüks görünüş. Rəngi getməyən örtük və mineral şüşə ilə uzunömürlü istifadə.",
@@ -42,19 +66,19 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-blue",
     name: "RADO AUTOMATIC MIDNIGHT BLUE",
-    category: "Kişi və qadın (Unisex)",
+    category: "Kişi qol saatı",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Tünd göy siferblat və mat gümüşü polad korpusun zövqlü harmoniyası. Təqvim göstəricili mexaniki model.",
     price: "95 AZN",
-    badge: "Yeni",
+    badge: "Sifariş et",
     badgeStyle: "default",
     image: "/watches/5298860462462148390.jpg",
   },
   {
     id: "rado-automatic-black-dial",
     name: "RADO AUTOMATIC ONYX STEEL",
-    category: "Kişi və qadın (Unisex)",
+    category: "Kişi qol saatı",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Klassik qara siferblat, gümüşü polad qolbaq və təqvim pəncərəsi. Dəqiq mexanizm və möhkəm mineral şüşə.",
@@ -66,7 +90,7 @@ const FEATURED_WATCHES = [
   {
     id: "rado-automatic-slate-gold",
     name: "RADO AUTOMATIC GRAPHITE GOLD",
-    category: "Kişi və qadın (Unisex)",
+    category: "Kişi qol saatı",
     specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     description:
       "Boz-qrafit tonlarda siferblat və qızılı/gümüşü indeks seçimləri ilə xüsusi seriya.",
@@ -164,7 +188,7 @@ export default function HomePage() {
 
           <a
             href={getWhatsAppUrl(
-              "Salam, WATCHAM kişi və qadın saatları barədə məlumat almaq istəyirəm."
+              "Salam, WATCHAM saatları barədə məlumat almaq istəyirəm."
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -190,8 +214,8 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
               Polad material, mineral şüşə və mexaniki işləmə ilə seçilmiş kişi
-              və qadın qol saatları. Rəngi getmir. Gəncə, Bakı və bütün
-              Azərbaycan üzrə sürətli çatdırılma.
+              və qadın qol saatları. Gəncə, Bakı və bütün Azərbaycan üzrə
+              sürətli çatdırılma.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -203,7 +227,7 @@ export default function HomePage() {
               </Link>
               <a
                 href={getWhatsAppUrl(
-                  "Salam, kişi və ya qadın saat seçimi üçün kömək istəyirəm."
+                  "Salam, saat seçimi üçün kömək istəyirəm."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
