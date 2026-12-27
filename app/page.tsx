@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const WHATSAPP_NUMBER = "994558202244";
@@ -5,6 +8,11 @@ const CURRENT_YEAR = 2026;
 
 const LOGO_IMAGE = "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
 const HERO_WATCH_IMAGE = "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
+
+const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/watcham.az/",
+  tiktok: "https://www.tiktok.com/@watcham.az",
+};
 
 const FEATURED_WATCHES = [
   {
@@ -69,11 +77,60 @@ const FEATURED_WATCHES = [
   },
 ];
 
+const DELIVERY_FEATURES = [
+  {
+    title: "Gəncə, Bakı və Bölgələr",
+    text: "Sürətli kuryer və poçt çatdırılması ilə bağlamanız vaxtında ünvanınıza çatdırılır.",
+  },
+  {
+    title: "Rahat Ödəniş",
+    text: "Sifariş detalları WhatsApp-da təsdiqlənir; razılaşdırılmış üsulla ödəniş imkanı.",
+  },
+  {
+    title: "Qolbaq Uyğunlaşdırma Dəstəyi",
+    text: "Bilək ölçünüzə uyğun polad qolbağın tənzimlənməsi barədə məlumat verilir.",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    q: "Rəngi gedirmi?",
+    a: "Polad korpus və qolbaq gündəlik istifadəyə uyğun hazırlanıb; aqressiv kimyəvi maddələrlə birbaşa təmasdan qorunduqda görünüşünü saxlayır.",
+  },
+  {
+    q: "Mexaniki saatı necə işlətmək lazımdır?",
+    a: "Avtomatik mexanizm bilək hərəkəti ilə işləyir. İlk dəfə taxmazdan əvvəl zavod burması ilə bir neçə dövr qurmaq tövsiyə olunur.",
+  },
+  {
+    q: "Suya davamlıdırmı?",
+    a: "Gündəlik əl yuma və yüngül sıçramalara dözümlüdür; isti duş, sauna və üzgüçülük üçün tövsiyə edilmir.",
+  },
+  {
+    q: "Sifariş necə rəsmiləşdirilir?",
+    a: "Modeli seçib WhatsApp düyməsinə basın — hazır mesajla +994558202244 nömrəsinə yönləndiriləcəksiniz.",
+  },
+];
+
 function getWhatsAppUrl(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export default function HomePage() {
+  const [selectedImage, setSelectedImage] = useState<{
+    src: string;
+    name: string;
+    price: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedImage]);
+
   return (
     <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
       {/* Yuxarı Menyu */}
@@ -90,12 +147,15 @@ export default function HomePage() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-8 text-xs tracking-[0.18em] text-zinc-300 md:flex">
+          <nav className="hidden items-center gap-7 text-xs tracking-[0.18em] text-zinc-300 md:flex">
             <Link href="#kolleksiya" className="transition hover:text-[#d4af37]">
               KOLLEKSİYA
             </Link>
-            <Link href="#haqqinda" className="transition hover:text-[#d4af37]">
-              HAQQIMIZDA
+            <Link href="#catdirilma" className="transition hover:text-[#d4af37]">
+              ÇATDIRILMA
+            </Link>
+            <Link href="#faq" className="transition hover:text-[#d4af37]">
+              SUALLAR
             </Link>
             <Link href="#elaqe" className="transition hover:text-[#d4af37]">
               ƏLAQƏ
@@ -153,8 +213,28 @@ export default function HomePage() {
               </a>
             </div>
 
-            <p className="mt-8 text-[11px] tracking-[0.22em] text-zinc-500">
-              KİŞİ &amp; QADIN · MEXANİKA · POLAD MATERIAL · MİNERAL ŞÜŞƏ
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-zinc-400">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[#e8cf7d]"
+              >
+                Instagram: @watcham.az
+              </a>
+              <span className="text-zinc-700">•</span>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[#e8cf7d]"
+              >
+                TikTok: @watcham.az
+              </a>
+            </div>
+
+            <p className="mt-6 text-[11px] tracking-[0.22em] text-zinc-500">
+              KİŞİ & QADIN · MEXANİKA · POLAD MATERIAL · MİNERAL ŞÜŞƏ
             </p>
           </div>
 
@@ -174,9 +254,14 @@ export default function HomePage() {
       {/* Seçilmiş Modellər */}
       <section id="kolleksiya" className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-8 flex items-end justify-between">
-          <h2 className="text-sm font-medium tracking-[0.25em] text-[#d4af37]">
-            SEÇİLMİŞ MODELLƏR
-          </h2>
+          <div>
+            <h2 className="text-sm font-medium tracking-[0.25em] text-[#d4af37]">
+              SEÇİLMİŞ MODELLƏR
+            </h2>
+            <p className="mt-1 text-xs text-zinc-500">
+              Böyütmək üçün şəklin üzərinə klikləyin
+            </p>
+          </div>
           <span className="text-xs tracking-[0.18em] text-zinc-400">
             CƏMİ ({FEATURED_WATCHES.length})
           </span>
@@ -198,13 +283,24 @@ export default function HomePage() {
                 <p className="mt-1 text-xs text-zinc-400">{watch.specs}</p>
               </div>
 
-              <div className="my-5 flex h-56 items-center justify-center overflow-hidden rounded-lg bg-black/40">
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedImage({
+                    src: watch.image,
+                    name: watch.name,
+                    price: watch.price,
+                  })
+                }
+                className="my-5 flex h-56 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg bg-black/40"
+                title="Şəkli böyüt"
+              >
                 <img
                   src={watch.image}
                   alt={watch.name}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-              </div>
+              </button>
 
               <p className="mb-4 text-xs leading-relaxed text-zinc-400">
                 {watch.description}
@@ -231,6 +327,65 @@ export default function HomePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Çatdırılma və Ödəniş */}
+      <section
+        id="catdirilma"
+        className="border-t border-white/10 bg-[#0e0e12] px-6 py-14"
+      >
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-8 text-center text-xs font-medium tracking-[0.25em] text-[#d4af37]">
+            ÇATDIRILMA VƏ XİDMƏT
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {DELIVERY_FEATURES.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-white/10 bg-[#121216] p-6"
+              >
+                <h3 className="font-serif text-base text-[#e8cf7d]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tez-tez Verilən Suallar */}
+      <section
+        id="faq"
+        className="border-t border-white/10 bg-[#0a0a0c] px-6 py-14"
+      >
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-8 text-center text-xs font-medium tracking-[0.25em] text-[#d4af37]">
+            TEZ-TEZ VERİLƏN SUALLAR
+          </h2>
+          <div className="space-y-4">
+            {FAQ_ITEMS.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-xl border border-white/10 bg-[#121216] p-5"
+              >
+                <summary className="cursor-pointer list-none text-sm font-medium text-zinc-100 marker:hidden">
+                  <div className="flex items-center justify-between gap-4">
+                    <span>{item.q}</span>
+                    <span className="text-[#d4af37] transition group-open:rotate-45">
+                      +
+                    </span>
+                  </div>
+                </summary>
+                <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -262,18 +417,95 @@ export default function HomePage() {
         className="border-t border-white/10 px-6 py-6 text-[11px] tracking-[0.2em] text-zinc-500"
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <span>↓ KƏŞF ET</span>
           <span>WATCHAM © {CURRENT_YEAR}</span>
-          <a
-            href={getWhatsAppUrl("Salam, WATCHAM ilə əlaqə saxlayıram.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition hover:text-[#e8cf7d]"
-          >
-            WA · +994558202244
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#e8cf7d]"
+            >
+              INSTAGRAM · WATCHAM.AZ
+            </a>
+            <a
+              href={SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#e8cf7d]"
+            >
+              TIKTOK · WATCHAM.AZ
+            </a>
+            <a
+              href={getWhatsAppUrl("Salam, WATCHAM ilə əlaqə saxlayıram.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#e8cf7d]"
+            >
+              WA · +994558202244
+            </a>
+          </div>
         </div>
       </footer>
+
+      {/* Üzən WhatsApp Düyməsi */}
+      <a
+        href={getWhatsAppUrl("Salam, WATCHAM saatları barədə yazmaq istəyirəm.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp ilə əlaqə"
+        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-[#d4af37]/60 bg-[#121216]/95 px-4 py-3 text-xs font-semibold tracking-wider text-[#e8cf7d] shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md transition hover:scale-105 hover:bg-[#d4af37] hover:text-black"
+      >
+        <span>WhatsApp</span>
+      </a>
+
+      {/* Böyüdülmüş Şəkil (Lightbox Modal) */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#121216] p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedImage(null)}
+              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-lg text-zinc-200 transition hover:border-[#d4af37] hover:text-[#e8cf7d]"
+              aria-label="Bağla"
+            >
+              ✕
+            </button>
+
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.name}
+              className="max-h-[70vh] w-full rounded-xl object-contain"
+            />
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <div>
+                <p className="font-serif text-base tracking-wider text-zinc-100">
+                  {selectedImage.name}
+                </p>
+                <p className="text-sm font-medium text-[#e8cf7d]">
+                  {selectedImage.price}
+                </p>
+              </div>
+              <a
+                href={getWhatsAppUrl(
+                  `Salam, WATCHAM "${selectedImage.name}" (${selectedImage.price}) saatını sifariş etmək istəyirəm.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded bg-[#d4af37] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-[#e5c457]"
+              >
+                WhatsApp ilə sifariş et
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
