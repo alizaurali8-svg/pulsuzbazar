@@ -209,30 +209,3 @@ const FEATURED_WATCHES: WatchItem[] = [
     details: {
       movement: "Mexanika",
       glass: "Mineral şüşə",
-      material: "Gümüşü korpus + qəhvəyi dəri kəmər",
-      water: "Gündəlik sıçramaya davamlı",
-      clasp: "PP Eurozamok",
-    },
-    description:
-      "Tünd yaşıl siferblatlı və açıq mexanik pəncərəli Patek Philippe modeli. Qəhvəyi dəri kəmər və orijinal PP Eurozamok kilidi ilə.",
-    price: "145 AZN",
-    badge: "Sifariş et",
-    badgeStyle: "gold",
-    image: "/watches/5298860462462148568.jpg",
-  },
-  {
-    id: "patek-philippe-gold-green",
-    brand: "PATEK PHILIPPE",
-    name: "PATEK PHILIPPE (QIZILI KORPUS)",
-    category: "Kişi qol saatı",
-    specs: "Mexanika · Mineral şüşə · Dəri kəmər · PP Eurozamok",
-    details: {
-      movement: "Mexanika",
-      glass: "Mineral şüşə",
-      material: "Qızılı korpus + qəhvəyi dəri kəmər",
-      water: "Gündəlik sıçramaya davamlı",
-      clasp: "PP Eurozamok",
-    },
-    description:
-      "Qızılı korpus, tünd yaşıl siferblat və açıq mexanizm görünüşü ilə premium klassik model. Qəhvəyi dəri kəmər və PP Eurozamok.",
-    price
