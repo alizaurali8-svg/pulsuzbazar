@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export type WatchVideoItem = {
   id: string;
@@ -24,6 +24,7 @@ export const DEFAULT_WATCH_VIDEOS: WatchVideoItem[] = [
     title: "Hublot Classic",
     price: 160,
     videoUrl: `/${encodeURIComponent("video5296608662188505218 (1).mp4")}`,
+    poster: "/watches/5296608662648466052%20(1).jpg",
     modelQuery: "Hublot",
   },
   {
@@ -31,6 +32,7 @@ export const DEFAULT_WATCH_VIDEOS: WatchVideoItem[] = [
     title: "Patek Philippe (Gümüşü Korpus)",
     price: 145,
     videoUrl: "/video5298856347423519369.mp4",
+    poster: "/watches/5298860462462148568.jpg",
     modelQuery: "Patek",
   },
   {
@@ -38,6 +40,7 @@ export const DEFAULT_WATCH_VIDEOS: WatchVideoItem[] = [
     title: "Patek Philippe (Qızılı Korpus)",
     price: 145,
     videoUrl: "/video5298860462002187743.mp4",
+    poster: "/watches/5298856347883483619.jpg",
     modelQuery: "Patek",
   },
   {
@@ -45,6 +48,7 @@ export const DEFAULT_WATCH_VIDEOS: WatchVideoItem[] = [
     title: "Rado Automatic Open Heart",
     price: 150,
     videoUrl: "/video5298860462002187746.mp4",
+    poster: "/watches/5296604548069801069.jpg",
     modelQuery: "Rado",
   },
 ];
@@ -53,7 +57,32 @@ export default function WatchamVideoStrip({
   videos = DEFAULT_WATCH_VIDEOS,
   onSelectModel,
 }: WatchamVideoStripProps) {
-  const [activeVideo, setActiveVideo] = useState<WatchVideoItem | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const activeVideo =
+    activeIndex !== null ? videos[activeIndex] ?? null : null;
+
+  const showPrev = () => {
+    if (activeIndex === null || !videos.length) return;
+    setActiveIndex((activeIndex - 1 + videos.length) % videos.length);
+  };
+
+  const showNext = () => {
+    if (activeIndex === null || !videos.length) return;
+    setActiveIndex((activeIndex + 1) % videos.length);
+  };
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveIndex(null);
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   if (!videos.length) return null;
 
@@ -67,24 +96,31 @@ export default function WatchamVideoStrip({
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
-        {videos.map((vid) => (
+        {videos.map((vid, idx) => (
           <button
             key={vid.id}
             type="button"
-            onClick={() => setActiveVideo(vid)}
+            onClick={() => setActiveIndex(idx)}
             className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-[#d4af37]/35 bg-[#15120d] text-left transition hover:border-[#e8cf7d]"
           >
-            <video
-              src={vid.videoUrl}
-              poster={vid.poster}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
+            {vid.poster ? (
+              <img
+                src={vid.poster}
+                alt={vid.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            ) : (
+              <video
+                src={`${vid.videoUrl}#t=0.1`}
+                muted
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+            )}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-            <div className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-[#f4e09c]">
+            <div className="absolute right-2 top-2 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-[#f4e09c]">
               ▶ Video
             </div>
             <div className="absolute bottom-2 left-2 right-2">
@@ -99,9 +135,9 @@ export default function WatchamVideoStrip({
         ))}
       </div>
 
-      {activeVideo && (
+      {activeVideo && activeIndex !== null && (
         <div
-          onClick={() => setActiveVideo(null)}
+          onClick={() => setActiveIndex(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3"
         >
           <div
@@ -113,33 +149,89 @@ export default function WatchamVideoStrip({
                 <p className="text-sm font-bold text-[#f4e09c]">
                   {activeVideo.title}
                 </p>
-                <p className="text-xs text-zinc-300">{activeVideo.price} AZN</p>
+                <p className="text-xs text-zinc-300">
+                  {activeVideo.price} AZN · {activeIndex + 1} / {videos.length}
+                </p>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveVideo(null)}
+                onClick={() => setActiveIndex(null)}
                 className="rounded border border-zinc-600 px-2.5 py-1 text-xs text-zinc-200"
               >
                 Bağla
               </button>
             </div>
 
-            <video
-              src={activeVideo.videoUrl}
-              poster={activeVideo.poster}
-              controls
-              autoPlay
-              playsInline
-              className="max-h-[65vh] w-full rounded-lg bg-black"
-            />
+            <div
+              className="relative"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const diff =
+                  touchStartX.current - (e.changedTouches[0]?.clientX ?? 0);
+                if (diff > 40) showNext();
+                if (diff < -40) showPrev();
+                touchStartX.current = null;
+              }}
+            >
+              <video
+                key={activeVideo.videoUrl}
+                src={activeVideo.videoUrl}
+                poster={activeVideo.poster}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[62vh] w-full rounded-lg bg-black"
+              />
 
-            <div className="mt-3 flex gap-2">
+              {videos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    aria-label="Əvvəlki video"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-[#d4af37]/50 bg-black/75 px-3 py-1.5 text-sm font-bold text-[#f4e09c]"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    aria-label="Növbəti video"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-[#d4af37]/50 bg-black/75 px-3 py-1.5 text-sm font-bold text-[#f4e09c]"
+                  >
+                    ›
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={showPrev}
+                className="flex-1 rounded-lg border border-[#d4af37]/40 bg-[#1c1810] py-2 text-xs font-semibold text-[#f4e09c]"
+              >
+                ‹ Əvvəlki video
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                className="flex-1 rounded-lg border border-[#d4af37]/40 bg-[#1c1810] py-2 text-xs font-semibold text-[#f4e09c]"
+              >
+                Növbəti video ›
+              </button>
+            </div>
+
+            <div className="mt-2.5 flex gap-2">
               {onSelectModel && (
                 <button
                   type="button"
                   onClick={() => {
                     onSelectModel(activeVideo);
-                    setActiveVideo(null);
+                    setActiveIndex(null);
                   }}
                   className="flex-1 rounded-lg border border-[#d4af37]/50 bg-[#231d12] py-2 text-xs font-semibold text-[#f4e09c]"
                 >
