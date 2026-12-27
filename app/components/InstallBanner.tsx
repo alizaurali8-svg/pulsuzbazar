@@ -1,153 +1,92 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
-interface BeforeInstallPromptEvent extends Event {
+type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
-}
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
 
-const DISMISS_KEY = "pulsuzbazar_install_dismissed_at";
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-
-export default function InstallBanner() {
+export default function InstallAppBanner() {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
-  const [visible, setVisible] = useState(false);
   const [isIos, setIsIos] = useState(false);
-  const [showGuide, setShowGuide] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
+  const [showIosGuide, setShowIosGuide] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const isStandalone =
+    const standalone =
       window.matchMedia("(display-mode: standalone)").matches ||
-      Boolean((window.navigator as unknown as { standalone?: boolean }).standalone);
-
-    if (isStandalone) return;
-
-    const dismissedRaw = window.localStorage.getItem(DISMISS_KEY);
-    if (dismissedRaw) {
-      const dismissedAt = Number(dismissedRaw);
-      if (!Number.isNaN(dismissedAt) && Date.now() - dismissedAt < SEVEN_DAYS_MS) {
-        return;
-      }
-    }
+      Boolean((navigator as unknown as { standalone?: boolean }).standalone);
+    setIsStandalone(standalone);
 
     const ua = window.navigator.userAgent.toLowerCase();
-    const iosDevice = /iphone|ipad|ipod/.test(ua);
-    setIsIos(iosDevice);
+    const ios = /iphone|ipad|ipod/.test(ua);
+    setIsIos(ios);
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-    }
-
-    // Android-də banner həm prompt gələndə, həm də ehtiyat kimi görünsün
-    setVisible(true);
-
-    const handleBeforeInstall = (e: Event) => {
+    const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setVisible(true);
     };
 
-    const handleAppInstalled = () => {
-      setDeferredPrompt(null);
-      setShowGuide(false);
-      setVisible(false);
-    };
-
-    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
-    window.addEventListener("appinstalled", handleAppInstalled);
-
-    return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
-      window.removeEventListener("appinstalled", handleAppInstalled);
-    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
   }, []);
 
-  const handleInstallClick = async () => {
+  if (isStandalone || dismissed) return null;
+  if (!deferredPrompt && !isIos) return null;
+
+  const handleInstall = async () => {
     if (deferredPrompt) {
       await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
-      setDeferredPrompt(null);
       if (choice.outcome === "accepted") {
-        setVisible(false);
+        setDeferredPrompt(null);
       }
       return;
     }
-
-    setShowGuide((prev) => !prev);
+    setShowIosGuide((prev) => !prev);
   };
-
-  const handleDismiss = () => {
-    window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    setShowGuide(false);
-    setVisible(false);
-  };
-
-  if (!visible) return null;
 
   return (
-    <div className="sticky top-0 z-50 border-b border-emerald-900/15 bg-[#059669] text-white shadow-sm">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-3">
-          <img
-            src="/icon-192.png"
-            alt="PulsuzBazar"
-            className="h-9 w-9 shrink-0 rounded-lg bg-white object-cover"
-          />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">
-              PulsuzBazar tətbiqi
-            </p>
-            <p className="truncate text-xs text-emerald-50">
-              Ana ekrana əlavə et və daha sürətli aç
-            </p>
-          </div>
+    <div className="fixed bottom-3 left-3 right-3 z-40 mx-auto max-w-md rounded-xl border border-[#e8cf7d]/55 bg-[#16130d]/95 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-md">
+      <div className="flex items-center justify-between gap-2.5">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-[#f5df8e]">
+            WATCHAM tətbiqini telefona yüklə
+          </p>
+          <p className="truncate text-[11px] text-zinc-300">
+            {isIos
+              ? "iPhone: Paylaş (↑) → Ana Ekrana Əlavə Et"
+              : "Ana ekrana əlavə et, daha tez aç"}
+          </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
-            onClick={handleInstallClick}
-            className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#059669] transition hover:bg-emerald-50"
+            onClick={handleInstall}
+            className="rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-3 py-1.5 text-[11px] font-bold text-black"
           >
             Yüklə
           </button>
           <button
             type="button"
-            onClick={handleDismiss}
+            onClick={() => setDismissed(true)}
             aria-label="Bağla"
-            className="rounded-lg px-2 py-1 text-sm font-bold text-emerald-100 hover:bg-white/10 hover:text-white"
+            className="rounded-lg border border-zinc-700 px-2 py-1.5 text-[11px] text-zinc-300"
           >
             ✕
           </button>
         </div>
       </div>
 
-      {showGuide && (
-        <div className="border-t border-white/15 bg-[#047857] px-4 py-2.5 text-xs text-emerald-50">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-            {isIos ? (
-              <p>
-                iPhone/Safari-də: aşağıdakı <strong>Paylaş (↑)</strong> düyməsinə
-                bas, sonra <strong>Ana ekrana əlavə et</strong> seç.
-              </p>
-            ) : (
-              <p>
-                Brauzer menyusundan (<strong>⋮</strong>) <strong>Ana ekrana
-                əlavə et</strong> və ya <strong>Tətbiqi quraşdır</strong> seç.
-              </p>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowGuide(false)}
-              className="shrink-0 underline"
-            >
-              Bağla
-            </button>
-          </div>
+      {showIosGuide && isIos && (
+        <div className="mt-2.5 rounded-lg border border-[#d4af37]/30 bg-[#0e0c09] p-2.5 text-[11px] leading-relaxed text-zinc-200">
+          1. Safari-də altdakı <strong>Paylaş</strong> düyməsinə toxun.
+          <br />
+          2. <strong>Ana Ekrana Əlavə Et</strong> seçib <strong>Əlavə et</strong> bas.
         </div>
       )}
     </div>
