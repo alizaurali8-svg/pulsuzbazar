@@ -1,35 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import InstallBannerClient from "./InstallBannerClient";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const playfair = Playfair_Display({
   subsets: ["latin"],
+  variable: "--font-playfair",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "PulsuzBazar",
-  description: "Qiymət yoxdur",
-  manifest: "/manifest.json",
+  title: "WATCHAM — Lüks Saat Kolleksiyası",
+  description:
+    "Kişi və qadın üçün seçilmiş mexaniki, klassik və xronoqraf saatlar. Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="az">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-full flex flex-col antialiased`}
-      >
-        <InstallBannerClient />
+    <html lang="az" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="bg-[#0a0a0c] font-sans text-zinc-100 antialiased selection:bg-[#d4af37]/30 selection:text-[#f5e1a4]">
         {children}
       </body>
     </html>
