@@ -3,10 +3,8 @@ import Link from "next/link";
 const WHATSAPP_NUMBER = "994558202244";
 const CURRENT_YEAR = 2026;
 
-const LOGO_IMAGE =
-  "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
-
-const HERO_WATCH_IMAGE = "/watches/5296604548069801069.jpg";
+const LOGO_IMAGE = "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
+const HERO_WATCH_IMAGE = "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
 
 const FEATURED_WATCHES = [
   {
@@ -160,13 +158,13 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Dairəvi Hero Şəkli */}
+          {/* Dairəvi Hero Loqosu */}
           <div className="relative flex items-center justify-center">
-            <div className="aspect-square w-full max-w-md overflow-hidden rounded-full border border-[#d4af37]/30 bg-zinc-900 shadow-[0_0_80px_rgba(212,175,55,0.18)]">
+            <div className="aspect-square w-full max-w-md overflow-hidden rounded-full border border-[#d4af37]/40 bg-white p-6 shadow-[0_0_80px_rgba(212,175,55,0.22)]">
               <img
                 src={HERO_WATCH_IMAGE}
-                alt="WATCHAM RADO Automatic kişi qol saatı"
-                className="h-full w-full object-cover"
+                alt="WATCHAM loqo"
+                className="h-full w-full object-contain"
               />
             </div>
           </div>
