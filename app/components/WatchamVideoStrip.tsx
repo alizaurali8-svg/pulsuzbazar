@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -24,7 +23,7 @@ export const DEFAULT_WATCH_VIDEOS: WatchVideoItem[] = [
     id: "vid-1",
     title: "Hublot Classic",
     price: 160,
-    videoUrl: "/video5296608662188505218%20(1).mp4",
+    videoUrl: `/${encodeURIComponent("video5296608662188505218 (1).mp4")}`,
     modelQuery: "Hublot",
   },
   {
