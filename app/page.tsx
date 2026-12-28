@@ -968,6 +968,10 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 text-center lg:text-left">
+            <p className="mb-1.5 font-serif text-[11px] font-light tracking-[0.28em] text-[#e8cf7d]/85 sm:text-xs sm:tracking-[0.34em]">
+              Əli Məmmədov 
+            </p>
+
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3.5 py-1 text-[10px] tracking-[0.22em] text-[#e8cf7d] sm:mb-4 sm:text-xs sm:tracking-[0.26em]">
               <span>✦</span>
               <span>SAATÇILIQ SƏNƏTİ</span>
