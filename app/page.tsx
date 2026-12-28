@@ -447,31 +447,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     brand: "Esraa Katie",
     name: "FLORAL MEDALLION DƏRİ KƏMƏR",
     category: "Qadın qol saatı",
-    specs: "Kvars · Dəri kəmər · Dekorativ mərkəz · Rəng seçimləri",
-    details: {
-      movement: "Kvars",
-      glass: "Mineral şüşə",
-      material: "Eko/dəri kəmər + ərinti korpus",
-      water: "Gündəlik sıçramaya davamlı",
-      clasp: "Klassik toqqa",
-    },
-    description:
-      "Çiçəkli və zərif siferblatlı, rəngli dəri kəmərli model. Gündəlik istifadə və hədiyyə üçün münasib seçim.",
-    price: "15 AZN",
-    badge: "Yeni",
-    badgeStyle: "gold",
-    image: "/watches/5301074530988139840.jpg",
-    gallery: [
-      "/watches/5301074530988139840.jpg",
-      "/watches/5301074530988139841.jpg",
-    ],
-  },
-  {
-    id: "classic-strap-assorti-15",
-    brand: "Curren",
-    name: "KLASSİK KƏMƏRLİ ASSORTİ",
-    category: "Qadın qol saatı",
-    specs: "Kvars · Dəri kəmər · Çoxlu rəng · Sərfəli qiymət",
+    specs: "Kvars · Dəri kəmər · Dekorativ seriya · Rəng seçimləri",
     details: {
       movement: "Kvars",
       glass: "Mineral şüşə",
@@ -480,14 +456,34 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
       clasp: "Klassik toqqa",
     },
     description:
-      "Qara, ağ, yaşıl və pastel çalarlı kəmər kombinasiyaları ilə dəbli model seriyası.",
+      "Çiçəkli və klassik kəmərli 15 AZN-lik seriya. Hər iki vitrin kadrına baxmaq üçün nöqtələrə və ya şəklin üzərinə toxunun.",
     price: "15 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
-    image: "/watches/5301074530988139841.jpg",
+    image: "/watches/5301074530988139840.jpg",
     gallery: [
-      "/watches/5301074530988139841.jpg",
       "/watches/5301074530988139840.jpg",
+      "/watches/5301074530988139841.jpg",
+    ],
+    variants: [
+      {
+        label: "Yaxın çəkiliş",
+        swatch: "#14532d",
+        image: "/watches/5301074530988139840.jpg",
+        gallery: [
+          "/watches/5301074530988139840.jpg",
+          "/watches/5301074530988139841.jpg",
+        ],
+      },
+      {
+        label: "Tam dəst",
+        swatch: "#f3d5dc",
+        image: "/watches/5301074530988139841.jpg",
+        gallery: [
+          "/watches/5301074530988139841.jpg",
+          "/watches/5301074530988139840.jpg",
+        ],
+      },
     ],
   },
 ];
@@ -1067,7 +1063,7 @@ export default function HomePage() {
                       details: watch.details,
                     })
                   }
-                  className="relative my-2 flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-4 sm:h-52 sm:aspect-auto sm:rounded-lg"
+                  className="relative my-2 flex aspect-[3/4] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-4 sm:h-72 sm:aspect-auto sm:rounded-lg lg:h-80"
                   title="Şəkli böyüt"
                 >
                   <img
