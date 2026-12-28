@@ -90,10 +90,21 @@ export default function WatchamVideoStrip({
   onSelectModel,
 }: WatchamVideoStripProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const stripRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   const activeVideo =
     activeIndex !== null ? videos[activeIndex] ?? null : null;
+
+  const scrollStrip = (dir: "left" | "right") => {
+    const el = stripRef.current;
+    if (!el) return;
+    const step = Math.max(220, Math.round(el.clientWidth * 0.78));
+    el.scrollBy({
+      left: dir === "left" ? -step : step,
+      behavior: "smooth",
+    });
+  };
 
   const showPrev = () => {
     if (activeIndex === null || !videos.length) return;
@@ -120,20 +131,43 @@ export default function WatchamVideoStrip({
 
   return (
     <section className="mb-6">
-      <div className="mb-2.5 flex items-center justify-between">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
         <h3 className="text-xs font-bold uppercase tracking-wider text-[#f4e09c] sm:text-sm">
           Canlı Video İcmal ({videos.length})
         </h3>
-        <span className="text-[11px] text-zinc-400">Toxun və bax</span>
+        <div className="flex items-center gap-1.5">
+          <span className="hidden text-[11px] text-zinc-400 sm:inline">
+            Sürüşdür və ya toxun
+          </span>
+          <button
+            type="button"
+            onClick={() => scrollStrip("left")}
+            aria-label="Videoları sola sürüşdür"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d4af37]/45 bg-[#17140d] text-sm font-bold text-[#f4e09c] transition hover:border-[#e8cf7d]"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollStrip("right")}
+            aria-label="Videoları sağa sürüşdür"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d4af37]/45 bg-[#17140d] text-sm font-bold text-[#f4e09c] transition hover:border-[#e8cf7d]"
+          >
+            ›
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
+      <div
+        ref={stripRef}
+        className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-3.5 [&::-webkit-scrollbar]:hidden"
+      >
         {videos.map((vid, idx) => (
           <button
             key={vid.id}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-[#d4af37]/35 bg-[#15120d] text-left transition hover:border-[#e8cf7d]"
+            className="group relative aspect-[3/4] w-[42vw] shrink-0 snap-start overflow-hidden rounded-lg border border-[#d4af37]/35 bg-[#15120d] text-left transition hover:border-[#e8cf7d] sm:w-44 lg:w-48"
           >
             {vid.poster ? (
               <img
