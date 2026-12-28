@@ -128,7 +128,7 @@ type WatchItem = {
   variants?: WatchVariant[];
 };
 
-const FEATURED_WATCHES: WatchItem[] = [
+const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "hublot-classic-series",
     brand: "HUBLOT",
@@ -442,7 +442,58 @@ const FEATURED_WATCHES: WatchItem[] = [
       },
     ],
   },
+  {
+    id: "floral-medallion-leather-15",
+    brand: "Esraa Katie",
+    name: "FLORAL MEDALLION DƏRİ KƏMƏR",
+    category: "Qadın qol saatı",
+    specs: "Kvars · Dəri kəmər · Dekorativ mərkəz · Rəng seçimləri",
+    details: {
+      movement: "Kvars",
+      glass: "Mineral şüşə",
+      material: "Eko/dəri kəmər + ərinti korpus",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Çiçəkli və zərif siferblatlı, rəngli dəri kəmərli model. Gündəlik istifadə və hədiyyə üçün münasib seçim.",
+    price: "15 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5301074530988139840.jpg",
+    gallery: [
+      "/watches/5301074530988139840.jpg",
+      "/watches/5301074530988139841.jpg",
+    ],
+  },
+  {
+    id: "classic-strap-assorti-15",
+    brand: "Curren",
+    name: "KLASSİK KƏMƏRLİ ASSORTİ",
+    category: "Qadın qol saatı",
+    specs: "Kvars · Dəri kəmər · Çoxlu rəng · Sərfəli qiymət",
+    details: {
+      movement: "Kvars",
+      glass: "Mineral şüşə",
+      material: "Dəri kəmər + ərinti korpus",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Qara, ağ, yaşıl və pastel çalarlı kəmər kombinasiyaları ilə dəbli model seriyası.",
+    price: "15 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5301074530988139841.jpg",
+    gallery: [
+      "/watches/5301074530988139841.jpg",
+      "/watches/5301074530988139840.jpg",
+    ],
+  },
 ];
+
+// Yeni əlavə olunan modellər həmişə üstdən başlasın
+const FEATURED_WATCHES: WatchItem[] = [...FEATURED_WATCHES_RAW].reverse();
 
 const DELIVERY_FEATURES = [
   {
@@ -882,7 +933,7 @@ export default function HomePage() {
                 SEÇİLMİŞ MODELLƏR
               </h2>
               <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">
-                Rəng/kəmər seçin, şəkli böyüdüb arxasına baxın və ya sürətli sifariş verin
+                Yeni modellər üstdədir · Rəng/kəmər seçin, şəkli böyüdüb arxasına baxın
               </p>
             </div>
             <span className="shrink-0 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2.5 py-0.5 text-[11px] tracking-[0.14em] text-[#e8cf7d] sm:px-3 sm:text-xs">
@@ -927,7 +978,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Axtar: geneve, monaco, 175..."
+              placeholder="Axtar: 15, geneve, monaco..."
               className="w-full rounded-lg border border-[#d4af37]/30 bg-[#17140d] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#e8cf7d] focus:outline-none sm:w-64"
             />
           </div>
