@@ -14,18 +14,89 @@ const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@watcham.az",
 };
 
-const BRANDS = [
-  "Hublot",
-  "Patek Philippe",
-  "RADO",
-  "Rolex",
-  "Omega",
-  "Cartier",
-  "Seiko",
-  "Tissot",
-  "Casio",
+const POPULAR_WATCH_BRANDS = [
   "Naviforce",
   "Curren",
+  "Skmei",
+  "Poedagar",
+  "Pagani Design",
+  "San Martin",
+  "Addiesdive",
+  "Steeldive",
+  "Benyar",
+  "Lige",
+  "Megir",
+  "Sanda",
+  "Nibosi",
+  "Olevs",
+  "Forsining",
+  "Tevise",
+  "Wwoor",
+  "Chenxi",
+  "Yazole",
+  "Winner",
+  "Q&Q",
+  "Armani Exchange",
+  "Michael Kors",
+  "Fossil",
+  "Daniel Wellington",
+  "Festina",
+  "Swatch",
+  "Timex",
+  "Invicta",
+  "Vostok",
+  "Raketa",
+  "Slava",
+  "Pobeda",
+  "Amazfit",
+  "Haylou",
+  "Xiaomi Watch",
+  "Huawei Watch",
+  "Rolex",
+  "Patek Philippe",
+  "Audemars Piguet",
+  "Hublot",
+  "Omega",
+  "Cartier",
+  "RADO",
+  "Tag Heuer",
+  "Breitling",
+  "IWC Schaffhausen",
+  "Vacheron Constantin",
+  "Jaeger-LeCoultre",
+  "Blancpain",
+  "Panerai",
+  "Tudor",
+  "Longines",
+  "Tissot",
+  "Seiko",
+  "Grand Seiko",
+  "Citizen",
+  "Casio",
+  "G-Shock",
+  "Orient",
+  "Hamilton",
+  "Oris",
+  "Zenith",
+  "Breguet",
+  "Chopard",
+  "Girard-Perregaux",
+  "Ulysse Nardin",
+  "Maurice Lacroix",
+  "Frederique Constant",
+  "Mido",
+  "Certina",
+  "Bulova",
+  "Rado Captain Cook",
+  "Nautilus",
+  "Royal Oak",
+  "Submariner",
+  "Daytona",
+  "Speedmaster",
+  "Santos de Cartier",
+  "Big Bang",
+  "Seamaster",
+  "PRX",
 ] as const;
 
 type WatchVariant = {
@@ -57,13 +128,13 @@ type WatchItem = {
   variants?: WatchVariant[];
 };
 
-const WATCHES: WatchItem[] = [
+const FEATURED_WATCHES: WatchItem[] = [
   {
-    id: "hublot-classic",
-    brand: "Hublot",
-    name: "HUBLOT CLASSIC",
+    id: "hublot-classic-series",
+    brand: "HUBLOT",
+    name: "HUBLOT CLASSIC (GÖY / QARA / YAŞIL / TAM QARA)",
     category: "Kişi qol saatı",
-    specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Euro kilit",
+    specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
     details: {
       movement: "Mexanika",
       glass: "Saffir şüşə",
@@ -72,7 +143,7 @@ const WATCHES: WatchItem[] = [
       clasp: "Euro kilit",
     },
     description:
-      "Göy, qara, yaşıl və tam qara variantları olan mexaniki model. Rəng nöqtələri ilə dəyişə bilərsiniz.",
+      "Parlaq boz və tam qara variantları olan mexaniki model. Rəng nöqtələri ilə fərqli siferblatlara keçid edə, şəklə toxunub yana çəkərək arxa mexanizminə baxa bilərsiniz.",
     price: "160 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
@@ -83,15 +154,50 @@ const WATCHES: WatchItem[] = [
       "/watches/5296608662648466049%20(1).jpg",
     ],
     variants: [
-      { label: "Göy", swatch: "#1e3a8a", image: "/watches/5296608662648466052%20(1).jpg" },
-      { label: "Qara", swatch: "#9ca3af", image: "/watches/5296608662648466062%20(1).jpg" },
-      { label: "Yaşıl", swatch: "#14532d", image: "/watches/5296608662648466048%20(1).jpg" },
-      { label: "Tam Qara", swatch: "#18181b", image: "/watches/5296608662648466056%20(1).jpg" },
+      {
+        label: "Göy (Boz korpus)",
+        swatch: "#1e3a8a",
+        image: "/watches/5296608662648466052%20(1).jpg",
+        gallery: [
+          "/watches/5296608662648466052%20(1).jpg",
+          "/watches/5296608662648466061%20(1).jpg",
+          "/watches/5296608662648466049%20(1).jpg",
+        ],
+      },
+      {
+        label: "Qara (Boz korpus)",
+        swatch: "#9ca3af",
+        image: "/watches/5296608662648466062%20(1).jpg",
+        gallery: [
+          "/watches/5296608662648466062%20(1).jpg",
+          "/watches/5296608662648466049%20(1).jpg",
+        ],
+      },
+      {
+        label: "Yaşıl (Boz korpus)",
+        swatch: "#14532d",
+        image: "/watches/5296608662648466048%20(1).jpg",
+        gallery: [
+          "/watches/5296608662648466048%20(1).jpg",
+          "/watches/5296608662648466049%20(1).jpg",
+        ],
+      },
+      {
+        label: "Tam Qara",
+        swatch: "#18181b",
+        image: "/watches/5296608662648466056%20(1).jpg",
+        gallery: [
+          "/watches/5296608662648466056%20(1).jpg",
+          "/watches/5296608662648466055%20(1).jpg",
+          "/watches/5296608662648466054%20(1).jpg",
+          "/watches/5296608662648466053%20(1).jpg",
+        ],
+      },
     ],
   },
   {
-    id: "patek-silver",
-    brand: "Patek Philippe",
+    id: "patek-philippe-silver-green",
+    brand: "PATEK PHILIPPE",
     name: "PATEK PHILIPPE (GÜMÜŞÜ KORPUS)",
     category: "Kişi qol saatı",
     specs: "Mexanika · Mineral şüşə · Dəri kəmər · PP Eurozamok",
@@ -103,15 +209,15 @@ const WATCHES: WatchItem[] = [
       clasp: "PP Eurozamok",
     },
     description:
-      "Tünd yaşıl siferblatlı və açıq mexanik pəncərəli klassik model.",
+      "Tünd yaşıl siferblatlı və açıq mexanik pəncərəli Patek Philippe modeli. Qəhvəyi dəri kəmər və orijinal PP Eurozamok kilidi ilə.",
     price: "145 AZN",
     badge: "Sifariş et",
     badgeStyle: "gold",
     image: "/watches/5298860462462148568.jpg",
   },
   {
-    id: "patek-gold",
-    brand: "Patek Philippe",
+    id: "patek-philippe-gold-green",
+    brand: "PATEK PHILIPPE",
     name: "PATEK PHILIPPE (QIZILI KORPUS)",
     category: "Kişi qol saatı",
     specs: "Mexanika · Mineral şüşə · Dəri kəmər · PP Eurozamok",
@@ -123,30 +229,146 @@ const WATCHES: WatchItem[] = [
       clasp: "PP Eurozamok",
     },
     description:
-      "Qızılı korpus, tünd yaşıl siferblat və PP Eurozamok kilidi ilə.",
+      "Qızılı korpus, tünd yaşıl siferblat və açıq mexanizm görünüşü ilə premium klassik model. Qəhvəyi dəri kəmər və PP Eurozamok.",
     price: "145 AZN",
     badge: "Məhdud say",
     badgeStyle: "gold",
     image: "/watches/5298856347883483619.jpg",
   },
   {
-    id: "rado-open-heart",
+    id: "rado-automatic-open-heart",
     brand: "RADO",
     name: "RADO AUTOMATIC OPEN HEART",
     category: "Kişi qol saatı",
-    specs: "Paslanmaz polad · Mineral şüşə · Mexanika · Rəngi getmir",
+    specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
     details: {
       movement: "Avtomatik / Mexanika",
       glass: "Mineral şüşə",
-      material: "Paslanmaz polad",
+      material: "Paslanmaz polad (rəngi getmir)",
       water: "Gündəlik sıçramaya davamlı",
       clasp: "Qatlanan polad kilid",
     },
     description:
-      "Açıq mexanik pəncərəli, gündəlik və rəsmi kombinlər üçün ideal model.",
+      "Açıq mexanik pəncərəli klassik RADO modeli. Qalın polad qolbağı və dəqiq mexaniki işləməsi ilə gündəlik və rəsmi geyimlər üçün ideal seçimdir.",
     price: "95 AZN",
     badge: "Sifariş et",
     badgeStyle: "default",
+    image: "/watches/5296604548069801069.jpg",
+  },
+  {
+    id: "rado-automatic-all-black",
+    brand: "RADO",
+    name: "RADO AUTOMATIC NOIR",
+    category: "Kişi qol saatı",
+    specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
+    details: {
+      movement: "Avtomatik / Mexanika",
+      glass: "Mineral şüşə",
+      material: "Qara polad (rəngi getmir)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Qatlanan polad kilid",
+    },
+    description:
+      "Tam qara korpus və qolbaq ilə minimalist lüks görünüş. Rəngi getməyən örtük və mineral şüşə ilə uzunömürlü istifadə.",
+    price: "95 AZN",
+    badge: "Sifariş et",
+    badgeStyle: "default",
+    image: "/watches/5296604548069801065.jpg",
+  },
+  {
+    id: "rado-automatic-blue",
+    brand: "RADO",
+    name: "RADO AUTOMATIC MIDNIGHT BLUE",
+    category: "Kişi qol saatı",
+    specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
+    details: {
+      movement: "Avtomatik / Mexanika",
+      glass: "Mineral şüşə",
+      material: "Polad (rəngi getmir)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Qatlanan polad kilid",
+    },
+    description:
+      "Tünd göy siferblat və mat gümüşü polad korpusun zövqlü harmoniyası. Təqvim göstəricili mexaniki model.",
+    price: "95 AZN",
+    badge: "Sifariş et",
+    badgeStyle: "default",
+    image: "/watches/5298860462462148390.jpg",
+  },
+  {
+    id: "rado-automatic-black-dial",
+    brand: "RADO",
+    name: "RADO AUTOMATIC ONYX STEEL",
+    category: "Kişi qol saatı",
+    specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
+    details: {
+      movement: "Avtomatik / Mexanika",
+      glass: "Mineral şüşə",
+      material: "Polad (rəngi getmir)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Qatlanan polad kilid",
+    },
+    description:
+      "Klassik qara siferblat, gümüşü polad qolbaq və təqvim pəncərəsi. Dəqiq mexanizm və möhkəm mineral şüşə.",
+    price: "95 AZN",
+    badge: "Sifariş et",
+    badgeStyle: "default",
+    image: "/watches/5298860462462148389.jpg",
+  },
+  {
+    id: "rado-automatic-slate-gold",
+    brand: "RADO",
+    name: "RADO AUTOMATIC GRAPHITE GOLD",
+    category: "Kişi qol saatı",
+    specs: "Polad material · Mineral şüşə · Mexanika · Rəngi getmir",
+    details: {
+      movement: "Avtomatik / Mexanika",
+      glass: "Mineral şüşə",
+      material: "Polad + qızılı detal",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Qatlanan polad kilid",
+    },
+    description:
+      "Boz-qrafit tonlarda siferblat və qızılı/gümüşü indeks seçimləri ilə xüsusi seriya.",
+    price: "95 AZN",
+    badge: "Məhdud say",
+    badgeStyle: "gold",
+    image: "/watches/5298860462462148388.jpg",
+  },
+];
+
+const DELIVERY_FEATURES = [
+  {
+    title: "Gəncə, Bakı və Bölgələr",
+    text: "Sürətli kuryer və poçt çatdırılması ilə bağlamanız vaxtında ünvanınıza çatdırılır.",
+  },
+  {
+    title: "Rahat Ödəniş",
+    text: "Sifariş detalları WhatsApp-da təsdiqlənir; razılaşdırılmış üsulla ödəniş imkanı.",
+  },
+  {
+    title: "Qolbaq Uyğunlaşdırma Dəstəyi",
+    text: "Bilək ölçünüzə uyğun polad qolbağın tənzimlənməsi barədə məlumat verilir.",
+  },
+];
+
+const SHOWCASE_MOMENTS = [
+  {
+    tag: "MEXANİZM VİTRİNİ",
+    title: "Arxa Qapaq & Rotor Baxışı",
+    note: "TikTok və Instagram Reels-də @watcham.az səhifəsində canlı çəkilişlər.",
+    image: "/watches/5296608662648466053%20(1).jpg",
+  },
+  {
+    tag: "EUROZAMOK DETALI",
+    title: "Dəri Kəmər & Kilid Mexanizmi",
+    note: "Patek Philippe seriyasında rahat bağlanma və klassik görünüş.",
+    image: "/watches/5298860462462148568.jpg",
+  },
+  {
+    tag: "GÜNDƏLİK LÜKS",
+    title: "Qolda Duruş & Parıltı",
+    note: "Rəsmi kostyum və gündəlik kombinlər üçün seçilmiş modellər.",
     image: "/watches/5296604548069801069.jpg",
   },
 ];
@@ -154,20 +376,25 @@ const WATCHES: WatchItem[] = [
 const FAQ_ITEMS = [
   {
     q: "Rəngi gedirmi?",
-    a: "Polad korpus gündəlik istifadəyə uyğundur; kimyəvi maddələrlə birbaşa təmasdan qoruyun.",
+    a: "Polad korpus və qolbaq gündəlik istifadəyə uyğun hazırlanıb; aqressiv kimyəvi maddələrlə birbaşa təmasdan qorunduqda görünüşünü saxlayır.",
   },
   {
-    q: "Çatdırılma necədir?",
-    a: "Gəncə, Bakı və bölgələrə sürətli çatdırılma; sifariş WhatsApp-da təsdiqlənir.",
+    q: "Mexaniki saatı necə işlətmək lazımdır?",
+    a: "Avtomatik mexanizm bilək hərəkəti ilə işləyir. İlk dəfə taxmazdan əvvəl zavod burması ilə bir neçə dövr qurmaq tövsiyə olunur.",
   },
   {
-    q: "Sifariş necə verilir?",
-    a: "Modeldə Sifariş et düyməsinə basın və ya birbaşa +994558202244 nömrəsinə yazın.",
+    q: "Suya davamlıdırmı?",
+    a: "Hublot seriyası su keçirtmir; RADO və Patek modelləri isə gündəlik əl yuma və yüngül sıçramalara dözümlüdür (isti duş və sauna tövsiyə edilmir).",
+  },
+  {
+    q: "Sifariş necə rəsmiləşdirilir?",
+    a: "Modeli seçib WhatsApp düyməsinə və ya Sürətli Sifariş formuna basın — hazır mesajla +994558202244 nömrəsinə yönləndiriləcəksiniz.",
   },
 ];
 
-const wa = (msg: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+function getWhatsAppUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 function InlineInstallBanner() {
   const [dismissed, setDismissed] = useState(false);
@@ -183,7 +410,7 @@ function InlineInstallBanner() {
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
         <a
-          href={wa("Salam, WATCHAM saatları barədə məlumat almaq istəyirəm.")}
+          href={getWhatsAppUrl("Salam, WATCHAM saatları barədə məlumat almaq istəyirəm.")}
           target="_blank"
           rel="noreferrer"
           className="rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-3 py-1.5 text-[11px] font-bold text-black"
@@ -204,91 +431,194 @@ function InlineInstallBanner() {
 }
 
 export default function HomePage() {
-  const [brand, setBrand] = useState("all");
-  const [q, setQ] = useState("");
-  const [varMap, setVarMap] = useState<Record<string, number>>({});
+  const [brandFilter, setBrandFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, number>>({});
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [wristCm, setWristCm] = useState("18");
-  const [order, setOrder] = useState<{ name: string; price: string } | null>(null);
+
+  const [orderModal, setOrderModal] = useState<{
+    watchName: string;
+    price: string;
+  } | null>(null);
   const [customerName, setCustomerName] = useState("");
-  const [city, setCity] = useState("Gəncə");
-  const [preview, setPreview] = useState<{
+  const [customerCity, setCustomerCity] = useState("Gəncə");
+  const [giftWrap, setGiftWrap] = useState(true);
+
+  const [selectedWatch, setSelectedWatch] = useState<{
     images: string[];
     index: number;
     name: string;
     price: string;
     details: WatchItem["details"];
   } | null>(null);
-  const touchX = useRef<number | null>(null);
 
-  const filtered = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    return WATCHES.filter((w) => {
-      const okBrand = brand === "all" || w.brand.toLowerCase() === brand.toLowerCase();
-      if (!okBrand) return false;
-      if (!query) return true;
+  const touchStartX = useRef<number | null>(null);
+
+  const filteredWatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return FEATURED_WATCHES.filter((w) => {
+      const matchesBrand =
+        brandFilter === "all" ||
+        w.brand.toLowerCase().includes(brandFilter.toLowerCase()) ||
+        w.name.toLowerCase().includes(brandFilter.toLowerCase());
+      if (!matchesBrand) return false;
+      if (!q) return true;
       return (
-        w.name.toLowerCase().includes(query) ||
-        w.specs.toLowerCase().includes(query) ||
-        w.price.toLowerCase().includes(query)
+        w.name.toLowerCase().includes(q) ||
+        w.brand.toLowerCase().includes(q) ||
+        w.specs.toLowerCase().includes(q) ||
+        w.description.toLowerCase().includes(q) ||
+        w.price.toLowerCase().includes(q)
       );
     });
-  }, [brand, q]);
+  }, [brandFilter, searchQuery]);
+
+  const toggleSaved = (id: string) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleCopyLink = async (watch: WatchItem) => {
+    try {
+      const url = `${window.location.origin}/#kolleksiya`;
+      await navigator.clipboard.writeText(`${watch.name} (${watch.price}) — ${url}`);
+      setCopiedId(watch.id);
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      setCopiedId(null);
+    }
+  };
 
   const wristAdvice = useMemo(() => {
-    const v = Number(wristCm);
-    if (!v || Number.isNaN(v)) return "Bilək ölçünüzü (sm) daxil edin.";
-    if (v < 16.5) return "İncə bilək: dəri kəmərli Patek modelləri daha rahat oturur.";
-    if (v <= 19.5) return "Standart bilək: bütün modellər uyğundur.";
-    return "Geniş bilək: əlavə bənd üçün WhatsApp-da qeyd edin.";
+    const val = Number(wristCm);
+    if (!val || Number.isNaN(val)) return "Bilək ölçünüzü (sm) daxil edin.";
+    if (val < 16.5)
+      return "İncə bilək: dəri kəmərli Patek modelləri və 1–2 bənd azaldılmış polad qolbaq idealdır.";
+    if (val <= 19.5)
+      return "Standart kişi biləyi: Hublot Classic, Patek Philippe və RADO modellərinin hamısı uyğundur.";
+    return "Geniş bilək: əlavə bənd/tənzimləmə üçün sifariş zamanı WhatsApp-da qeyd edin.";
   }, [wristCm]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOrder(null);
-        setPreview(null);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  const savedWatches = useMemo(
+    () => FEATURED_WATCHES.filter((w) => savedIds.includes(w.id)),
+    [savedIds]
+  );
 
-  const toggleSave = (id: string) =>
-    setSavedIds((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const showPrev = () => {
+    setSelectedWatch((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.images.length) % prev.images.length,
+          }
+        : null
+    );
+  };
+
+  const showNext = () => {
+    setSelectedWatch((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index + 1) % prev.images.length,
+          }
+        : null
+    );
+  };
+
+  useEffect(() => {
+    if (!selectedWatch && !orderModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedWatch(null);
+        setOrderModal(null);
+      }
+      if (selectedWatch && e.key === "ArrowLeft") showPrev();
+      if (selectedWatch && e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedWatch, orderModal]);
+
+  const submitQuickOrder = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!orderModal) return;
+    const msg = [
+      "Salam, WATCHAM sifariş sorğusu:",
+      `• Model: ${orderModal.watchName} (${orderModal.price})`,
+      customerName.trim() ? `• Ad: ${customerName.trim()}` : null,
+      `• Şəhər/Bölgə: ${customerCity}`,
+      `• Bilək ölçüsü: ${wristCm || "qeyd edilməyib"} sm`,
+      `• Hədiyyə qablaşdırması: ${giftWrap ? "Bəli" : "Xeyr"}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(getWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+    setOrderModal(null);
+  };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#0c0b09] text-zinc-100">
-      <header className="sticky top-0 z-40 border-b border-[#d4af37]/25 bg-[#12100c]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#0c0b09] text-zinc-100">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="absolute -left-28 top-24 h-80 w-80 rounded-full bg-[#d4af37]/14 blur-[110px]" />
+        <div className="absolute -right-28 top-1/3 h-96 w-96 rounded-full bg-[#e8cf7d]/12 blur-[125px]" />
+        <div className="absolute -left-24 bottom-20 h-72 w-72 rounded-full bg-[#b88b24]/12 blur-[110px]" />
+        <div className="inset-y-0 left-2 hidden w-px bg-gradient-to-b from-transparent via-[#d4af37]/30 to-transparent sm:fixed sm:block" />
+        <div className="inset-y-0 right-2 hidden w-px bg-gradient-to-b from-transparent via-[#d4af37]/30 to-transparent sm:fixed sm:block" />
+      </div>
+
+      <header className="sticky top-0 z-40 border-b border-[#d4af37]/25 bg-[#12100c]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
             <img
               src={LOGO_IMAGE}
-              alt="WATCHAM"
-              className="h-9 w-9 rounded-full border border-[#e8cf7d]/70 bg-white object-cover"
+              alt="WATCHAM loqo"
+              className="h-8 w-8 shrink-0 rounded-full border border-[#e8cf7d]/70 bg-white object-cover shadow-[0_0_18px_rgba(212,175,55,0.35)] sm:h-10 sm:w-10"
             />
-            <span className="font-serif text-lg tracking-[0.2em] text-[#e8cf7d]">
+            <span className="truncate font-serif text-sm tracking-[0.16em] text-[#e8cf7d] sm:text-lg sm:tracking-[0.22em]">
               WATCHAM
             </span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-xs tracking-[0.18em] text-zinc-300 md:flex">
-            <a href="#kolleksiya" className="hover:text-[#e8cf7d]">KOLLEKSİYA</a>
-            <a href="#olcu" className="hover:text-[#e8cf7d]">ÖLÇÜ</a>
-            <a href="#faq" className="hover:text-[#e8cf7d]">SUALLAR</a>
+            <Link href="#kolleksiya" className="transition hover:text-[#e8cf7d]">
+              KOLLEKSİYA
+            </Link>
+            <Link href="#vitrin" className="transition hover:text-[#e8cf7d]">
+              VİTRİN
+            </Link>
+            <Link href="#olcu" className="transition hover:text-[#e8cf7d]">
+              ÖLÇÜ
+            </Link>
+            <Link href="#faq" className="transition hover:text-[#e8cf7d]">
+              SUALLAR
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
             {savedIds.length > 0 && (
-              <span className="rounded border border-[#e8cf7d]/50 bg-[#d4af37]/15 px-2.5 py-1.5 text-[11px] text-[#f5df8e]">
-                ♥ {savedIds.length}
-              </span>
+              <a
+                href={getWhatsAppUrl(
+                  `Salam, WATCHAM seçilmiş saatlarım (${savedWatches.length}):\n${savedWatches
+                    .map((w) => `• ${w.name} — ${w.price}`)
+                    .join("\n")}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-[#e8cf7d]/60 bg-[#d4af37]/20 px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-[#f5df8e] sm:px-3 sm:text-[11px]"
+              >
+                SEÇİLMİŞ ({savedIds.length})
+              </a>
             )}
             <a
-              href={wa("Salam, WATCHAM saatları barədə məlumat istəyirəm.")}
+              href={getWhatsAppUrl("Salam, WATCHAM saatları barədə məlumat almaq istəyirəm.")}
               target="_blank"
-              rel="noreferrer"
-              className="rounded border border-[#e8cf7d]/70 bg-[#d4af37]/15 px-4 py-2 text-xs font-medium tracking-[0.14em] text-[#f0d884] transition hover:bg-[#d4af37] hover:text-black"
+              rel="noopener noreferrer"
+              className="shrink-0 rounded border border-[#e8cf7d]/70 bg-[#d4af37]/10 px-3 py-1.5 text-[10px] font-medium tracking-[0.14em] text-[#f0d884] shadow-[0_0_16px_rgba(212,175,55,0.18)] transition hover:bg-[#d4af37] hover:text-black sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.16em]"
             >
               SİFARİŞ ET
             </a>
@@ -297,172 +627,296 @@ export default function HomePage() {
         <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#e8cf7d]/80 to-transparent" />
       </header>
 
-      <section className="border-b border-[#d4af37]/20 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.16),transparent_65%)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
-          <div className="text-center lg:text-left">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3.5 py-1 text-[11px] tracking-[0.22em] text-[#e8cf7d]">
-              ✦ SAATÇILIQ SƏNƏTİ ✦
+      <section className="relative z-10 overflow-hidden border-b border-[#d4af37]/20 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.16),transparent_62%)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-3 py-8 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-20">
+          <div className="relative order-first flex items-center justify-center lg:order-last">
+            <div className="relative flex aspect-square w-full max-w-[190px] items-center justify-center rounded-full border border-[#e8cf7d]/60 bg-gradient-to-b from-[#d4af37]/25 to-transparent p-2.5 shadow-[0_0_75px_rgba(212,175,55,0.28)] sm:max-w-sm sm:p-4 lg:max-w-md">
+              <div className="h-full w-full overflow-hidden rounded-full border border-[#d4af37]/40 bg-white p-2.5 sm:p-4">
+                <img
+                  src={HERO_WATCH_IMAGE}
+                  alt="WATCHAM loqo"
+                  className="h-full w-full object-contain"
+                />
+              </div>
             </div>
-            <h1 className="font-serif text-3xl leading-tight sm:text-5xl">
+          </div>
+
+          <div className="relative z-10 text-center lg:text-left">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3.5 py-1 text-[10px] tracking-[0.22em] text-[#e8cf7d] sm:mb-4 sm:text-xs sm:tracking-[0.26em]">
+              <span>✦</span>
+              <span>SAATÇILIQ SƏNƏTİ</span>
+              <span>✦</span>
+            </div>
+
+            <h1 className="font-serif text-2xl font-medium leading-[1.12] tracking-wide text-zinc-100 sm:text-5xl lg:text-6xl">
               ZAMAN VƏ DƏQİQLİK{" "}
               <span className="bg-gradient-to-r from-[#d4af37] via-[#f5df8e] to-[#c79a2b] bg-clip-text text-transparent">
                 ŞEDEVRLƏRİ
               </span>
             </h1>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 lg:mx-0">
+
+            <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-zinc-300/90 sm:mt-6 sm:text-base lg:mx-0">
               Saffir və mineral şüşə, paslanmaz polad və mexaniki dəqiqlik.
               Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a
+
+            <div className="mt-5 flex flex-row flex-wrap justify-center gap-2.5 sm:mt-8 sm:gap-4 lg:justify-start">
+              <Link
                 href="#kolleksiya"
-                className="rounded bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-6 py-2.5 text-xs font-semibold tracking-[0.15em] text-black"
+                className="flex-1 rounded bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-4 py-2.5 text-center text-[11px] font-semibold tracking-[0.14em] text-black shadow-[0_0_24px_rgba(212,175,55,0.3)] transition hover:brightness-110 sm:flex-none sm:px-6 sm:py-3 sm:text-xs sm:tracking-[0.16em]"
               >
                 KOLLEKSİYA
-              </a>
+              </Link>
               <a
-                href={wa("Salam, saat seçimi üçün kömək istəyirəm.")}
+                href={getWhatsAppUrl("Salam, saat seçimi üçün kömək istəyirəm.")}
                 target="_blank"
-                rel="noreferrer"
-                className="rounded border border-[#d4af37]/50 bg-[#18140d] px-6 py-2.5 text-xs font-medium tracking-[0.15em] text-[#f0d884]"
+                rel="noopener noreferrer"
+                className="flex-1 rounded border border-[#d4af37]/50 bg-[#18140d]/80 px-4 py-2.5 text-center text-[11px] font-medium tracking-[0.14em] text-[#f0d884] transition hover:border-[#e8cf7d] hover:bg-[#d4af37]/15 sm:flex-none sm:px-6 sm:py-3 sm:text-xs sm:tracking-[0.16em]"
               >
                 WHATSAPP
               </a>
             </div>
-          </div>
 
-          <div className="flex justify-center">
-            <div className="flex h-48 w-48 items-center justify-center rounded-full border border-[#e8cf7d]/60 bg-gradient-to-b from-[#d4af37]/25 to-transparent p-3 shadow-[0_0_60px_rgba(212,175,55,0.25)] sm:h-64 sm:w-64">
-              <div className="h-full w-full overflow-hidden rounded-full border border-[#d4af37]/40 bg-white p-3">
-                <img src={HERO_WATCH_IMAGE} alt="WATCHAM" className="h-full w-full object-contain" />
-              </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-300 sm:mt-6 sm:gap-5 sm:text-xs lg:justify-start">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[#e8cf7d]"
+              >
+                Instagram: @watcham.az
+              </a>
+              <span className="text-[#d4af37]/60">✦</span>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[#e8cf7d]"
+              >
+                TikTok: @watcham.az
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="kolleksiya" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="mb-8">
+      <section
+        id="kolleksiya"
+        className="relative z-10 mx-auto max-w-7xl px-2.5 py-8 sm:px-6 sm:py-16"
+      >
+        <div className="mb-6">
           <WatchamVideoStrip
-            onSelectModel={(v) => {
-              if (v.modelQuery) setQ(v.modelQuery);
+            onSelectModel={(video) => {
+              if (video.modelQuery) {
+                setSearchQuery(video.modelQuery);
+              }
             }}
           />
         </div>
 
-        <div className="mb-6 flex flex-col gap-3 border-b border-[#d4af37]/20 pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setBrand("all")}
-              className={`rounded-full border px-3.5 py-1.5 text-xs transition ${
-                brand === "all"
-                  ? "border-[#e8cf7d] bg-[#d4af37] font-semibold text-black"
-                  : "border-[#d4af37]/30 bg-[#17140d] text-zinc-300"
-              }`}
-            >
-              Hamısı
-            </button>
-            <select
-              value={brand === "all" ? "" : brand}
-              onChange={(e) => setBrand(e.target.value || "all")}
-              className="rounded-full border border-[#d4af37]/40 bg-[#17140d] px-3.5 py-1.5 text-xs text-[#f0d884]"
-            >
-              <option value="">Marka seç ({BRANDS.length})</option>
-              {BRANDS.map((b) => (
-                <option key={b} value={b}>{b}</option>
-              ))}
-            </select>
+        <div className="mb-4 flex flex-col gap-3 border-b border-[#d4af37]/20 pb-4 sm:mb-8">
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <h2 className="flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-[#e8cf7d] sm:text-sm sm:tracking-[0.25em]">
+                <span className="inline-block h-2 w-2 rotate-45 bg-[#d4af37]" />
+                SEÇİLMİŞ MODELLƏR
+              </h2>
+              <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">
+                Rəng seçin, şəkli böyüdüb arxasına baxın və ya sürətli sifariş verin
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2.5 py-0.5 text-[11px] tracking-[0.14em] text-[#e8cf7d] sm:px-3 sm:text-xs">
+              CƏMİ ({filteredWatches.length})
+            </span>
           </div>
 
-          <input
-            type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Axtar: Hublot, Rado, 95..."
-            className="w-full rounded-lg border border-[#d4af37]/30 bg-[#17140d] px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 sm:w-64"
-          />
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => setBrandFilter("all")}
+                className={`rounded-full border px-3 py-1.5 text-[10px] font-medium tracking-wider transition sm:text-xs ${
+                  brandFilter === "all"
+                    ? "border-[#e8cf7d] bg-[#d4af37] text-black"
+                    : "border-[#d4af37]/30 bg-[#17140d] text-zinc-300 hover:border-[#e8cf7d]"
+                }`}
+              >
+                Hamısı
+              </button>
+
+              <select
+                value={brandFilter === "all" ? "" : brandFilter}
+                onChange={(e) =>
+                  setBrandFilter(e.target.value ? e.target.value : "all")
+                }
+                aria-label="Saat markası seç"
+                className="rounded-full border border-[#d4af37]/40 bg-[#17140d] px-3.5 py-1.5 text-[11px] font-medium text-[#f0d884] focus:border-[#e8cf7d] focus:outline-none sm:text-xs"
+              >
+                <option value="">
+                  Saat modelləri və markalar ({POPULAR_WATCH_BRANDS.length})
+                </option>
+                {POPULAR_WATCH_BRANDS.map((brand) => (
+                  <option key={brand} value={brand}>
+                    {brand}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Axtar: göy, qara, saffir, 95..."
+              className="w-full rounded-lg border border-[#d4af37]/30 bg-[#17140d] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#e8cf7d] focus:outline-none sm:w-64"
+            />
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {filtered.map((w) => {
-            const vIdx = varMap[w.id] ?? 0;
-            const variant = w.variants?.[vIdx];
-            const img = variant?.image ?? w.image;
-            const title = variant ? `${w.name} (${variant.label.toUpperCase()})` : w.name;
-            const saved = savedIds.includes(w.id);
+        <div className="grid grid-cols-2 gap-1.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          {filteredWatches.map((watch) => {
+            const activeVariantIndex = selectedVariants[watch.id] ?? 0;
+            const activeVariant = watch.variants?.[activeVariantIndex];
+            const activeImage = activeVariant?.image ?? watch.image;
+            const activeGallery = activeVariant?.gallery?.length
+              ? activeVariant.gallery
+              : watch.gallery?.length
+                ? watch.gallery
+                : [activeImage];
+            const activeName = activeVariant
+              ? `HUBLOT CLASSIC (${activeVariant.label.toUpperCase()})`
+              : watch.name;
+            const isSaved = savedIds.includes(watch.id);
 
             return (
               <div
-                key={w.id}
-                className="flex flex-col justify-between rounded-xl border border-[#d4af37]/25 bg-gradient-to-b from-[#1a1610] to-[#12110e] p-3 transition hover:border-[#e8cf7d]/60 sm:p-4"
+                key={watch.id}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#d4af37]/25 bg-gradient-to-b from-[#1a1610] to-[#12110e] p-2 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition hover:border-[#e8cf7d]/60 sm:rounded-xl sm:p-5"
               >
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#e8cf7d]/60 to-transparent" />
+
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[9px] uppercase tracking-[0.18em] text-[#d4af37]">{w.category}</span>
+                    <p className="truncate text-[8.5px] font-medium uppercase tracking-[0.14em] text-[#d4af37] sm:text-[10px] sm:tracking-[0.2em]">
+                      {watch.category}
+                    </p>
                     <button
                       type="button"
-                      onClick={() => toggleSave(w.id)}
-                      className={`rounded px-1.5 py-0.5 text-[10px] ${
-                        saved ? "bg-[#e8cf7d] font-semibold text-black" : "border border-[#d4af37]/30 text-zinc-300"
+                      onClick={() => toggleSaved(watch.id)}
+                      className={`shrink-0 rounded px-1.5 py-0.5 text-[8.5px] transition sm:text-[10px] ${
+                        isSaved
+                          ? "bg-[#e8cf7d] font-semibold text-black"
+                          : "border border-[#d4af37]/30 text-zinc-300 hover:border-[#e8cf7d]"
                       }`}
                     >
-                      {saved ? "♥" : "♡"}
+                      {isSaved ? "♥ Seçildi" : "♡ Seç"}
                     </button>
                   </div>
 
-                  <h2 className="mt-1 line-clamp-2 font-serif text-xs text-zinc-100 sm:text-sm">{title}</h2>
-                  <p className="mt-1 line-clamp-2 text-[10px] text-zinc-400">{w.specs}</p>
+                  <h3 className="mt-0.5 line-clamp-2 font-serif text-[10.5px] leading-[1.25] tracking-wide text-zinc-100 sm:text-lg sm:tracking-wider">
+                    {activeName}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-[9px] leading-[1.25] text-zinc-400 sm:text-xs">
+                    {watch.specs}
+                  </p>
 
-                  {w.variants && (
-                    <div className="mt-2 flex gap-1.5">
-                      {w.variants.map((v, i) => (
+                  {watch.variants && (
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      {watch.variants.map((v, i) => (
                         <button
                           key={v.label}
                           type="button"
-                          onClick={() => setVarMap((p) => ({ ...p, [w.id]: i }))}
+                          onClick={() =>
+                            setSelectedVariants((prev) => ({
+                              ...prev,
+                              [watch.id]: i,
+                            }))
+                          }
                           title={v.label}
-                          className={`h-4 w-4 rounded-full border ${
-                            i === vIdx ? "scale-110 border-[#f5df8e] ring-2 ring-[#e8cf7d]/50" : "border-white/30"
+                          className={`h-3.5 w-3.5 rounded-full border transition sm:h-5 sm:w-5 ${
+                            i === activeVariantIndex
+                              ? "scale-110 border-[#f5df8e] ring-2 ring-[#e8cf7d]/50"
+                              : "border-white/30 opacity-80 hover:opacity-100"
                           }`}
                           style={{ backgroundColor: v.swatch }}
                         />
                       ))}
                     </div>
                   )}
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setPreview({
-                        images: w.gallery?.length ? w.gallery : [img],
-                        index: 0,
-                        name: title,
-                        price: w.price,
-                        details: w.details,
-                      })
-                    }
-                    className="mt-3 block aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#d4af37]/20 bg-black"
-                  >
-                    <img src={img} alt={title} className="h-full w-full object-cover transition hover:scale-105" />
-                  </button>
-
-                  <p className="mt-2.5 line-clamp-2 text-[11px] text-zinc-300/85">{w.description}</p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#d4af37]/20 pt-3">
-                  <span className="text-sm font-semibold text-[#f0d884]">{w.price}</span>
-                  <button
-                    type="button"
-                    onClick={() => setOrder({ name: title, price: w.price })}
-                    className={`rounded px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider ${
-                      w.badgeStyle === "gold"
-                        ? "bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] text-black"
-                        : "border border-[#d4af37]/40 bg-[#1c1811] text-[#f0d884]"
-                    }`}
-                  >
-                    {w.badge}
-                  </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedWatch({
+                      images: activeGallery,
+                      index: 0,
+                      name: activeName,
+                      price: watch.price,
+                      details: watch.details,
+                    })
+                  }
+                  className="relative my-2 flex aspect-[4/3] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-md border border-[#d4af37]/20 bg-black/40 sm:my-4 sm:h-52 sm:aspect-auto sm:rounded-lg"
+                  title="Şəkli böyüt"
+                >
+                  <img
+                    src={activeImage}
+                    alt={activeName}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  {activeGallery.length > 1 && (
+                    <span className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[9px] font-medium tracking-wider text-[#f0d884] backdrop-blur-sm sm:bottom-2 sm:right-2 sm:text-[10px]">
+                      1/{activeGallery.length} ⇄
+                    </span>
+                  )}
+                </button>
+
+                <p className="mb-2.5 line-clamp-3 text-[9.5px] leading-[1.35] text-zinc-300/85 sm:mb-4 sm:text-xs sm:leading-relaxed">
+                  {watch.description}
+                </p>
+
+                <div className="space-y-1.5 border-t border-[#d4af37]/20 pt-2 sm:space-y-2 sm:pt-4">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-semibold text-[#f0d884] sm:text-lg">
+                      {watch.price}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOrderModal({
+                          watchName: activeName,
+                          price: watch.price,
+                        })
+                      }
+                      className={`rounded px-2 py-1 text-[9px] font-medium uppercase tracking-[0.08em] transition sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.12em] ${
+                        watch.badgeStyle === "gold"
+                          ? "border border-[#e8cf7d]/70 bg-gradient-to-r from-[#d4af37]/30 to-[#f5df8e]/20 text-[#fff0b8] hover:from-[#d4af37] hover:to-[#e8cf7d] hover:text-black"
+                          : "border border-[#d4af37]/40 bg-zinc-900/80 text-zinc-200 hover:border-[#e8cf7d] hover:text-[#f0d884]"
+                      }`}
+                    >
+                      {watch.badge}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-1 text-[9px] sm:text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => handleCopyLink(watch)}
+                      className="truncate text-zinc-400 transition hover:text-[#e8cf7d]"
+                    >
+                      {copiedId === watch.id ? "✓ Kopyalandı" : "Linki kopyala"}
+                    </button>
+                    <a
+                      href={getWhatsAppUrl(
+                        `Salam, WATCHAM-dan "${activeName}" (${watch.price}) saatı ilə maraqlanıram.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 text-[#d4af37] hover:underline"
+                    >
+                      Birbaşa WA →
+                    </a>
+                  </div>
                 </div>
               </div>
             );
@@ -470,91 +924,353 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="olcu" className="border-t border-[#d4af37]/20 bg-[#13110d] py-12">
-        <div className="mx-auto grid max-w-5xl gap-6 px-4 sm:px-6 md:grid-cols-2">
-          <div className="rounded-xl border border-[#d4af37]/25 bg-[#18150f] p-5">
-            <p className="text-[10px] tracking-[0.2em] text-[#d4af37]">ÖLÇÜ BƏLƏDÇİSİ</p>
-            <h2 className="mt-1 font-serif text-xl text-zinc-100">Bilək Ölçüsü</h2>
-            <div className="mt-3 flex items-center gap-2">
+      <section
+        id="vitrin"
+        className="relative z-10 border-t border-[#d4af37]/20 bg-[#110f0b]/80 py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+          <div className="mb-6 flex flex-col justify-between gap-2 sm:mb-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[10px] tracking-[0.24em] text-[#d4af37] sm:text-xs">
+                CANLI DETALLAR
+              </p>
+              <h2 className="mt-1 font-serif text-xl text-zinc-100 sm:text-3xl">
+                WATCHAM Vitrin Anları
+              </h2>
+            </div>
+            <div className="flex gap-3 text-xs">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-[#d4af37]/40 px-3 py-1.5 text-[#f0d884] transition hover:bg-[#d4af37]/15"
+              >
+                Instagram
+              </a>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded border border-[#d4af37]/40 px-3 py-1.5 text-[#f0d884] transition hover:bg-[#d4af37]/15"
+              >
+                TikTok
+              </a>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+            {SHOWCASE_MOMENTS.map((m) => (
+              <div
+                key={m.title}
+                className="overflow-hidden rounded-xl border border-[#d4af37]/25 bg-[#17140e]"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-black/50">
+                  <img
+                    src={m.image}
+                    alt={m.title}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <span className="text-[10px] tracking-[0.2em] text-[#d4af37]">
+                    {m.tag}
+                  </span>
+                  <h3 className="mt-1 font-serif text-base text-zinc-100">
+                    {m.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-zinc-400">{m.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="olcu"
+        className="relative z-10 border-t border-[#d4af37]/20 bg-[#13110d]/90 py-12 sm:py-16"
+      >
+        <div className="mx-auto grid max-w-7xl gap-6 px-3 sm:px-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-[#d4af37]/25 bg-[#18150f] p-5 sm:p-6">
+            <p className="text-[10px] tracking-[0.22em] text-[#d4af37]">
+              ÖLÇÜ BƏLƏDÇİSİ
+            </p>
+            <h2 className="mt-1 font-serif text-xl text-zinc-100 sm:text-2xl">
+              Biləyinizə Uyğun Saat Seçimi
+            </h2>
+            <p className="mt-2 text-xs text-zinc-400 sm:text-sm">
+              Bilək çevrənizi santimetrlə daxil edin — qolbaq və kəmər üçün qısa
+              tövsiyə görəcəksiniz.
+            </p>
+            <div className="mt-4 flex items-center gap-3">
               <input
                 type="number"
+                step="0.5"
+                min="13"
+                max="25"
                 value={wristCm}
                 onChange={(e) => setWristCm(e.target.value)}
-                className="w-24 rounded-lg border border-[#d4af37]/40 bg-[#0d0b08] px-3 py-2 text-sm text-[#f5df8e]"
+                className="w-28 rounded-lg border border-[#d4af37]/40 bg-[#0e0c09] px-3 py-2 text-sm text-[#f5df8e] focus:border-[#e8cf7d] focus:outline-none"
               />
               <span className="text-xs text-zinc-400">sm</span>
             </div>
-            <p className="mt-3 text-xs text-zinc-300">{wristAdvice}</p>
+            <p className="mt-3 rounded-lg border border-[#d4af37]/20 bg-[#110f0b] p-3 text-xs leading-relaxed text-zinc-200 sm:text-sm">
+              {wristAdvice}
+            </p>
           </div>
 
-          <div id="faq" className="space-y-2.5">
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            {DELIVERY_FEATURES.map((f) => (
+              <div
+                key={f.title}
+                className="rounded-xl border border-[#d4af37]/20 bg-[#18150f] p-4"
+              >
+                <h3 className="font-serif text-sm text-[#e8cf7d] sm:text-base">
+                  {f.title}
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="faq"
+        className="relative z-10 border-t border-[#d4af37]/20 bg-[#0f0d0a] py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-4xl px-3 sm:px-6">
+          <p className="text-center text-[10px] tracking-[0.24em] text-[#d4af37] sm:text-xs">
+            MƏLUMAT MƏRKƏZİ
+          </p>
+          <h2 className="mt-1 text-center font-serif text-xl text-zinc-100 sm:text-3xl">
+            Tez-tez Verilən Suallar
+          </h2>
+          <div className="mt-6 space-y-3">
             {FAQ_ITEMS.map((item) => (
-              <details key={item.q} className="rounded-xl border border-[#d4af37]/25 bg-[#17140e] p-4">
-                <summary className="cursor-pointer list-none text-sm font-medium text-[#f0d884]">{item.q}</summary>
-                <p className="mt-2 text-xs text-zinc-300">{item.a}</p>
+              <details
+                key={item.q}
+                className="group rounded-xl border border-[#d4af37]/25 bg-[#17140e] p-4"
+              >
+                <summary className="cursor-pointer list-none text-sm font-medium text-[#f0d884]">
+                  {item.q}
+                </summary>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                  {item.a}
+                </p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-[#d4af37]/25 bg-[#0b0a08] py-7 text-center text-xs text-zinc-400">
+      <footer className="relative z-10 border-t border-[#d4af37]/25 bg-[#0b0a08] py-8 text-center text-xs text-zinc-400">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
-          <span className="font-serif tracking-[0.2em] text-[#e8cf7d]">WATCHAM · © {CURRENT_YEAR}</span>
-          <div className="flex gap-4">
-            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer" className="hover:text-[#e8cf7d]">Instagram</a>
-            <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noreferrer" className="hover:text-[#e8cf7d]">TikTok</a>
-            <a href={wa("Salam, WATCHAM")} target="_blank" rel="noreferrer" className="text-[#f0d884]">WhatsApp</a>
+          <span className="font-serif tracking-[0.2em] text-[#e8cf7d]">
+            WATCHAM · © {CURRENT_YEAR}
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#e8cf7d]"
+            >
+              Instagram
+            </a>
+            <a
+              href={SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#e8cf7d]"
+            >
+              TikTok
+            </a>
+            <a
+              href={getWhatsAppUrl("Salam, WATCHAM əlaqə.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#f0d884] hover:underline"
+            >
+              WhatsApp: +994 55 820 22 44
+            </a>
           </div>
         </div>
       </footer>
 
-      {preview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setPreview(null)}>
+      {selectedWatch && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+          onClick={() => setSelectedWatch(null)}
+        >
           <div
-            className="w-full max-w-xl rounded-2xl border border-[#e8cf7d]/40 bg-[#14120d] p-4"
+            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#e8cf7d]/40 bg-[#14120d] p-4 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
-            onTouchStart={(e) => { touchX.current = e.touches[0]?.clientX ?? null; }}
-            onTouchEnd={(e) => {
-              if (touchX.current === null) return;
-              const diff = touchX.current - (e.changedTouches[0]?.clientX ?? 0);
-              if (Math.abs(diff) > 40) {
-                setPreview((p) => p ? { ...p, index: (p.index + 1) % p.images.length } : null);
-              }
-              touchX.current = null;
-            }}
           >
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="font-serif text-base text-[#f5df8e]">{preview.name} — {preview.price}</h3>
-              <button type="button" onClick={() => setPreview(null)} className="text-xs text-zinc-300">✕</button>
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-serif text-base text-[#f5df8e] sm:text-xl">
+                  {selectedWatch.name}
+                </h3>
+                <p className="text-sm font-medium text-zinc-200">
+                  {selectedWatch.price}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedWatch(null)}
+                className="rounded border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-[#e8cf7d]"
+              >
+                Bağla ✕
+              </button>
             </div>
-            <img src={preview.images[preview.index]} alt={preview.name} className="h-72 w-full rounded-xl bg-black object-contain" />
-            <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-zinc-300">
-              <div className="rounded bg-[#1b1710] p-2">{preview.details.movement}</div>
-              <div className="rounded bg-[#1b1710] p-2">{preview.details.glass}</div>
-              <div className="rounded bg-[#1b1710] p-2">{preview.details.clasp}</div>
+
+            <div
+              className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-[#d4af37]/25 bg-black"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const diff =
+                  touchStartX.current - (e.changedTouches[0]?.clientX ?? 0);
+                if (diff > 40) showNext();
+                if (diff < -40) showPrev();
+                touchStartX.current = null;
+              }}
+            >
+              <img
+                src={selectedWatch.images[selectedWatch.index]}
+                alt={selectedWatch.name}
+                className="h-full w-full object-contain"
+              />
+              {selectedWatch.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-[#f5df8e]"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-[#f5df8e]"
+                  >
+                    ›
+                  </button>
+                  <span className="absolute bottom-2 right-3 rounded bg-black/75 px-2 py-0.5 text-xs text-[#f0d884]">
+                    {selectedWatch.index + 1} / {selectedWatch.images.length}
+                  </span>
+                </>
+              )}
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
+              <div className="rounded-lg border border-[#d4af37]/20 bg-[#1b1710] p-2.5">
+                <span className="text-zinc-400">Mexanizm:</span>{" "}
+                <span className="text-zinc-100">
+                  {selectedWatch.details.movement}
+                </span>
+              </div>
+              <div className="rounded-lg border border-[#d4af37]/20 bg-[#1b1710] p-2.5">
+                <span className="text-zinc-400">Şüşə:</span>{" "}
+                <span className="text-zinc-100">
+                  {selectedWatch.details.glass}
+                </span>
+              </div>
+              <div className="rounded-lg border border-[#d4af37]/20 bg-[#1b1710] p-2.5">
+                <span className="text-zinc-400">Kilid:</span>{" "}
+                <span className="text-zinc-100">
+                  {selectedWatch.details.clasp}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const current = selectedWatch;
+                  setSelectedWatch(null);
+                  setOrderModal({
+                    watchName: current.name,
+                    price: current.price,
+                  });
+                }}
+                className="rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-5 py-2.5 text-xs font-semibold tracking-wider text-black"
+              >
+                Sürətli Sifariş
+              </button>
             </div>
           </div>
         </div>
       )}
 
-      {order && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setOrder(null)}>
+      {orderModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm"
+          onClick={() => setOrderModal(null)}
+        >
           <form
+            onSubmit={submitQuickOrder}
             onClick={(e) => e.stopPropagation()}
-            onSubmit={(e) => {
-              e.preventDefault();
-              window.open(wa(`Salam, WATCHAM sifariş: ${order.name} (${order.price}) | Ad: ${customerName} | Şəhər: ${city} | Bilək: ${wristCm} sm`), "_blank", "noreferrer");
-              setOrder(null);
-            }}
-            className="w-full max-w-md space-y-3 rounded-2xl border border-[#e8cf7d]/40 bg-[#14120d] p-5"
+            className="w-full max-w-md rounded-2xl border border-[#e8cf7d]/40 bg-[#14120d] p-5 shadow-2xl"
           >
-            <h3 className="font-serif text-lg text-[#f5df8e]">{order.name} — {order.price}</h3>
-            <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Adınız" className="w-full rounded-lg border border-[#d4af37]/30 bg-[#0d0b08] px-3 py-2 text-xs" />
-            <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="Şəhər" className="w-full rounded-lg border border-[#d4af37]/30 bg-[#0d0b08] px-3 py-2 text-xs" />
-            <button type="submit" className="w-full rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] py-2.5 text-xs font-semibold text-black">
-              WhatsApp-a Göndər
-            </button>
+            <h3 className="font-serif text-lg text-[#f5df8e]">
+              Sürətli WhatsApp Sifariş
+            </h3>
+            <p className="mt-1 text-xs text-zinc-300">
+              {orderModal.watchName} —{" "}
+              <span className="text-[#f0d884]">{orderModal.price}</span>
+            </p>
+
+            <div className="mt-4 space-y-3 text-xs">
+              <div>
+                <label className="mb-1 block text-zinc-400">Adınız</label>
+                <input
+                  type="text"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Məs: Əli"
+                  className="w-full rounded-lg border border-[#d4af37]/30 bg-[#0d0b08] px-3 py-2 text-zinc-100 focus:border-[#e8cf7d] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-zinc-400">Şəhər / Bölgə</label>
+                <input
+                  type="text"
+                  value={customerCity}
+                  onChange={(e) => setCustomerCity(e.target.value)}
+                  className="w-full rounded-lg border border-[#d4af37]/30 bg-[#0d0b08] px-3 py-2 text-zinc-100 focus:border-[#e8cf7d] focus:outline-none"
+                />
+              </div>
+              <label className="flex items-center gap-2 text-zinc-300">
+                <input
+                  type="checkbox"
+                  checked={giftWrap}
+                  onChange={(e) => setGiftWrap(e.target.checked)}
+                />
+                Hədiyyə qablaşdırması istəyirəm
+              </label>
+            </div>
+
+            <div className="mt-5 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setOrderModal(null)}
+                className="flex-1 rounded-lg border border-zinc-700 py-2.5 text-xs text-zinc-300"
+              >
+                Ləğv et
+              </button>
+              <button
+                type="submit"
+                className="flex-1 rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] py-2.5 text-xs font-semibold text-black"
+              >
+                WhatsApp-a Göndər
+              </button>
+            </div>
           </form>
         </div>
       )}
