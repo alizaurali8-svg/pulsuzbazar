@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import WatchamVideoStrip from "./components/WatchamVideoStrip";
-import InstallBanner from "./components/InstallBanner";
 
 const WHATSAPP_NUMBER = "994558202244";
 const CURRENT_YEAR = 2026;
@@ -170,6 +169,40 @@ const FAQ_ITEMS = [
 const wa = (msg: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
+function InlineInstallBanner() {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
+
+  return (
+    <div className="fixed bottom-3 left-3 right-3 z-40 mx-auto flex max-w-md items-center justify-between gap-2 rounded-xl border border-[#e8cf7d]/55 bg-[#16130d]/95 px-3.5 py-2.5 text-xs text-zinc-200 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-md">
+      <div className="min-w-0">
+        <p className="font-semibold text-[#f5df8e]">WATCHAM</p>
+        <p className="truncate text-[11px] text-zinc-300">
+          Sürətli sifariş və əlaqə üçün yazın
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <a
+          href={wa("Salam, WATCHAM saatları barədə məlumat almaq istəyirəm.")}
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-lg bg-gradient-to-r from-[#c79a2b] via-[#e8cf7d] to-[#d4af37] px-3 py-1.5 text-[11px] font-bold text-black"
+        >
+          WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Bağla"
+          className="rounded-lg border border-zinc-700 px-2 py-1.5 text-[11px] text-zinc-300"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [brand, setBrand] = useState("all");
   const [q, setQ] = useState("");
@@ -276,7 +309,7 @@ export default function HomePage() {
                 ŞEDEVRLƏRİ
               </span>
             </h1>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 lg:mx-0 mx-auto">
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 lg:mx-0">
               Saffir və mineral şüşə, paslanmaz polad və mexaniki dəqiqlik.
               Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.
             </p>
@@ -526,7 +559,7 @@ export default function HomePage() {
         </div>
       )}
 
-      <InstallBanner />
+      <InlineInstallBanner />
     </div>
   );
 }
