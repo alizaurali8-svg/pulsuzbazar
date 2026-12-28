@@ -395,12 +395,12 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     details: {
       movement: "Avtomatik Mexanika",
       glass: "Saffir şüşə",
-      material: "Paslanmaz polad qolbaq və ya dəri kəmər",
+      material: "Paslanmaz polad qolbaq (qızılı və ya gümüşü)",
       water: "Gündəlik sıçramaya davamlı",
       clasp: "Patek Philippe qatlanan Eurozamok",
     },
     description:
-      "Tünd yaşıl siferblatlı, təqvimli və şəffaf arxa qapaqlı Patek Philippe Geneve modeli. Qızılı polad, gümüşü polad və ya qara dəri kəmər variantını seçə bilərsiniz.",
+      "Tünd yaşıl siferblatlı, təqvimli və şəffaf arxa qapaqlı Patek Philippe Geneve modeli. Qızılı polad və ya gümüşü polad variantını seçə bilərsiniz.",
     price: "175 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
@@ -431,15 +431,30 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
           "/watches/5301017558246957702.jpg",
         ],
       },
-      {
-        label: "Dəri kəmər",
-        swatch: "#18181b",
-        image: "/watches/5300955122307377198.jpg",
-        gallery: [
-          "/watches/5300955122307377198.jpg",
-          "/watches/5301017558246957698.jpg",
-        ],
-      },
+    ],
+  },
+  {
+    id: "patek-philippe-geneve-leather-175",
+    brand: "Patek Philippe",
+    name: "PATEK PHILIPPE GENEVE (QARA DƏRİ KƏMƏR)",
+    category: "Kişi qol saatı",
+    specs: "Avtomatik Mexanika · Saffir şüşə · Təqvim/24 saat · Şəffaf arxa qapaq",
+    details: {
+      movement: "Avtomatik Mexanika",
+      glass: "Saffir şüşə",
+      material: "Paslanmaz polad korpus + qara dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Patek Philippe qatlanan Eurozamok",
+    },
+    description:
+      "Tünd yaşıl siferblatlı və qara dəri kəmərli Patek Philippe Geneve modeli. Klassik və zərif kombinasiya.",
+    price: "175 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5300955122307377198.jpg",
+    gallery: [
+      "/watches/5300955122307377198.jpg",
+      "/watches/5301017558246957698.jpg",
     ],
   },
   {
