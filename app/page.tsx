@@ -386,6 +386,62 @@ const FEATURED_WATCHES: WatchItem[] = [
       },
     ],
   },
+  {
+    id: "patek-philippe-geneve-green-175",
+    brand: "Patek Philippe",
+    name: "PATEK PHILIPPE GENEVE",
+    category: "Kişi qol saatı",
+    specs: "Avtomatik Mexanika · Saffir şüşə · Təqvim/24 saat · Şəffaf arxa qapaq",
+    details: {
+      movement: "Avtomatik Mexanika",
+      glass: "Saffir şüşə",
+      material: "Paslanmaz polad qolbaq və ya dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Patek Philippe qatlanan Eurozamok",
+    },
+    description:
+      "Tünd yaşıl siferblatlı, təqvimli və şəffaf arxa qapaqlı Patek Philippe Geneve modeli. Qızılı polad, gümüşü polad və ya qara dəri kəmər variantını seçə bilərsiniz.",
+    price: "175 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5300955122307377200.jpg",
+    gallery: [
+      "/watches/5300955122307377200.jpg",
+      "/watches/5301017558246957699.jpg",
+      "/watches/5301017558246957700.jpg",
+    ],
+    variants: [
+      {
+        label: "Qızılı polad",
+        swatch: "#d4af37",
+        image: "/watches/5300955122307377200.jpg",
+        gallery: [
+          "/watches/5300955122307377200.jpg",
+          "/watches/5301017558246957699.jpg",
+          "/watches/5301017558246957700.jpg",
+        ],
+      },
+      {
+        label: "Gümüşü polad",
+        swatch: "#a1a1aa",
+        image: "/watches/5300955122307377199.jpg",
+        gallery: [
+          "/watches/5300955122307377199.jpg",
+          "/watches/5301017558246957701.jpg",
+          "/watches/5301017558246957702.jpg",
+        ],
+      },
+      {
+        label: "Dəri kəmər",
+        swatch: "#18181b",
+        image: "/watches/5300955122307377198.jpg",
+        gallery: [
+          "/watches/5300955122307377198.jpg",
+          "/watches/5301017558246957698.jpg",
+        ],
+      },
+    ],
+  },
 ];
 
 const DELIVERY_FEATURES = [
@@ -871,7 +927,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Axtar: monaco, göy, qara, 135..."
+              placeholder="Axtar: geneve, monaco, 175..."
               className="w-full rounded-lg border border-[#d4af37]/30 bg-[#17140d] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#e8cf7d] focus:outline-none sm:w-64"
             />
           </div>
