@@ -501,6 +501,110 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
       },
     ],
   },
+  {
+    id: "tissot-1853-open-heart-75",
+    brand: "Tissot",
+    name: "TISSOT 1853 OPEN HEART",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Polad korpus · Mineral şüşə · Dəri kəmər",
+    details: {
+      movement: "Mexanika",
+      glass: "Mineral şüşə",
+      material: "Polad korpus + dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Açıq mexanik pəncərəli (Open Heart) və 24 saat/ay göstəricili Tissot 1853 kişi qol saatı. Rəng nöqtələri ilə qara, ağ, göy və qəhvəyi kəmərli variantlara baxa bilərsiniz.",
+    price: "75 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5301017558246957820.jpg",
+    gallery: [
+      "/watches/5301017558246957820.jpg",
+      "/watches/5301017558246957818.jpg",
+      "/watches/5301017558246957816.jpg",
+      "/watches/5301017558246957815.jpg",
+      "/watches/5303206922121062174.jpg",
+    ],
+    variants: [
+      {
+        label: "Qara korpus",
+        swatch: "#18181b",
+        image: "/watches/5301017558246957820.jpg",
+        gallery: ["/watches/5301017558246957820.jpg"],
+      },
+      {
+        label: "Ağ / Qara kəmər",
+        swatch: "#e5e7eb",
+        image: "/watches/5301017558246957818.jpg",
+        gallery: ["/watches/5301017558246957818.jpg"],
+      },
+      {
+        label: "Qara / Gümüşü",
+        swatch: "#52525b",
+        image: "/watches/5301017558246957816.jpg",
+        gallery: ["/watches/5301017558246957816.jpg"],
+      },
+      {
+        label: "Göy / Qara kəmər",
+        swatch: "#1e3a8a",
+        image: "/watches/5301017558246957815.jpg",
+        gallery: ["/watches/5301017558246957815.jpg"],
+      },
+      {
+        label: "Ağ / Qəhvəyi kəmər",
+        swatch: "#7c4a2d",
+        image: "/watches/5303206922121062174.jpg",
+        gallery: ["/watches/5303206922121062174.jpg"],
+      },
+    ],
+  },
+  {
+    id: "tissot-1853-skeleton-75",
+    brand: "Tissot",
+    name: "TISSOT 1853 SKELETON",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Polad korpus · Mineral şüşə · Dəri kəmər",
+    details: {
+      movement: "Mexanika",
+      glass: "Mineral şüşə",
+      material: "Polad korpus + dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "İç mexanizmi tam görünən skelet dizaynlı Tissot 1853 kişi qol saatı. Yaşıl, boz və göy dəri kəmərli variantlar mövcuddur.",
+    price: "75 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5301017558246957819.jpg",
+    gallery: [
+      "/watches/5301017558246957819.jpg",
+      "/watches/5301017558246957817.jpg",
+      "/watches/5301017558246957813.jpg",
+    ],
+    variants: [
+      {
+        label: "Yaşıl skelet",
+        swatch: "#14532d",
+        image: "/watches/5301017558246957819.jpg",
+        gallery: ["/watches/5301017558246957819.jpg"],
+      },
+      {
+        label: "Boz skelet",
+        swatch: "#71717a",
+        image: "/watches/5301017558246957817.jpg",
+        gallery: ["/watches/5301017558246957817.jpg"],
+      },
+      {
+        label: "Göy skelet",
+        swatch: "#1d4ed8",
+        image: "/watches/5301017558246957813.jpg",
+        gallery: ["/watches/5301017558246957813.jpg"],
+      },
+    ],
+  },
 ];
 
 // Yeni əlavə olunan modellər həmişə üstdən başlasın
