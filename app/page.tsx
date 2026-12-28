@@ -605,6 +605,124 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
       },
     ],
   },
+  {
+    id: "rolex-daytona-oysterflex-silver-125",
+    brand: "Rolex",
+    name: "ROLEX DAYTONA OYSTERFLEX (GÜMÜŞÜ KORPUS)",
+    category: "Kişi qol saatı",
+    specs: "40 mm · Avto mexanika · Mineral şüşə · Rəngi getmir · Euro kilit (Rolex logo)",
+    details: {
+      movement: "Avto mexanika",
+      glass: "Zərbəyə dözümlü mineral şüşə",
+      material: "Paslanmaz polad korpus + Oysterflex rezin kəmər (rəngi getmir)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Euro kilit - Rolex logo",
+    },
+    description:
+      "40 mm diametrli, gümüşü korpuslu Rolex Daytona Oysterflex modeli. Avto mexanika mexanizm, zərbəyə dözümlü mineral şüşə, rəngi getməyən örtük və Rolex loqolu Euro kilit.",
+    price: "125 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5303269358060642513.jpg",
+    gallery: [
+      "/watches/5303269358060642513.jpg",
+      "/watches/5303206922121062965.jpg",
+      "/watches/5303269358060642509.jpg",
+    ],
+    variants: [
+      {
+        label: "Boz / Gümüşü",
+        swatch: "#9ca3af",
+        image: "/watches/5303269358060642513.jpg",
+        gallery: [
+          "/watches/5303269358060642513.jpg",
+          "/watches/5303269358060642509.jpg",
+        ],
+      },
+      {
+        label: "Ağ / Panda",
+        swatch: "#f3f4f6",
+        image: "/watches/5303206922121062965.jpg",
+        gallery: [
+          "/watches/5303206922121062965.jpg",
+          "/watches/5303269358060642509.jpg",
+        ],
+      },
+    ],
+  },
+  {
+    id: "rolex-daytona-oysterflex-gold-125",
+    brand: "Rolex",
+    name: "ROLEX DAYTONA OYSTERFLEX (QIZILI KORPUS)",
+    category: "Kişi qol saatı",
+    specs: "40 mm · Avto mexanika · Mineral şüşə · Rəngi getmir · Euro kilit (Rolex logo)",
+    details: {
+      movement: "Avto mexanika",
+      glass: "Zərbəyə dözümlü mineral şüşə",
+      material: "Qızılı polad korpus + Oysterflex rezin kəmər (rəngi getmir)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Euro kilit - Rolex logo",
+    },
+    description:
+      "40 mm diametrli, qızılı korpuslu Rolex Daytona Oysterflex seriyası. Avto mexanika mexanizm, zərbəyə dözümlü mineral şüşə, rəngi getmir və Rolex loqolu Euro kilit.",
+    price: "125 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5303206922121062969.jpg",
+    gallery: [
+      "/watches/5303206922121062969.jpg",
+      "/watches/5303269358060642505.jpg",
+      "/watches/5303206922121062964.jpg",
+      "/watches/5303206922121062963.jpg",
+    ],
+    variants: [
+      {
+        label: "Meteorite / Qızılı",
+        swatch: "#d4af37",
+        image: "/watches/5303206922121062969.jpg",
+        gallery: [
+          "/watches/5303206922121062969.jpg",
+          "/watches/5303206922121062964.jpg",
+          "/watches/5303206922121062963.jpg",
+        ],
+      },
+      {
+        label: "Qara / Ağ / Mavi",
+        swatch: "#18181b",
+        image: "/watches/5303269358060642505.jpg",
+        gallery: [
+          "/watches/5303269358060642505.jpg",
+          "/watches/5303206922121062964.jpg",
+          "/watches/5303206922121062963.jpg",
+        ],
+      },
+    ],
+  },
+  {
+    id: "rolex-daytona-oysterflex-rosegold-125",
+    brand: "Rolex",
+    name: "ROLEX DAYTONA OYSTERFLEX (ROSE GOLD KORPUS)",
+    category: "Kişi qol saatı",
+    specs: "40 mm · Avto mexanika · Mineral şüşə · Rəngi getmir · Euro kilit (Rolex logo)",
+    details: {
+      movement: "Avto mexanika",
+      glass: "Zərbəyə dözümlü mineral şüşə",
+      material: "Rose Gold polad korpus + Oysterflex rezin kəmər (rəngi getmir)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Euro kilit - Rolex logo",
+    },
+    description:
+      "40 mm diametrli, Rose Gold korpuslu və qara Oysterflex kəmərli Rolex Daytona. Avto mexanika mexanizm, zərbəyə dözümlü mineral şüşə və Rolex loqolu Euro kilit.",
+    price: "125 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5303206922121062966.jpg",
+    gallery: [
+      "/watches/5303206922121062966.jpg",
+      "/watches/5303206922121062967.jpg",
+      "/watches/5303206922121062968.jpg",
+    ],
+  },
 ];
 
 // Yeni əlavə olunan modellər həmişə üstdən başlasın
@@ -969,7 +1087,7 @@ export default function HomePage() {
 
           <div className="relative z-10 text-center lg:text-left">
             <p className="mb-1.5 font-serif text-[11px] font-light tracking-[0.28em] text-[#e8cf7d]/85 sm:text-xs sm:tracking-[0.34em]">
-              Əli Məmmədov 
+              Məmmədov Əli
             </p>
 
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3.5 py-1 text-[10px] tracking-[0.22em] text-[#e8cf7d] sm:mb-4 sm:text-xs sm:tracking-[0.26em]">
