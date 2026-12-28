@@ -132,7 +132,7 @@ const FEATURED_WATCHES: WatchItem[] = [
   {
     id: "hublot-classic-series",
     brand: "HUBLOT",
-    name: "HUBLOT CLASSIC (GÖY / QARA / YAŞIL / TAM QARA)",
+    name: "HUBLOT CLASSIC",
     category: "Kişi qol saatı",
     specs: "Mexanika · Saffir şüşə · Paslanmaz polad · Su keçirtmir · Euro kilit",
     details: {
@@ -334,6 +334,57 @@ const FEATURED_WATCHES: WatchItem[] = [
     badge: "Məhdud say",
     badgeStyle: "gold",
     image: "/watches/5298860462462148388.jpg",
+  },
+  {
+    id: "tag-heuer-monaco-green",
+    brand: "Tag Heuer",
+    name: "TAG HEUER MONACO",
+    category: "Kişi qol saatı",
+    specs: "Avtomatik Mexanika · Saffir şüşə · Kvadrat korpus · Şəffaf arxa qapaq",
+    details: {
+      movement: "Avtomatik Mexanika",
+      glass: "Saffir şüşə",
+      material: "Paslanmaz polad korpus (dəri və ya polad kəmər)",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "TAG Heuer Eurozamok / qatlanan kilid",
+    },
+    description:
+      "Kvadrat korpuslu, tünd yaşıl siferblatlı və arxadan görünən mexanizmli TAG Heuer Monaco modeli. Qara dəri kəmər və ya polad qolbaq variantını seçə bilərsiniz.",
+    price: "135 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: "/watches/5301017558246957681.jpg",
+    gallery: [
+      "/watches/5301017558246957681.jpg",
+      "/watches/5300955122307377191.jpg",
+      "/watches/5301017558246957682.jpg",
+      "/watches/5300955122307377192.jpg",
+      "/watches/5300955122307377189.jpg",
+    ],
+    variants: [
+      {
+        label: "Dəri kəmər",
+        swatch: "#18181b",
+        image: "/watches/5301017558246957681.jpg",
+        gallery: [
+          "/watches/5301017558246957681.jpg",
+          "/watches/5300955122307377191.jpg",
+          "/watches/5301017558246957682.jpg",
+          "/watches/5300955122307377192.jpg",
+          "/watches/5300955122307377189.jpg",
+        ],
+      },
+      {
+        label: "Polad qolbaq",
+        swatch: "#a1a1aa",
+        image: "/watches/5301017558246957686.jpg",
+        gallery: [
+          "/watches/5301017558246957686.jpg",
+          "/watches/5301017558246957688.jpg",
+          "/watches/5301017558246957685.jpg",
+        ],
+      },
+    ],
   },
 ];
 
@@ -551,7 +602,7 @@ export default function HomePage() {
     if (val < 16.5)
       return "İncə bilək: dəri kəmərli Patek modelləri və 1–2 bənd azaldılmış polad qolbaq idealdır.";
     if (val <= 19.5)
-      return "Standart kişi biləyi: Hublot Classic, Patek Philippe və RADO modellərinin hamısı uyğundur.";
+      return "Standart kişi biləyi: Hublot Classic, Patek Philippe, TAG Heuer və RADO modellərinin hamısı uyğundur.";
     return "Geniş bilək: əlavə bənd/tənzimləmə üçün sifariş zamanı WhatsApp-da qeyd edin.";
   }, [wristCm]);
 
@@ -775,7 +826,7 @@ export default function HomePage() {
                 SEÇİLMİŞ MODELLƏR
               </h2>
               <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">
-                Rəng seçin, şəkli böyüdüb arxasına baxın və ya sürətli sifariş verin
+                Rəng/kəmər seçin, şəkli böyüdüb arxasına baxın və ya sürətli sifariş verin
               </p>
             </div>
             <span className="shrink-0 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-2.5 py-0.5 text-[11px] tracking-[0.14em] text-[#e8cf7d] sm:px-3 sm:text-xs">
@@ -820,7 +871,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Axtar: göy, qara, saffir, 95..."
+              placeholder="Axtar: monaco, göy, qara, 135..."
               className="w-full rounded-lg border border-[#d4af37]/30 bg-[#17140d] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#e8cf7d] focus:outline-none sm:w-64"
             />
           </div>
@@ -837,7 +888,7 @@ export default function HomePage() {
                 ? watch.gallery
                 : [activeImage];
             const activeName = activeVariant
-              ? `HUBLOT CLASSIC (${activeVariant.label.toUpperCase()})`
+              ? `${watch.name} (${activeVariant.label.toUpperCase()})`
               : watch.name;
             const isSaved = savedIds.includes(watch.id);
 
