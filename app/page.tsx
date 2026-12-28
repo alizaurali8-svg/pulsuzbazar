@@ -14,6 +14,30 @@ const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@watcham.az",
 };
 
+const ROLEX_FILES = {
+  silver: [
+    "GEM_PHOTO_F8425882-5863-4836-8A2F-F6890249FEA7_L0_001_C4A20C31-0AA2-4349-A814-8AA63C0A49A3_IMG_1333.jpeg",
+    "GEM_PHOTO_DEEA4063-CAD8-4CB7-B96D-02D24771A5DD_L0_001_115D3D06-06FC-4C4B-B20D-4145DD153A71_IMG_1328.jpeg",
+    "GEM_PHOTO_40E73643-725C-4858-AD79-849DE178A4E4_L0_001_EB7C8696-F60D-419A-9AD1-5C555628F154_IMG_1329.jpeg",
+  ],
+  gold: [
+    "GEM_PHOTO_EE26B4CD-C49A-4409-A74C-F54DF77E1EC5_L0_001_D6D2E298-34E0-474A-B9FD-C5C3285ED156_IMG_1332.jpeg",
+    "GEM_PHOTO_BBEBE6BE-74FD-477C-9A24-5DAD930FF6E4_L0_001_7E431E75-B459-4E8A-83A7-1F2C9CC7C83D_IMG_1327.jpeg",
+    "GEM_PHOTO_6DCCE0E8-FC5A-4FA3-A5D4-4121014FD7C5_L0_001_27ADE6ED-3AC7-4F94-80F5-1EFDC0E6FC09_IMG_1326.jpeg",
+    "GEM_PHOTO_6FB6FEF8-9F70-4E9F-B2A9-24F41B5812AB_L0_001_A37C6CD7-7D19-441F-BB7A-969D058D8D72_IMG_1324.jpeg",
+    "GEM_PHOTO_5F4F3826-8B1C-4B4A-AB62-C55DE750DAFB_L0_001_73A14A9F-2D1A-49C6-B0C0-D75B64BD5D8A_IMG_1325.jpeg",
+  ],
+  rosegold: [
+    "GEM_PHOTO_E7E0A6EA-DFBA-4B09-8474-978ED29463C8_L0_001_63B824C5-B75B-4A11-8A7A-021491A13DDB_IMG_1330.jpeg",
+    "GEM_PHOTO_A252C045-C3DC-4694-A564-96A90F69CD18_L0_001_534FC93D-6A67-4B14-9B0D-EACDC8E67399_IMG_1331.jpeg",
+  ],
+} as const;
+
+const watchSrc = (file: string) =>
+  file.startsWith("http") || file.startsWith("/")
+    ? encodeURI(file)
+    : encodeURI(`/watches/${file}`);
+
 const POPULAR_WATCH_BRANDS = [
   "Naviforce",
   "Curren",
@@ -623,12 +647,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     price: "135 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
-    image: "/watches/GEM_PHOTO_F8425882-5863-4836-8A2F-F6890249FEA7_L0_001_C4A20C31-0AA2-4349-A814-8AA63C0A49A3_IMG_1333.jpeg",
-    gallery: [
-      "/watches/GEM_PHOTO_F8425882-5863-4836-8A2F-F6890249FEA7_L0_001_C4A20C31-0AA2-4349-A814-8AA63C0A49A3_IMG_1333.jpeg",
-      "/watches/GEM_PHOTO_DEEA4063-CAD8-4CB7-B96D-02D24771A5DD_L0_001_115D3D06-06FC-4C4B-B20D-4145DD153A71_IMG_1328.jpeg",
-      "/watches/GEM_PHOTO_40E73643-725C-4858-AD79-849DE178A4E4_L0_001_EB7C8696-F60D-419A-9AD1-5C555628F154_IMG_1329.jpeg",
-    ],
+    image: watchSrc(ROLEX_FILES.silver[0]),
+    gallery: ROLEX_FILES.silver.map(watchSrc),
   },
   {
     id: "rolex-daytona-oysterflex-gold-140",
@@ -648,14 +668,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     price: "140 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
-    image: "/watches/GEM_PHOTO_EE26B4CD-C49A-4409-A74C-F54DF77E1EC5_L0_001_D6D2E298-34E0-474A-B9FD-C5C3285ED156_IMG_1332.jpeg",
-    gallery: [
-      "/watches/GEM_PHOTO_EE26B4CD-C49A-4409-A74C-F54DF77E1EC5_L0_001_D6D2E298-34E0-474A-B9FD-C5C3285ED156_IMG_1332.jpeg",
-      "/watches/GEM_PHOTO_BBEBE6BE-74FD-477C-9A24-5DAD930FF6E4_L0_001_7E431E75-B459-4E8A-83A7-1F2C9CC7C83D_IMG_1327.jpeg",
-      "/watches/GEM_PHOTO_6DCCE0E8-FC5A-4FA3-A5D4-4121014FD7C5_L0_001_27ADE6ED-3AC7-4F94-80F5-1EFDC0E6FC09_IMG_1326.jpeg",
-      "/watches/GEM_PHOTO_6FB6FEF8-9F70-4E9F-B2A9-24F41B5812AB_L0_001_A37C6CD7-7D19-441F-BB7A-969D058D8D72_IMG_1324.jpeg",
-      "/watches/GEM_PHOTO_5F4F3826-8B1C-4B4A-AB62-C55DE750DAFB_L0_001_73A14A9F-2D1A-49C6-B0C0-D75B64BD5D8A_IMG_1325.jpeg",
-    ],
+    image: watchSrc(ROLEX_FILES.gold[0]),
+    gallery: ROLEX_FILES.gold.map(watchSrc),
   },
   {
     id: "rolex-daytona-oysterflex-rosegold-135",
@@ -675,15 +689,11 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     price: "135 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
-    image: "/watches/GEM_PHOTO_E7E0A6EA-DFBA-4B09-8474-978ED29463C8_L0_001_63B824C5-B75B-4A11-8A7A-021491A13DDB_IMG_1330.jpeg",
-    gallery: [
-      "/watches/GEM_PHOTO_E7E0A6EA-DFBA-4B09-8474-978ED29463C8_L0_001_63B824C5-B75B-4A11-8A7A-021491A13DDB_IMG_1330.jpeg",
-      "/watches/GEM_PHOTO_A252C045-C3DC-4694-A564-96A90F69CD18_L0_001_534FC93D-6A67-4B14-9B0D-EACDC8E67399_IMG_1331.jpeg",
-    ],
+    image: watchSrc(ROLEX_FILES.rosegold[0]),
+    gallery: ROLEX_FILES.rosegold.map(watchSrc),
   },
 ];
 
-// Yeni əlavə olunan modellər həmişə üstdən başlasın
 const FEATURED_WATCHES: WatchItem[] = [...FEATURED_WATCHES_RAW].reverse();
 
 const DELIVERY_FEATURES = [
@@ -1183,12 +1193,14 @@ export default function HomePage() {
           {filteredWatches.map((watch) => {
             const activeVariantIndex = selectedVariants[watch.id] ?? 0;
             const activeVariant = watch.variants?.[activeVariantIndex];
-            const activeImage = activeVariant?.image ?? watch.image;
-            const activeGallery = activeVariant?.gallery?.length
-              ? activeVariant.gallery
-              : watch.gallery?.length
-                ? watch.gallery
-                : [activeImage];
+            const activeImage = watchSrc(activeVariant?.image ?? watch.image);
+            const activeGallery = (
+              activeVariant?.gallery?.length
+                ? activeVariant.gallery
+                : watch.gallery?.length
+                  ? watch.gallery
+                  : [activeImage]
+            ).map(watchSrc);
             const activeName = activeVariant
               ? `${watch.name} (${activeVariant.label.toUpperCase()})`
               : watch.name;
