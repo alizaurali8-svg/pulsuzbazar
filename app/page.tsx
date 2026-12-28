@@ -33,10 +33,13 @@ const ROLEX_FILES = {
   ],
 } as const;
 
-const watchSrc = (file: string) =>
-  file.startsWith("http") || file.startsWith("/")
-    ? encodeURI(file)
-    : encodeURI(`/watches/${file}`);
+const watchSrc = (file: string) => {
+  const path =
+    file.startsWith("http") || file.startsWith("/")
+      ? file
+      : `/watches/${file}`;
+  return path.includes("%20") ? path : encodeURI(path);
+};
 
 const POPULAR_WATCH_BRANDS = [
   "Naviforce",
