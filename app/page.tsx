@@ -1028,7 +1028,15 @@ export default function HomePage() {
     details: WatchItem["details"];
   } | null>(null);
 
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
   const touchStartX = useRef<number | null>(null);
+
+  const resetZoom = () => {
+    setZoomLevel(1);
+    setPan({ x: 0, y: 0 });
+  };
 
   const filteredWatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -1071,6 +1079,7 @@ export default function HomePage() {
   );
 
   const showPrev = () => {
+    resetZoom();
     setSelectedWatch((prev) =>
       prev
         ? {
@@ -1082,6 +1091,7 @@ export default function HomePage() {
   };
 
   const showNext = () => {
+    resetZoom();
     setSelectedWatch((prev) =>
       prev
         ? {
@@ -1098,6 +1108,7 @@ export default function HomePage() {
       if (e.key === "Escape") {
         setSelectedWatch(null);
         setOrderModal(null);
+        resetZoom();
       }
       if (selectedWatch && e.key === "ArrowLeft") showPrev();
       if (selectedWatch && e.key === "ArrowRight") showNext();
@@ -1126,13 +1137,53 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#090a0d] text-zinc-100">
-      {/* Təmiz antrasit fon + yüngül qızılı nəfəs */}
+      {/* Qızılı buta və naxışlı fon */}
       <div className="pointer-events-none fixed inset-0 z-0 bg-[#090a0d]">
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.11),transparent_70%)]" />
+        <svg
+          className="h-full w-full opacity-[0.065]"
+          xmlns="http://www.w3.org/2000/svg"
+          width="100%"
+          height="100%"
+        >
+          <defs>
+            <pattern
+              id="watcham-buta-pattern"
+              width="120"
+              height="140"
+              patternUnits="userSpaceOnUse"
+            >
+              {/* Stilize Buta */}
+              <path
+                d="M60 18 C84 36, 94 64, 82 94 C73 115, 50 122, 36 108 C25 97, 29 76, 44 68 C55 62, 62 49, 55 34 C52 27, 55 21, 60 18 Z"
+                fill="none"
+                stroke="#e8cf7d"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M54 96 C64 92, 69 82, 63 73"
+                fill="none"
+                stroke="#d4af37"
+                strokeWidth="0.9"
+              />
+              {/* Kiçik qızılı ulduz/rozet */}
+              <path
+                d="M16 122 L20 116 L24 122 L20 128 Z M100 22 L103 17 L106 22 L103 27 Z"
+                fill="#e8cf7d"
+                opacity="0.7"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#watcham-buta-pattern)" />
+        </svg>
+
+        <div className="absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.14),transparent_72%)]" />
+        {/* Kənar/böyür incə qızılı ornament xətləri */}
+        <div className="fixed inset-y-6 left-1.5 hidden w-px bg-gradient-to-b from-transparent via-[#e8cf7d]/30 to-transparent sm:block" />
+        <div className="fixed inset-y-6 right-1.5 hidden w-px bg-gradient-to-b from-transparent via-[#e8cf7d]/30 to-transparent sm:block" />
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#090a0d]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-3.5">
+      <header className="sticky top-0 z-40 border-b border-[#e8cf7d]/15 bg-[#090a0d]/88 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 sm:py-3.5">
           <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
               src={LOGO_IMAGE}
@@ -1186,10 +1237,10 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative z-10 border-b border-white/[0.06]">
+      <section className="relative z-10 border-b border-[#e8cf7d]/10">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-9 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-20">
           <div className="relative order-first flex items-center justify-center lg:order-last">
-            <div className="flex aspect-square w-full max-w-[180px] items-center justify-center rounded-full border border-white/10 bg-white/[0.03] p-3 sm:max-w-sm sm:p-5">
+            <div className="flex aspect-square w-full max-w-[175px] items-center justify-center rounded-full border border-[#e8cf7d]/35 bg-[#e8cf7d]/[0.06] p-2.5 shadow-[0_0_50px_rgba(212,175,55,0.14)] sm:max-w-sm sm:p-5">
               <div className="h-full w-full overflow-hidden rounded-full bg-white p-3 sm:p-4">
                 <img
                   src={HERO_WATCH_IMAGE}
@@ -1201,7 +1252,7 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 text-center lg:text-left">
-            <p className="mb-2 font-serif text-[11px] tracking-[0.28em] text-[#e8cf7d]/80 sm:text-xs">
+            <p className="mb-2 font-serif text-[11px] tracking-[0.28em] text-[#e8cf7d]/85 sm:text-xs">
               Məmmədov Əli
             </p>
 
@@ -1212,7 +1263,7 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-3.5 max-w-lg text-xs leading-relaxed text-zinc-400 sm:mt-5 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-3.5 max-w-lg text-xs leading-relaxed text-zinc-300/85 sm:mt-5 sm:text-base lg:mx-0">
               Saffir və mineral şüşə, paslanmaz polad və mexaniki dəqiqlik.
               Gəncə, Bakı və bütün Azərbaycan üzrə sürətli çatdırılma.
             </p>
@@ -1228,7 +1279,7 @@ export default function HomePage() {
                 href={getWhatsAppUrl("Salam, saat seçimi üçün kömək istəyirəm.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/15 bg-white/[0.04] px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-zinc-100 transition hover:border-[#e8cf7d]/50 sm:py-3"
+                className="rounded-lg border border-[#e8cf7d]/35 bg-[#12141a]/80 px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-[#f0d884] transition hover:border-[#e8cf7d] sm:py-3"
               >
                 WHATSAPP
               </a>
@@ -1243,7 +1294,7 @@ export default function HomePage() {
               >
                 Instagram: @watcham.az
               </a>
-              <span className="text-zinc-600">·</span>
+              <span className="text-[#e8cf7d]/60">✦</span>
               <a
                 href={SOCIAL_LINKS.tiktok}
                 target="_blank"
@@ -1259,9 +1310,9 @@ export default function HomePage() {
 
       <section
         id="kolleksiya"
-        className="relative z-10 mx-auto max-w-7xl px-2.5 py-9 sm:px-6 sm:py-16"
+        className="relative z-10 mx-auto max-w-7xl px-1.5 py-8 sm:px-6 sm:py-16"
       >
-        <div className="mb-6">
+        <div className="mb-5 px-1 sm:px-0">
           <WatchamVideoStrip
             onSelectModel={(video) => {
               if (video.modelQuery) {
@@ -1271,22 +1322,59 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="mb-5 flex flex-col gap-3 border-b border-white/[0.08] pb-4 sm:mb-8">
+        {/* Bölmə başlığı + etimad zolağı + bəzək çipləri */}
+        <div className="mb-4 flex flex-col gap-2.5 px-1 pb-3 sm:mb-7 sm:px-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#e8cf7d]/20 bg-gradient-to-r from-[#13161e] via-[#1b1710] to-[#13161e] px-3 py-2 text-[9.5px] text-zinc-200 sm:text-xs">
+            <span className="flex items-center gap-1.5">
+              <span className="text-[#e8cf7d]">✦</span> Gəncə, Bakı və bölgələrə çatdırılma
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="text-[#e8cf7d]">✦</span> Hədiyyəlik qablaşdırma imkanı
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="text-[#e8cf7d]">✦</span> WA-da canlı video baxış
+            </span>
+          </div>
+
           <div className="flex items-end justify-between gap-2">
             <div>
               <h2 className="text-xs font-medium tracking-[0.22em] text-[#e8cf7d] sm:text-sm">
                 SEÇİLMİŞ MODELLƏR
               </h2>
-              <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">
-                Yeni modellər üstdədir · Şəklə toxunub böyüdün və rəng seçin
+              <p className="mt-0.5 text-[10.5px] text-zinc-400 sm:text-xs">
+                Şəklə toxunub böyüdün və zoom edin · Rəng nöqtələri ilə variant seçin
               </p>
             </div>
-            <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] text-zinc-300">
+            <span className="shrink-0 rounded-full border border-[#e8cf7d]/25 bg-[#e8cf7d]/10 px-3 py-1 text-[10.5px] text-[#f0d884]">
               {filteredWatches.length} model
             </span>
           </div>
 
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { label: "Hədiyyəlik (15–20 AZN)", q: "AZN" },
+              { label: "Mexanika", q: "Mexanika" },
+              { label: "Qızılı / Gold", q: "QIZILI" },
+              { label: "Dəri kəmər", q: "Dəri" },
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() =>
+                  setSearchQuery((prev) => (prev === chip.q ? "" : chip.q))
+                }
+                className={`rounded-full border px-3 py-1 text-[10px] transition sm:text-[11px] ${
+                  searchQuery === chip.q
+                    ? "border-[#e8cf7d] bg-[#e8cf7d]/20 text-[#f5df8e]"
+                    : "border-white/10 bg-[#111318]/90 text-zinc-400 hover:border-[#e8cf7d]/45 hover:text-zinc-200"
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -1327,9 +1415,16 @@ export default function HomePage() {
               className="w-full rounded-xl border border-white/10 bg-[#111318] px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#e8cf7d] focus:outline-none sm:w-64"
             />
           </div>
+
+          <div className="mt-1 flex items-center gap-3">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#e8cf7d]/35" />
+            <span className="text-[10px] text-[#e8cf7d]/75">✦</span>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#e8cf7d]/35" />
+          </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
+        {/* 3 sütunlu vitrin — şəkillər daha böyük və dolğun */}
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-4 lg:gap-6">
           {filteredWatches.map((watch) => {
             const activeVariantIndex = selectedVariants[watch.id] ?? 0;
             const activeVariant = watch.variants?.[activeVariantIndex];
@@ -1349,17 +1444,17 @@ export default function HomePage() {
             return (
               <article
                 key={watch.id}
-                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318]/90 p-2 transition duration-300 hover:border-[#e8cf7d]/45 hover:bg-[#151820] sm:rounded-2xl sm:p-4 lg:p-5"
+                className="group flex flex-col justify-between rounded-xl border border-[#e8cf7d]/15 bg-[#111318]/92 p-1.5 transition duration-300 hover:border-[#e8cf7d]/50 hover:bg-[#151820] sm:rounded-2xl sm:p-4 lg:p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="truncate text-[8px] font-medium uppercase tracking-[0.14em] text-[#d4af37]/85 sm:text-[10px]">
+                    <span className="truncate text-[7.5px] font-medium uppercase tracking-[0.12em] text-[#d4af37]/90 sm:text-[10px]">
                       {watch.brand}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleSaved(watch.id)}
-                      className={`rounded-full px-1.5 py-0.5 text-[8px] transition sm:px-2 sm:text-[10px] ${
+                      className={`rounded-full px-1.5 py-0.5 text-[7.5px] transition sm:px-2 sm:text-[10px] ${
                         isSaved
                           ? "bg-[#e8cf7d] font-semibold text-black"
                           : "bg-white/[0.05] text-zinc-400 hover:text-[#e8cf7d]"
@@ -1369,16 +1464,16 @@ export default function HomePage() {
                     </button>
                   </div>
 
-                  <h3 className="mt-1 line-clamp-1 font-serif text-[10px] font-medium tracking-wide text-zinc-100 sm:text-sm lg:text-base">
+                  <h3 className="mt-0.5 line-clamp-1 font-serif text-[9.5px] font-medium tracking-wide text-zinc-100 sm:text-sm lg:text-base">
                     {activeName}
                   </h3>
 
-                  <p className="mt-0.5 line-clamp-1 text-[8px] text-zinc-400 sm:text-[11px]">
+                  <p className="mt-0.5 line-clamp-1 text-[7.5px] text-zinc-400 sm:text-[11px]">
                     {watch.specs}
                   </p>
 
                   {watch.variants && (
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:gap-1.5">
+                    <div className="mt-1 flex flex-wrap items-center gap-1 sm:gap-1.5">
                       {watch.variants.map((v, i) => (
                         <button
                           key={v.label}
@@ -1390,7 +1485,7 @@ export default function HomePage() {
                             }))
                           }
                           title={v.label}
-                          className={`h-3 w-3 rounded-full border transition sm:h-4 sm:w-4 ${
+                          className={`h-2.5 w-2.5 rounded-full border transition sm:h-4 sm:w-4 ${
                             i === activeVariantIndex
                               ? "scale-110 border-[#f5df8e] ring-2 ring-[#e8cf7d]/40"
                               : "border-white/25 opacity-75 hover:opacity-100"
@@ -1403,41 +1498,43 @@ export default function HomePage() {
 
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      resetZoom();
                       setSelectedWatch({
                         images: activeGallery,
                         index: 0,
                         name: activeName,
                         price: watch.price,
                         details: watch.details,
-                      })
-                    }
-                    className="relative mt-2 block aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#0b0c10] sm:mt-3 sm:rounded-xl"
-                    title="Şəkli böyüt"
+                      });
+                    }}
+                    className="relative mt-1.5 block aspect-[3/4] w-full overflow-hidden rounded-lg bg-[#0b0c10] sm:mt-3 sm:rounded-xl"
+                    title="Böyütmək üçün basın"
                   >
                     <img
                       src={activeImage}
                       alt={activeName}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
                     />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/70 to-transparent" />
                     {activeGallery.length > 1 && (
-                      <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[8px] text-[#f0d884] backdrop-blur-sm sm:bottom-2 sm:right-2 sm:px-2 sm:text-[10px]">
+                      <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/70 px-1.5 py-0.5 text-[8px] text-[#f0d884] backdrop-blur-sm sm:bottom-2 sm:right-2 sm:px-2 sm:text-[10px]">
                         1/{activeGallery.length}
                       </span>
                     )}
                   </button>
 
-                  <p className="mt-2 line-clamp-2 text-[8.5px] leading-snug text-zinc-400 sm:mt-3 sm:text-[11px] lg:text-xs">
+                  <p className="mt-1.5 line-clamp-2 text-[8px] leading-snug text-zinc-400 sm:mt-3 sm:text-[11px] lg:text-xs">
                     {watch.description}
                   </p>
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-white/[0.06] pt-2 sm:mt-3.5 sm:pt-3">
+                <div className="mt-2 flex items-center justify-between gap-1 border-t border-white/[0.06] pt-1.5 sm:mt-3.5 sm:pt-3">
                   <div className="min-w-0">
-                    <p className="truncate text-[11px] font-semibold text-[#f0d884] sm:text-sm lg:text-base">
+                    <p className="truncate text-[10.5px] font-semibold text-[#f0d884] sm:text-sm lg:text-base">
                       {watch.price}
                     </p>
-                    <p className="truncate text-[8px] text-zinc-500 sm:text-[10px]">
+                    <p className="truncate text-[7.5px] text-zinc-500 sm:text-[10px]">
                       {watch.details.movement}
                     </p>
                   </div>
@@ -1450,7 +1547,7 @@ export default function HomePage() {
                         price: watch.price,
                       })
                     }
-                    className="shrink-0 rounded-md bg-[#e8cf7d] px-2 py-1 text-[9px] font-semibold tracking-wider text-black transition hover:bg-[#f5df8e] sm:rounded-lg sm:px-3.5 sm:py-2 sm:text-xs"
+                    className="shrink-0 rounded-md bg-[#e8cf7d] px-2 py-1 text-[8.5px] font-semibold tracking-wider text-black transition hover:bg-[#f5df8e] sm:rounded-lg sm:px-3.5 sm:py-2 sm:text-xs"
                   >
                     Al
                   </button>
@@ -1459,11 +1556,36 @@ export default function HomePage() {
             );
           })}
         </div>
+
+        {/* Günün Seçimi vurğu kartı */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#e8cf7d]/30 bg-gradient-to-r from-[#141720] via-[#1b160e] to-[#141720] p-4 sm:mt-12 sm:flex-row sm:items-center sm:p-6">
+          <div>
+            <span className="text-[10px] tracking-[0.24em] text-[#e8cf7d]">
+              ✦ GÜNÜN SEÇİMİ
+            </span>
+            <h3 className="mt-1 font-serif text-lg text-zinc-100 sm:text-2xl">
+              PATEK PHILIPPE GENEVE & HUBLOT CLASSIC
+            </h3>
+            <p className="mt-1 text-xs text-zinc-300/85 sm:text-sm">
+              Sifarişdən əvvəl istədiyiniz modelin canlı videosunu WhatsApp-da göndəririk.
+            </p>
+          </div>
+          <a
+            href={getWhatsAppUrl(
+              "Salam, Günün Seçimi saatlarının canlı videosunu və stok məlumatını göndərə bilərsiniz?"
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 rounded-xl bg-[#e8cf7d] px-5 py-2.5 text-xs font-semibold tracking-wider text-black transition hover:bg-[#f5df8e]"
+          >
+            Canlı Video İstə
+          </a>
+        </div>
       </section>
 
       <section
         id="vitrin"
-        className="relative z-10 border-t border-white/[0.06] py-12 sm:py-16"
+        className="relative z-10 border-t border-[#e8cf7d]/10 py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-6 flex flex-col justify-between gap-2 sm:mb-8 sm:flex-row sm:items-end">
@@ -1499,7 +1621,7 @@ export default function HomePage() {
             {SHOWCASE_MOMENTS.map((m) => (
               <div
                 key={m.title}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111318]"
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111318]/95"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#0b0c10]">
                   <img
@@ -1525,10 +1647,10 @@ export default function HomePage() {
 
       <section
         id="olcu"
-        className="relative z-10 border-t border-white/[0.06] py-12 sm:py-16"
+        className="relative z-10 border-t border-[#e8cf7d]/10 py-12 sm:py-16"
       >
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5 sm:p-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#111318]/95 p-5 sm:p-6">
             <p className="text-[10px] tracking-[0.22em] text-[#d4af37]">
               ÖLÇÜ BƏLƏDÇİSİ
             </p>
@@ -1560,7 +1682,7 @@ export default function HomePage() {
             {DELIVERY_FEATURES.map((f) => (
               <div
                 key={f.title}
-                className="rounded-2xl border border-white/[0.08] bg-[#111318] p-4"
+                className="rounded-2xl border border-white/[0.08] bg-[#111318]/95 p-4"
               >
                 <h3 className="font-serif text-sm text-[#e8cf7d] sm:text-base">
                   {f.title}
@@ -1574,7 +1696,7 @@ export default function HomePage() {
 
       <section
         id="faq"
-        className="relative z-10 border-t border-white/[0.06] py-12 sm:py-16"
+        className="relative z-10 border-t border-[#e8cf7d]/10 py-12 sm:py-16"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <p className="text-center text-[10px] tracking-[0.24em] text-[#d4af37] sm:text-xs">
@@ -1587,7 +1709,7 @@ export default function HomePage() {
             {FAQ_ITEMS.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-2xl border border-white/[0.08] bg-[#111318] p-4"
+                className="group rounded-2xl border border-white/[0.08] bg-[#111318]/95 p-4"
               >
                 <summary className="cursor-pointer list-none text-sm font-medium text-[#f0d884]">
                   {item.q}
@@ -1601,7 +1723,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-white/[0.08] bg-[#07080b] py-8 text-center text-xs text-zinc-400">
+      <footer className="relative z-10 border-t border-[#e8cf7d]/15 bg-[#07080b] py-8 text-center text-xs text-zinc-400">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
           <span className="font-serif tracking-[0.2em] text-[#e8cf7d]">
             WATCHAM · © {CURRENT_YEAR}
@@ -1635,13 +1757,17 @@ export default function HomePage() {
         </div>
       </footer>
 
+      {/* Modal: toxunanda zoom + sürüşdürmə */}
       {selectedWatch && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
-          onClick={() => setSelectedWatch(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-sm sm:p-6"
+          onClick={() => {
+            setSelectedWatch(null);
+            resetZoom();
+          }}
         >
           <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#111318] p-4 shadow-2xl sm:p-6"
+            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#e8cf7d]/35 bg-[#111318] p-4 shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-start justify-between gap-3">
@@ -1653,46 +1779,110 @@ export default function HomePage() {
                   {selectedWatch.price}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedWatch(null)}
-                className="rounded-lg border border-white/15 px-2.5 py-1 text-xs text-zinc-300 hover:border-[#e8cf7d]"
-              >
-                Bağla ✕
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (zoomLevel > 1) {
+                      resetZoom();
+                    } else {
+                      setZoomLevel(2.1);
+                    }
+                  }}
+                  className="rounded-lg border border-[#e8cf7d]/40 bg-[#e8cf7d]/15 px-2.5 py-1 text-xs font-medium text-[#f5df8e]"
+                >
+                  {zoomLevel > 1 ? "1x Kiçilt" : "Zoom +"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedWatch(null);
+                    resetZoom();
+                  }}
+                  className="rounded-lg border border-white/15 px-2.5 py-1 text-xs text-zinc-300 hover:border-[#e8cf7d]"
+                >
+                  Bağla ✕
+                </button>
+              </div>
             </div>
 
             <div
-              className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-black"
+              className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-black ${
+                zoomLevel > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
+              }`}
+              onClick={() => {
+                if (zoomLevel === 1) setZoomLevel(2.1);
+              }}
               onTouchStart={(e) => {
-                touchStartX.current = e.touches[0]?.clientX ?? null;
+                if (zoomLevel > 1) {
+                  const t = e.touches[0];
+                  if (t) dragStartRef.current = { x: t.clientX - pan.x, y: t.clientY - pan.y };
+                } else {
+                  touchStartX.current = e.touches[0]?.clientX ?? null;
+                }
+              }}
+              onTouchMove={(e) => {
+                if (zoomLevel > 1 && dragStartRef.current) {
+                  const t = e.touches[0];
+                  if (t) {
+                    setPan({
+                      x: t.clientX - dragStartRef.current.x,
+                      y: t.clientY - dragStartRef.current.y,
+                    });
+                  }
+                }
               }}
               onTouchEnd={(e) => {
-                if (touchStartX.current === null) return;
+                dragStartRef.current = null;
+                if (zoomLevel > 1 || touchStartX.current === null) return;
                 const diff =
                   touchStartX.current - (e.changedTouches[0]?.clientX ?? 0);
                 if (diff > 40) showNext();
                 if (diff < -40) showPrev();
                 touchStartX.current = null;
               }}
+              onMouseDown={(e) => {
+                if (zoomLevel <= 1) return;
+                dragStartRef.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+              }}
+              onMouseMove={(e) => {
+                if (zoomLevel <= 1 || !dragStartRef.current) return;
+                setPan({
+                  x: e.clientX - dragStartRef.current.x,
+                  y: e.clientY - dragStartRef.current.y,
+                });
+              }}
+              onMouseUp={() => {
+                dragStartRef.current = null;
+              }}
             >
               <img
                 src={selectedWatch.images[selectedWatch.index]}
                 alt={selectedWatch.name}
-                className="h-full w-full object-contain"
+                style={{
+                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
+                }}
+                className="h-full w-full object-contain transition-transform duration-200 select-none"
+                draggable={false}
               />
-              {selectedWatch.images.length > 1 && (
+              {selectedWatch.images.length > 1 && zoomLevel === 1 && (
                 <>
                   <button
                     type="button"
-                    onClick={showPrev}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      showPrev();
+                    }}
                     className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-[#f5df8e]"
                   >
                     ‹
                   </button>
                   <button
                     type="button"
-                    onClick={showNext}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      showNext();
+                    }}
                     className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-[#f5df8e]"
                   >
                     ›
@@ -1725,12 +1915,23 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap justify-end gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={getWhatsAppUrl(
+                  `Salam, "${selectedWatch.name}" (${selectedWatch.price}) saatının canlı videosunu göndərə bilərsiniz?`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-[#e8cf7d]/40 bg-white/[0.04] px-4 py-2.5 text-xs text-[#f0d884]"
+              >
+                Canlı Video İstə
+              </a>
               <button
                 type="button"
                 onClick={() => {
                   const current = selectedWatch;
                   setSelectedWatch(null);
+                  resetZoom();
                   setOrderModal({
                     watchName: current.name,
                     price: current.price,
