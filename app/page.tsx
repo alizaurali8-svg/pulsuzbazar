@@ -1273,8 +1273,16 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 text-center lg:text-left">
-            <p className="mb-2 font-serif text-[11px] tracking-[0.28em] text-[#8fd3b8] sm:text-xs">
-              Məmmədov Əli
+            <div className="mb-3 inline-flex items-center gap-2.5 rounded-full border border-[#e8cf7d]/40 bg-gradient-to-r from-[#231b0e]/90 via-[#2e2311]/95 to-[#231b0e]/90 px-4 py-1.5 shadow-[0_0_28px_rgba(232,207,125,0.18)]">
+              <span className="text-[10px] text-[#f5df8e]">✦</span>
+              <span className="bg-gradient-to-r from-[#d4a24c] via-[#fff0b8] to-[#e8cf7d] bg-clip-text font-serif text-sm font-semibold tracking-[0.26em] text-transparent sm:text-base">
+                Əli Məmmədov
+              </span>
+              <span className="text-[10px] text-[#f5df8e]">✦</span>
+            </div>
+
+            <p className="mb-2.5 font-serif text-[11px] italic tracking-[0.14em] text-[#e8cf7d]/90 sm:text-xs">
+              Hər kəsə eyni vaxt, sənə fərqli imza
             </p>
 
             <h1 className="font-serif text-3xl font-medium leading-[1.12] tracking-wide text-zinc-100 sm:text-5xl lg:text-6xl">
