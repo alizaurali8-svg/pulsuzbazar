@@ -870,7 +870,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     },
     description:
       "Ağ və qara siferblatlı, açıq mexanik pəncərəli və Roma rəqəmli Cartier modeli. Qalereya və rəng nöqtələri ilə bütün kadrlarına baxa bilərsiniz.",
-    price: "145 AZN",
+    price: "89 AZN",
     badge: "Yeni",
     badgeStyle: "gold",
     image: watchSrc("5307721765972811121.jpg"),
@@ -1671,7 +1671,7 @@ export default function HomePage() {
               ✦ GÜNÜN SEÇİMİ
             </span>
             <h3 className="mt-1 font-serif text-lg text-zinc-100 sm:text-2xl">
-              CARTIER TOURBILLON OPEN HEART & HUBLOT CLASSIC
+              CARTIER TOURBILLON OPEN HEART (89 AZN) & HUBLOT CLASSIC
             </h3>
             <p className="mt-1 text-xs text-zinc-300/85 sm:text-sm">
               Sifarişdən əvvəl istədiyiniz modelin canlı videosunu WhatsApp-da göndəririk.
