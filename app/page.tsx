@@ -1259,7 +1259,7 @@ export default function HomePage() {
 
       <section
         id="kolleksiya"
-        className="relative z-10 mx-auto max-w-7xl px-3.5 py-9 sm:px-6 sm:py-16"
+        className="relative z-10 mx-auto max-w-7xl px-2.5 py-9 sm:px-6 sm:py-16"
       >
         <div className="mb-6">
           <WatchamVideoStrip
@@ -1329,7 +1329,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
           {filteredWatches.map((watch) => {
             const activeVariantIndex = selectedVariants[watch.id] ?? 0;
             const activeVariant = watch.variants?.[activeVariantIndex];
@@ -1349,17 +1349,17 @@ export default function HomePage() {
             return (
               <article
                 key={watch.id}
-                className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111318]/90 p-3 transition duration-300 hover:border-[#e8cf7d]/45 hover:bg-[#151820] sm:p-5"
+                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318]/90 p-2 transition duration-300 hover:border-[#e8cf7d]/45 hover:bg-[#151820] sm:rounded-2xl sm:p-4 lg:p-5"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[9px] font-medium uppercase tracking-[0.18em] text-[#d4af37]/85 sm:text-[10px]">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="truncate text-[8px] font-medium uppercase tracking-[0.14em] text-[#d4af37]/85 sm:text-[10px]">
                       {watch.brand}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleSaved(watch.id)}
-                      className={`rounded-full px-2 py-0.5 text-[9px] transition sm:text-[10px] ${
+                      className={`rounded-full px-1.5 py-0.5 text-[8px] transition sm:px-2 sm:text-[10px] ${
                         isSaved
                           ? "bg-[#e8cf7d] font-semibold text-black"
                           : "bg-white/[0.05] text-zinc-400 hover:text-[#e8cf7d]"
@@ -1369,12 +1369,16 @@ export default function HomePage() {
                     </button>
                   </div>
 
-                  <h3 className="mt-1.5 line-clamp-1 font-serif text-xs font-medium tracking-wide text-zinc-100 sm:text-base">
+                  <h3 className="mt-1 line-clamp-1 font-serif text-[10px] font-medium tracking-wide text-zinc-100 sm:text-sm lg:text-base">
                     {activeName}
                   </h3>
 
+                  <p className="mt-0.5 line-clamp-1 text-[8px] text-zinc-400 sm:text-[11px]">
+                    {watch.specs}
+                  </p>
+
                   {watch.variants && (
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:gap-1.5">
                       {watch.variants.map((v, i) => (
                         <button
                           key={v.label}
@@ -1386,7 +1390,7 @@ export default function HomePage() {
                             }))
                           }
                           title={v.label}
-                          className={`h-3.5 w-3.5 rounded-full border transition sm:h-4 sm:w-4 ${
+                          className={`h-3 w-3 rounded-full border transition sm:h-4 sm:w-4 ${
                             i === activeVariantIndex
                               ? "scale-110 border-[#f5df8e] ring-2 ring-[#e8cf7d]/40"
                               : "border-white/25 opacity-75 hover:opacity-100"
@@ -1408,7 +1412,7 @@ export default function HomePage() {
                         details: watch.details,
                       })
                     }
-                    className="relative mt-3 block aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#0b0c10]"
+                    className="relative mt-2 block aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#0b0c10] sm:mt-3 sm:rounded-xl"
                     title="Şəkli böyüt"
                   >
                     <img
@@ -1417,19 +1421,23 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                     />
                     {activeGallery.length > 1 && (
-                      <span className="absolute bottom-2 right-2 rounded-full bg-black/65 px-2 py-0.5 text-[10px] text-[#f0d884] backdrop-blur-sm">
+                      <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[8px] text-[#f0d884] backdrop-blur-sm sm:bottom-2 sm:right-2 sm:px-2 sm:text-[10px]">
                         1/{activeGallery.length}
                       </span>
                     )}
                   </button>
+
+                  <p className="mt-2 line-clamp-2 text-[8.5px] leading-snug text-zinc-400 sm:mt-3 sm:text-[11px] lg:text-xs">
+                    {watch.description}
+                  </p>
                 </div>
 
-                <div className="mt-3.5 flex items-center justify-between gap-2 pt-1">
-                  <div>
-                    <p className="text-sm font-semibold text-[#f0d884] sm:text-base">
+                <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-white/[0.06] pt-2 sm:mt-3.5 sm:pt-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-[11px] font-semibold text-[#f0d884] sm:text-sm lg:text-base">
                       {watch.price}
                     </p>
-                    <p className="line-clamp-1 text-[10px] text-zinc-500">
+                    <p className="truncate text-[8px] text-zinc-500 sm:text-[10px]">
                       {watch.details.movement}
                     </p>
                   </div>
@@ -1442,7 +1450,7 @@ export default function HomePage() {
                         price: watch.price,
                       })
                     }
-                    className="rounded-lg bg-[#e8cf7d] px-3 py-1.5 text-[10px] font-semibold tracking-wider text-black transition hover:bg-[#f5df8e] sm:px-3.5 sm:py-2 sm:text-xs"
+                    className="shrink-0 rounded-md bg-[#e8cf7d] px-2 py-1 text-[9px] font-semibold tracking-wider text-black transition hover:bg-[#f5df8e] sm:rounded-lg sm:px-3.5 sm:py-2 sm:text-xs"
                   >
                     Al
                   </button>
