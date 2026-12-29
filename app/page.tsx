@@ -855,6 +855,56 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     badgeStyle: "gold",
     image: watchSrc("5307721765972811087.jpg"),
   },
+  {
+    id: "cartier-tourbillon-open-heart-gold",
+    brand: "CARTIER",
+    name: "CARTIER TOURBILLON OPEN HEART",
+    category: "Kişi qol saatı",
+    specs: "Mexanika · Ay/Günəş göstərici · Roma rəqəmləri · Qızılı polad qolbaq",
+    details: {
+      movement: "Mexanika",
+      glass: "Mineral şüşə",
+      material: "Qızılı paslanmaz polad korpus + qolbaq",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Qatlanan kilid",
+    },
+    description:
+      "Ağ və qara siferblatlı, açıq mexanik pəncərəli və Roma rəqəmli Cartier modeli. Qalereya və rəng nöqtələri ilə bütün kadrlarına baxa bilərsiniz.",
+    price: "145 AZN",
+    badge: "Yeni",
+    badgeStyle: "gold",
+    image: watchSrc("5307721765972811121.jpg"),
+    gallery: [
+      watchSrc("5307721765972811121.jpg"),
+      watchSrc("5307721765972811124.jpg"),
+      watchSrc("5307721765972811123.jpg"),
+      watchSrc("5307721765972811122.jpg"),
+    ],
+    variants: [
+      {
+        label: "Ağ siferblat",
+        swatch: "#f4f4f5",
+        image: watchSrc("5307721765972811121.jpg"),
+        gallery: [
+          watchSrc("5307721765972811121.jpg"),
+          watchSrc("5307721765972811122.jpg"),
+          watchSrc("5307721765972811124.jpg"),
+          watchSrc("5307721765972811123.jpg"),
+        ],
+      },
+      {
+        label: "Qara siferblat",
+        swatch: "#18181b",
+        image: watchSrc("5307721765972811124.jpg"),
+        gallery: [
+          watchSrc("5307721765972811124.jpg"),
+          watchSrc("5307721765972811123.jpg"),
+          watchSrc("5307721765972811122.jpg"),
+          watchSrc("5307721765972811121.jpg"),
+        ],
+      },
+    ],
+  },
 ];
 
 const FEATURED_WATCHES: WatchItem[] = [...FEATURED_WATCHES_RAW].reverse();
@@ -1161,7 +1211,6 @@ export default function HomePage() {
               height="210"
               patternUnits="userSpaceOnUse"
             >
-              {/* İncə tor / səkkizguşəli bünövrə */}
               <path
                 d="M105 8 L198 105 L105 202 L12 105 Z"
                 fill="none"
@@ -1178,14 +1227,12 @@ export default function HomePage() {
                 strokeWidth="0.65"
                 strokeDasharray="3 4"
               />
-              {/* Mərkəzi qızılı rozet */}
               <path
                 d="M105 68 L114 96 L142 105 L114 114 L105 142 L96 114 L68 105 L96 96 Z"
                 fill="none"
                 stroke="#e8cf7d"
                 strokeWidth="1"
               />
-              {/* Əsas buta */}
               <path
                 d="M46 18 C74 40, 86 73, 72 106 C61 130, 35 137, 20 120 C8 107, 13 84, 29 75 C41 68, 49 53, 41 36 C38 28, 41 22, 46 18 Z"
                 fill="none"
@@ -1198,14 +1245,12 @@ export default function HomePage() {
                 stroke="#58b996"
                 strokeWidth="1"
               />
-              {/* Əks-istiqamətli qoşa buta */}
               <path
                 d="M164 192 C136 170, 124 137, 138 104 C149 80, 175 73, 190 90 C202 103, 197 126, 181 135 C169 142, 161 157, 169 174 C172 182, 169 188, 164 192 Z"
                 fill="none"
                 stroke="#e8cf7d"
                 strokeWidth="1.15"
               />
-              {/* Spiral sarım bəzəklər */}
               <path
                 d="M142 36 C162 26, 184 35, 188 55 C191 69, 178 78, 168 72 C161 68, 163 59, 170 58"
                 fill="none"
@@ -1218,7 +1263,6 @@ export default function HomePage() {
                 stroke="#58b996"
                 strokeWidth="0.95"
               />
-              {/* Romb və ulduz nöqtələr */}
               <path
                 d="M18 188 L23 179 L28 188 L23 197 Z M188 22 L192 15 L196 22 L192 29 Z M105 14 L109 20 L105 26 L101 20 Z"
                 fill="#e8cf7d"
@@ -1474,7 +1518,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Axtar: cekoni, ehhie, monaco..."
+              placeholder="Axtar: cartier, cekoni, ehhie..."
               className="w-full rounded-xl border border-white/10 bg-[#111520] px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#8fd3b8] focus:outline-none sm:w-64"
             />
           </div>
@@ -1627,7 +1671,7 @@ export default function HomePage() {
               ✦ GÜNÜN SEÇİMİ
             </span>
             <h3 className="mt-1 font-serif text-lg text-zinc-100 sm:text-2xl">
-              PATEK PHILIPPE GENEVE & HUBLOT CLASSIC
+              CARTIER TOURBILLON OPEN HEART & HUBLOT CLASSIC
             </h3>
             <p className="mt-1 text-xs text-zinc-300/85 sm:text-sm">
               Sifarişdən əvvəl istədiyiniz modelin canlı videosunu WhatsApp-da göndəririk.
