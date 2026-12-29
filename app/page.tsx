@@ -1146,10 +1146,10 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#090c12] text-zinc-100">
-      {/* Zümrüt + gecə laciverti + qızılı buta/arabesk fon */}
+      {/* Zümrüt + gecə laciverti + heybətli qızılı buta / medalyon / şəbəkə fon */}
       <div className="pointer-events-none fixed inset-0 z-0 bg-[#090c12]">
         <svg
-          className="h-full w-full opacity-[0.085]"
+          className="h-full w-full opacity-[0.11]"
           xmlns="http://www.w3.org/2000/svg"
           width="100%"
           height="100%"
@@ -1157,50 +1157,85 @@ export default function HomePage() {
           <defs>
             <pattern
               id="watcham-buta-pattern"
-              width="170"
-              height="180"
+              width="210"
+              height="210"
               patternUnits="userSpaceOnUse"
             >
+              {/* İncə tor / səkkizguşəli bünövrə */}
               <path
-                d="M52 18 C78 38, 88 68, 75 99 C65 121, 41 128, 27 113 C16 102, 20 80, 35 72 C46 66, 53 52, 46 36 C43 29, 46 22, 52 18 Z"
+                d="M105 8 L198 105 L105 202 L12 105 Z"
+                fill="none"
+                stroke="#d4a24c"
+                strokeWidth="0.6"
+                opacity="0.55"
+              />
+              <circle
+                cx="105"
+                cy="105"
+                r="46"
+                fill="none"
+                stroke="#58b996"
+                strokeWidth="0.65"
+                strokeDasharray="3 4"
+              />
+              {/* Mərkəzi qızılı rozet */}
+              <path
+                d="M105 68 L114 96 L142 105 L114 114 L105 142 L96 114 L68 105 L96 96 Z"
                 fill="none"
                 stroke="#e8cf7d"
-                strokeWidth="1.25"
+                strokeWidth="1"
+              />
+              {/* Əsas buta */}
+              <path
+                d="M46 18 C74 40, 86 73, 72 106 C61 130, 35 137, 20 120 C8 107, 13 84, 29 75 C41 68, 49 53, 41 36 C38 28, 41 22, 46 18 Z"
+                fill="none"
+                stroke="#e8cf7d"
+                strokeWidth="1.35"
               />
               <path
-                d="M45 101 C56 97, 61 86, 55 76"
+                d="M39 108 C52 103, 57 91, 50 80"
+                fill="none"
+                stroke="#58b996"
+                strokeWidth="1"
+              />
+              {/* Əks-istiqamətli qoşa buta */}
+              <path
+                d="M164 192 C136 170, 124 137, 138 104 C149 80, 175 73, 190 90 C202 103, 197 126, 181 135 C169 142, 161 157, 169 174 C172 182, 169 188, 164 192 Z"
+                fill="none"
+                stroke="#e8cf7d"
+                strokeWidth="1.15"
+              />
+              {/* Spiral sarım bəzəklər */}
+              <path
+                d="M142 36 C162 26, 184 35, 188 55 C191 69, 178 78, 168 72 C161 68, 163 59, 170 58"
+                fill="none"
+                stroke="#d4a24c"
+                strokeWidth="1"
+              />
+              <path
+                d="M68 174 C48 184, 26 175, 22 155 C19 141, 32 132, 42 138 C49 142, 47 151, 40 152"
                 fill="none"
                 stroke="#58b996"
                 strokeWidth="0.95"
               />
+              {/* Romb və ulduz nöqtələr */}
               <path
-                d="M126 156 C106 138, 100 112, 111 88 C119 71, 138 66, 149 78 C158 87, 155 104, 143 111 C134 116, 129 127, 134 140 C137 146, 134 152, 126 156 Z"
-                fill="none"
-                stroke="#e8cf7d"
-                strokeWidth="1.05"
-              />
-              <path
-                d="M108 32 C124 24, 142 32, 145 48 C147 59, 137 66, 129 61 C124 58, 125 51, 130 50"
-                fill="none"
-                stroke="#d4a24c"
-                strokeWidth="0.9"
-              />
-              <path
-                d="M20 152 L24 145 L28 152 L24 159 Z M148 18 L151 13 L154 18 L151 23 Z M90 62 L93 58 L96 62 L93 66 Z"
+                d="M18 188 L23 179 L28 188 L23 197 Z M188 22 L192 15 L196 22 L192 29 Z M105 14 L109 20 L105 26 L101 20 Z"
                 fill="#e8cf7d"
-                opacity="0.8"
+                opacity="0.85"
               />
-              <circle cx="85" cy="135" r="1.5" fill="#8fd3b8" />
-              <circle cx="15" cy="52" r="1.3" fill="#e8cf7d" />
+              <circle cx="105" cy="105" r="2.2" fill="#f5df8e" />
+              <circle cx="14" cy="62" r="1.5" fill="#8fd3b8" />
+              <circle cx="196" cy="148" r="1.5" fill="#e8cf7d" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#watcham-buta-pattern)" />
         </svg>
 
-        <div className="absolute -left-24 top-0 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(31,143,108,0.16),transparent_70%)]" />
-        <div className="absolute -right-24 bottom-24 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(212,162,76,0.14),transparent_70%)]" />
-        <div className="fixed inset-y-6 left-1.5 hidden w-px bg-gradient-to-b from-transparent via-[#58b996]/35 to-transparent sm:block" />
-        <div className="fixed inset-y-6 right-1.5 hidden w-px bg-gradient-to-b from-transparent via-[#e8cf7d]/35 to-transparent sm:block" />
+        <div className="absolute -left-24 top-0 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(31,143,108,0.18),transparent_70%)]" />
+        <div className="absolute -right-24 bottom-24 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(212,162,76,0.16),transparent_70%)]" />
+        <div className="fixed inset-y-5 left-1.5 hidden w-px bg-gradient-to-b from-transparent via-[#58b996]/45 to-transparent sm:block" />
+        <div className="fixed inset-y-5 right-1.5 hidden w-px bg-gradient-to-b from-transparent via-[#e8cf7d]/45 to-transparent sm:block" />
       </div>
 
       <header className="sticky top-0 z-40 border-b border-[#e8cf7d]/15 bg-[#090c12]/88 backdrop-blur-md">
@@ -1828,7 +1863,7 @@ export default function HomePage() {
             </div>
 
             <div
-              className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-black ${
+              className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-black touch-manipulation ${
                 zoomLevel > 1 ? "cursor-zoom-out" : "cursor-zoom-in"
               }`}
               onDoubleClick={toggleDoubleTapZoom}
@@ -1861,8 +1896,9 @@ export default function HomePage() {
                 dragStartRef.current = null;
 
                 const now = Date.now();
-                if (now - lastTapRef.current < 300) {
+                if (now - lastTapRef.current > 0 && now - lastTapRef.current < 420) {
                   lastTapRef.current = 0;
+                  touchStartX.current = null;
                   toggleDoubleTapZoom();
                   return;
                 }
@@ -1899,7 +1935,7 @@ export default function HomePage() {
                 style={{
                   transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
                 }}
-                className="h-full w-full object-contain transition-transform duration-200 select-none"
+                className="h-full w-full object-contain transition-transform duration-150 select-none"
                 draggable={false}
               />
               {selectedWatch.images.length > 1 && zoomLevel === 1 && (
