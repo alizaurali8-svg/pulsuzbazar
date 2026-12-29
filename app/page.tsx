@@ -681,7 +681,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     category: "Kişi qol saatı",
     specs: "40 mm · Avto mexanika · Mineral şüşə · Rəngi getmir · Euro kilit (Rolex logo)",
     details: {
-      movement: "Avtomatik mexanizm",
+      movement: "Avto mexanika",
       glass: "Zərbəyə dözümlü mineral şüşə",
       material: "Rose Gold polad korpus + Oysterflex rezin kəmər",
       water: "Gündəlik sıçramaya davamlı",
@@ -698,7 +698,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11080",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11080",
+    name: "ROUND NOIR LEATHER",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Qara siferblat · Dəri kəmər",
     details: {
@@ -718,7 +718,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11081",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11081",
+    name: "SERPENTI STYLE PAVÉ",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Qolbaq dizayn · Zərif duruş",
     details: {
@@ -738,7 +738,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11082",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11082",
+    name: "PAVÉ BEZEL CLASSIC",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Daşlı bezel · Klassik qolbaq",
     details: {
@@ -758,7 +758,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11083",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11083",
+    name: "CASIO STYLE SALMON",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Təqvim pəncərəsi · Polad kəmər",
     details: {
@@ -778,7 +778,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11084",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11084",
+    name: "TONNEAU GOLD DIAL",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Qızılı korpus · Dəri kəmər",
     details: {
@@ -798,7 +798,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11085",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11085",
+    name: "SQUARE CLASSIC IVORY",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Gündəlik seriya · Rahat kəmər",
     details: {
@@ -818,7 +818,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11086",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11086",
+    name: "CEKONI SQUARE OLIVE",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Gündəlik seriya · Rahat kəmər",
     details: {
@@ -838,7 +838,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   {
     id: "watcham-seriya-11087",
     brand: "WATCHAM",
-    name: "WATCHAM MODEL 11087",
+    name: "CEKONI SQUARE NOIR",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Gündəlik seriya · Rahat kəmər",
     details: {
