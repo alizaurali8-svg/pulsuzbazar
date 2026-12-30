@@ -124,6 +124,9 @@ const POPULAR_WATCH_BRANDS = [
   "Big Bang",
   "Seamaster",
   "PRX",
+  "BOSS",
+  "Cartist",
+  "PITRON",
 ] as const;
 
 type WatchVariant = {
@@ -148,6 +151,7 @@ type WatchItem = {
   };
   description: string;
   price: string;
+  promoText?: string;
   badge: string;
   badgeStyle: "gold" | "default";
   image: string;
@@ -905,6 +909,114 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
       },
     ],
   },
+  {
+    id: "pitron-quilted-noir-999",
+    brand: "PITRON",
+    name: "PITRON QUILTED NOIR",
+    category: "Qadın qol saatı",
+    specs: "Kvars · Mineral şüşə · Daşlı siferblat · Qara dəri kəmər",
+    details: {
+      movement: "Kvars",
+      glass: "Mineral şüşə",
+      material: "Gümüşü korpus + qara dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Sırmalı tünd siferblatı, kiçik daşlı indeksləri və qızılı əqrəbləri ilə seçilən zərif PITRON qadın qol saatı. Gündəlik və axşam geyimlərinə uyğundur.",
+    price: "9.99 AZN",
+    promoText: "Yeni ilə özəl endirim · Məhdud sayda",
+    badge: "Endirim",
+    badgeStyle: "gold",
+    image: watchSrc("5309973565786497765.jpg"),
+  },
+  {
+    id: "square-pave-blue-leather-999",
+    brand: "WATCHAM",
+    name: "SQUARE PAVÉ BLUE LEATHER",
+    category: "Qadın qol saatı",
+    specs: "Kvars · Mineral şüşə · Daşlı korpus · Göy dəri kəmər",
+    details: {
+      movement: "Kvars",
+      glass: "Mineral şüşə",
+      material: "Qızılı daşlı korpus + göy dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Kvadrat formalı, tam daş haşiyəli qızılı korpus və tünd göy dəri kəmərli dəbli model. Hədiyyəlik seçim üçün cəlbedici görünüşə malikdir.",
+    price: "9.99 AZN",
+    promoText: "Yeni ilə özəl endirim · Məhdud sayda",
+    badge: "Endirim",
+    badgeStyle: "gold",
+    image: watchSrc("5309973565786497764.jpg"),
+  },
+  {
+    id: "cartist-classic-ivory-999",
+    brand: "Cartist",
+    name: "CARTIST CLASSIC IVORY",
+    category: "Qadın qol saatı",
+    specs: "Kvars · Mineral şüşə · Açiq siferblat · Qara dəri kəmər",
+    details: {
+      movement: "Kvars",
+      glass: "Mineral şüşə",
+      material: "Gümüşü korpus + qara dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Açıq krem-ağ siferblatlı, incə indeksləri və rahat qara dəri kəməri ilə sadə, təmiz dizaynlı Cartist modeli.",
+    price: "9.99 AZN",
+    promoText: "Yeni ilə özəl endirim · Məhdud sayda",
+    badge: "Endirim",
+    badgeStyle: "gold",
+    image: watchSrc("5309973565786497763.jpg"),
+  },
+  {
+    id: "boss-classic-leather-series-999",
+    brand: "BOSS",
+    name: "BOSS CLASSIC LEATHER",
+    category: "Kişi qol saatı",
+    specs: "Kvars · Təqvim pəncərəsi · Mineral şüşə · Qara dəri kəmər",
+    details: {
+      movement: "Kvars",
+      glass: "Mineral şüşə",
+      material: "Qızılı və ya tünd polad korpus + qara dəri kəmər",
+      water: "Gündəlik sıçramaya davamlı",
+      clasp: "Klassik toqqa",
+    },
+    description:
+      "Təqvimli və minimalist siferblatlı BOSS kişi qol saatı. Rəng nöqtələri ilə qızılı korpus/qara siferblat və tünd boz korpus/siferblat variantlarına baxa bilərsiniz.",
+    price: "9.99 AZN",
+    promoText: "Yeni ilə özəl endirim · Məhdud sayda",
+    badge: "Endirim",
+    badgeStyle: "gold",
+    image: watchSrc("5309973565786497761.jpg"),
+    gallery: [
+      watchSrc("5309973565786497761.jpg"),
+      watchSrc("5309973565786497762.jpg"),
+    ],
+    variants: [
+      {
+        label: "Tünd boz korpus",
+        swatch: "#3f3f46",
+        image: watchSrc("5309973565786497761.jpg"),
+        gallery: [
+          watchSrc("5309973565786497761.jpg"),
+          watchSrc("5309973565786497762.jpg"),
+        ],
+      },
+      {
+        label: "Qızılı korpus",
+        swatch: "#d4af37",
+        image: watchSrc("5309973565786497762.jpg"),
+        gallery: [
+          watchSrc("5309973565786497762.jpg"),
+          watchSrc("5309973565786497761.jpg"),
+        ],
+      },
+    ],
+  },
 ];
 
 const FEATURED_WATCHES: WatchItem[] = [...FEATURED_WATCHES_RAW].reverse();
@@ -1459,6 +1571,7 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center gap-1.5">
             {[
+              { label: "Yeni ilə özəl (9.99 AZN)", q: "9.99" },
               { label: "Hədiyyəlik (15–20 AZN)", q: "AZN" },
               { label: "Mexanika", q: "Mexanika" },
               { label: "Qızılı / Gold", q: "QIZILI" },
@@ -1518,7 +1631,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Axtar: cartier, cekoni, ehhie..."
+              placeholder="Axtar: boss, pitron, cartist..."
               className="w-full rounded-xl border border-white/10 bg-[#111520] px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#8fd3b8] focus:outline-none sm:w-64"
             />
           </div>
@@ -1571,6 +1684,12 @@ export default function HomePage() {
                       {isSaved ? "♥" : "♡"}
                     </button>
                   </div>
+
+                  {watch.promoText && (
+                    <p className="mt-1 bg-gradient-to-r from-[#d4a24c] via-[#fff0b8] to-[#e8cf7d] bg-clip-text text-[9px] font-semibold tracking-[0.06em] text-transparent sm:text-[10px]">
+                      ✦ {watch.promoText}
+                    </p>
+                  )}
 
                   <h3 className="mt-1 line-clamp-1 font-serif text-xs font-medium tracking-wide text-zinc-100 sm:text-sm lg:text-base">
                     {activeName}
