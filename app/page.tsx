@@ -6,7 +6,7 @@ import WatchamVideoStrip from "./components/WatchamVideoStrip";
 
 const WHATSAPP_NUMBER = "994558202244";
 const WHATSAPP_DISPLAY = "+994 55 820 22 44";
-const CURRENT_YEAR = 2026;
+const CURRENT_YEAR = 2027;
 const LOGO_IMAGE = "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
 const HERO_WATCH_IMAGE = "/Gemini_Generated_Image_fb3a3f7e51adfa09%20(1).png";
 
@@ -15,14 +15,14 @@ const SOCIAL_LINKS = {
   tiktok: "https://www.tiktok.com/@watcham.az",
 };
 
-const LUXURY_BG_STYLE: CSSProperties = {
-  backgroundColor: "#07100e",
+const OBSIDIAN_LUXURY_BG: CSSProperties = {
+  backgroundColor: "#060709",
   backgroundImage: `
-    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 48%),
-    radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.08), transparent 42%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.14' stroke-width='1.15'%3E%3Cpath d='M45 18c18 0 28 14 28 31 0 23-22 39-28 53-6-14-28-30-28-53 0-17 10-31 28-31z'/%3E%3Cpath d='M45 31c9 0 14 7 14 16 0 11-10 20-14 27-4-7-14-16-14-27 0-9 5-16 14-16z'/%3E%3Cpath d='M135 88c18 0 28 14 28 31 0 23-22 39-28 53-6-14-28-30-28-53 0-17 10-31 28-31z'/%3E%3Cpath d='M135 101c9 0 14 7 14 16 0 11-10 20-14 27-4-7-14-16-14-27 0-9 5-16 14-16z'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='0.12'%3E%3Cpolygon points='135,28 141,37 135,46 129,37'/%3E%3Cpolygon points='45,134 50,141 45,148 40,141'/%3E%3C/g%3E%3C/svg%3E")
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 65%),
+    radial-gradient(circle at 12% 28%, rgba(16, 185, 129, 0.05), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e5c158' stroke-opacity='0.065' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='38' stroke-dasharray='2 4'/%3E%3Cpath d='M60 12v8M60 100v8M12 60h8M100 60h8'/%3E%3Cpath d='M60 60l18-14M60 60l-11-22' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E")
   `,
-  backgroundSize: "100% 100%, 100% 100%, 180px 180px",
+  backgroundSize: "100% 100%, 100% 100%, 120px 120px",
 };
 
 const ROLEX_FILES = {
@@ -1346,17 +1346,17 @@ export default function HomePage() {
   };
 
   return (
-    <main style={LUXURY_BG_STYLE} className="min-h-screen text-neutral-100">
+    <main style={OBSIDIAN_LUXURY_BG} className="min-h-screen text-stone-100">
       {/* Üst başlıq */}
-      <header className="sticky top-0 z-30 border-b border-amber-400/20 bg-[#07100e]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-amber-300/15 bg-[#060709]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-amber-400/80 bg-white shadow-md">
+            <div className="h-10 w-10 overflow-hidden rounded-full border border-amber-300/60 bg-[#0d0f14] shadow-md">
               <img src={LOGO_IMAGE} alt="WATCHAM" className="h-full w-full object-cover" />
             </div>
             <div>
-              <p className="text-sm font-bold tracking-[0.2em] text-amber-300">WATCHAM</p>
-              <p className="text-[11px] text-emerald-200/70">Gəncə · Bakı · Bölgələr</p>
+              <p className="text-sm font-semibold tracking-[0.26em] text-amber-200">WATCHAM</p>
+              <p className="text-[11px] text-stone-400">Gəncə · Bakı · Bölgələr</p>
             </div>
           </div>
 
@@ -1365,7 +1365,7 @@ export default function HomePage() {
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-lg border border-amber-400/25 bg-[#0d1f1b]/80 px-3 py-2 text-xs text-amber-100 hover:border-amber-400 sm:inline-block"
+              className="hidden rounded-xl border border-amber-300/20 bg-white/[0.03] px-3 py-2 text-xs text-stone-200 transition hover:border-amber-300/60 sm:inline-block"
             >
               Instagram
             </a>
@@ -1373,68 +1373,75 @@ export default function HomePage() {
               href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-lg border border-amber-400/25 bg-[#0d1f1b]/80 px-3 py-2 text-xs text-amber-100 hover:border-amber-400 sm:inline-block"
+              className="hidden rounded-xl border border-amber-300/20 bg-white/[0.03] px-3 py-2 text-xs text-stone-200 transition hover:border-amber-300/60 sm:inline-block"
             >
               TikTok
             </a>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 px-4 py-2 text-xs font-extrabold tracking-wide text-neutral-950 shadow-lg shadow-amber-500/15 transition hover:brightness-105"
+              className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-4 py-2 text-xs font-bold tracking-[0.16em] text-neutral-950 shadow-lg shadow-amber-500/10 transition hover:brightness-105"
             >
-              SİFARİŞ ({totalCount})
+              SƏBƏT ({totalCount})
             </button>
           </div>
         </div>
       </header>
 
-      {/* Hero bölməsi (3-cü şəkil üslubu + naxışlı fon) */}
-      <section className="mx-auto max-w-6xl px-4 py-10 text-center">
-        <div className="mx-auto mb-5 flex h-44 w-44 items-center justify-center rounded-full border-2 border-amber-400/60 bg-white p-1.5 shadow-[0_0_50px_rgba(212,175,55,0.22)]">
-          <img
-            src={HERO_WATCH_IMAGE}
-            alt="WATCHAM"
-            className="h-full w-full rounded-full object-cover"
-          />
-        </div>
+      {/* Resmi vitrin Hero bölməsi */}
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <div className="mx-auto flex max-w-4xl flex-col items-center rounded-3xl border border-amber-300/20 bg-gradient-to-b from-[#111318]/92 via-[#0a0c10]/95 to-[#07080b]/95 px-6 py-10 text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-md">
+          <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-amber-300/50 bg-[#0d0f14] p-1.5 ring-4 ring-amber-300/10">
+            <img
+              src={HERO_WATCH_IMAGE}
+              alt="WATCHAM"
+              className="h-full w-full rounded-full object-cover"
+            />
+          </div>
 
-        <p className="text-xs tracking-[0.25em] text-amber-200/80">Məmmədov Əli</p>
-        <h1 className="mt-2 text-3xl font-extrabold uppercase tracking-wide text-white sm:text-5xl">
-          Zaman və Dəqiqlik <span className="text-amber-300">Şedevrləri</span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-neutral-300">
-          Saffir və mineral şüşə, paslanmaz polad və mexaniki dəqiqlik. Gəncə, Bakı və bütün
-          Azərbaycan üzrə sürətli çatdırılma ·{" "}
-          <strong className="text-amber-200">{WHATSAPP_DISPLAY}</strong>
-        </p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-amber-300/80">
+            WATCHAM · Məmmədov Əli
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-stone-100 sm:text-5xl">
+            Zaman və Dəqiqlik{" "}
+            <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
+              Şedevrləri
+            </span>
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-400">
+            Saffir və mineral şüşə, paslanmaz polad korpuslar və mexaniki dəqiqlik.
+            Gəncə, Bakı və bütün bölgələrə sürətli çatdırılma ·{" "}
+            <span className="font-medium text-amber-200/90">{WHATSAPP_DISPLAY}</span>
+          </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#kataloq"
-            className="rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 px-6 py-3 text-xs font-extrabold uppercase tracking-widest text-neutral-950 shadow-lg shadow-amber-500/20 hover:brightness-105"
-          >
-            Kolleksiya
-          </a>
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              "Salam WATCHAM! Saat kolleksiyası haqqında məlumat almaq istəyirəm."
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl border border-emerald-400/35 bg-[#0c231e]/90 px-6 py-3 text-xs font-bold uppercase tracking-widest text-emerald-100 hover:border-amber-400/70"
-          >
-            WhatsApp
-          </a>
-        </div>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#kataloq"
+              className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-lg shadow-amber-500/10 transition hover:brightness-105"
+            >
+              Kolleksiya
+            </a>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                "Salam WATCHAM! Saat kolleksiyası haqqında məlumat almaq istəyirəm."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-amber-300/30 bg-white/[0.03] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-100 transition hover:border-amber-300/70 hover:bg-white/[0.06]"
+            >
+              WhatsApp
+            </a>
+          </div>
 
-        <div className="mt-5 flex items-center justify-center gap-6 text-xs text-amber-200/80">
-          <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
-            Instagram: @watcham.az
-          </a>
-          <span>✦</span>
-          <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer">
-            TikTok: @watcham.az
-          </a>
+          <div className="mt-6 flex items-center justify-center gap-6 text-xs text-stone-400">
+            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
+              Instagram: @watcham.az
+            </a>
+            <span className="text-amber-300/40">✦</span>
+            <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
+              TikTok: @watcham.az
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1454,8 +1461,8 @@ export default function HomePage() {
                 onClick={() => setCategory(cat)}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                   category === cat
-                    ? "bg-gradient-to-r from-amber-300 to-amber-500 text-neutral-950"
-                    : "border border-amber-400/25 bg-[#0c1d19]/85 text-amber-100 hover:border-amber-400/60"
+                    ? "bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 text-neutral-950"
+                    : "border border-amber-300/15 bg-[#0c0e13]/90 text-stone-300 hover:border-amber-300/45"
                 }`}
               >
                 {cat}
@@ -1468,7 +1475,7 @@ export default function HomePage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Marka və ya model axtar (Rolex, Hublot, Rado...)"
-            className="w-full rounded-xl border border-amber-400/25 bg-[#0c1d19]/90 px-4 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-400 focus:border-amber-400 focus:outline-none sm:w-80"
+            className="w-full rounded-xl border border-amber-300/20 bg-[#0c0e13]/90 px-4 py-2.5 text-sm text-stone-100 placeholder:text-stone-500 focus:border-amber-300/60 focus:outline-none sm:w-80"
           />
         </div>
 
@@ -1481,13 +1488,13 @@ export default function HomePage() {
             return (
               <article
                 key={watch.id}
-                className="flex flex-col justify-between rounded-2xl border border-amber-400/20 bg-[#0b1916]/90 p-3 shadow-xl backdrop-blur-sm sm:p-4"
+                className="flex flex-col justify-between rounded-2xl border border-amber-300/15 bg-gradient-to-b from-[#101218]/95 to-[#090a0d]/95 p-3 shadow-[0_14px_40px_rgba(0,0,0,0.5)] backdrop-blur-sm transition hover:border-amber-300/35 sm:p-4"
               >
                 <div>
                   <button
                     type="button"
                     onClick={() => openModal(watch)}
-                    className="group relative mb-3 block aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-900"
+                    className="group relative mb-3 block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#0d0f14]"
                   >
                     <img
                       src={cardImage}
@@ -1495,38 +1502,38 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <span
-                      className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold sm:px-2.5 sm:py-1 sm:text-xs ${
+                      className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-xs ${
                         watch.badgeStyle === "gold"
-                          ? "bg-amber-400 text-neutral-950"
-                          : "bg-[#091512]/90 text-amber-100"
+                          ? "border border-amber-200/50 bg-[#090a0d]/85 text-amber-200 backdrop-blur-sm"
+                          : "border border-white/10 bg-[#090a0d]/85 text-stone-200 backdrop-blur-sm"
                       }`}
                     >
                       {watch.badge}
                     </span>
-                    <span className="absolute bottom-2 right-2 rounded-lg bg-black/75 px-2 py-0.5 text-[10px] text-amber-100 sm:text-[11px]">
+                    <span className="absolute bottom-2 right-2 rounded-lg border border-amber-300/20 bg-black/75 px-2 py-0.5 text-[10px] text-amber-100 sm:text-[11px]">
                       Ətraflı bax
                     </span>
                   </button>
 
-                  <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-amber-300 sm:text-[11px]">
+                  <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-300/85 sm:text-[11px]">
                     {watch.brand}
                   </p>
-                  <h2 className="mt-0.5 line-clamp-2 text-xs font-bold leading-snug text-white sm:text-base">
+                  <h2 className="mt-0.5 line-clamp-2 text-xs font-semibold leading-snug text-stone-100 sm:text-base">
                     {watch.name}
                   </h2>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-neutral-300/80 sm:text-xs">
+                  <p className="mt-1 line-clamp-2 text-[11px] text-stone-400 sm:text-xs">
                     {watch.specs}
                   </p>
                   {watch.promoText && (
-                    <p className="mt-1 text-[11px] font-semibold text-amber-300 sm:text-xs">
+                    <p className="mt-1 text-[11px] font-medium text-amber-200/90 sm:text-xs">
                       {watch.promoText}
                     </p>
                   )}
 
                   {watch.variants && watch.variants.length > 0 && (
                     <div className="mt-2.5">
-                      <p className="mb-1 truncate text-[10px] text-neutral-300/80 sm:text-[11px]">
-                        Rəng: <span className="text-amber-100">{activeVariant?.label}</span>
+                      <p className="mb-1 truncate text-[10px] text-stone-400 sm:text-[11px]">
+                        Rəng: <span className="text-stone-200">{activeVariant?.label}</span>
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {watch.variants.map((v, idx) => {
@@ -1543,7 +1550,7 @@ export default function HomePage() {
                                 }))
                               }
                               className={`h-5 w-5 rounded-full border-2 transition sm:h-6 sm:w-6 ${
-                                isActive ? "scale-110 border-amber-300" : "border-neutral-600"
+                                isActive ? "scale-110 border-amber-300" : "border-stone-700"
                               }`}
                               style={{ backgroundColor: v.swatch }}
                             />
@@ -1554,15 +1561,15 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <div className="mt-4 border-t border-amber-400/15 pt-2.5">
-                  <p className="text-sm font-extrabold text-amber-300 sm:text-lg">
+                <div className="mt-4 border-t border-amber-300/10 pt-2.5">
+                  <p className="text-sm font-bold text-amber-200 sm:text-lg">
                     {watch.price}
                   </p>
                   <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2">
                     <button
                       type="button"
                       onClick={() => addToCart(watch)}
-                      className="rounded-xl border border-amber-400/30 bg-[#0f2621] px-2.5 py-2 text-[11px] font-semibold text-amber-100 hover:border-amber-400 sm:text-xs"
+                      className="rounded-xl border border-amber-300/25 bg-white/[0.03] px-2.5 py-2 text-[11px] font-semibold text-amber-100 transition hover:border-amber-300/60 hover:bg-white/[0.06] sm:text-xs"
                     >
                       Səbətə at
                     </button>
@@ -1570,7 +1577,7 @@ export default function HomePage() {
                       href={buildSingleWaUrl(watch)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 px-2.5 py-2 text-center text-[11px] font-extrabold text-neutral-950 hover:brightness-105 sm:text-xs"
+                      className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-2.5 py-2 text-center text-[11px] font-bold text-neutral-950 transition hover:brightness-105 sm:text-xs"
                     >
                       WhatsApp
                     </a>
@@ -1588,19 +1595,19 @@ export default function HomePage() {
           {DELIVERY_FEATURES.map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl border border-amber-400/20 bg-[#0b1916]/90 p-5"
+              className="rounded-2xl border border-amber-300/15 bg-[#0c0e13]/90 p-5"
             >
-              <h3 className="text-base font-bold text-amber-300">{f.title}</h3>
-              <p className="mt-2 text-sm text-neutral-300/85">{f.text}</p>
+              <h3 className="text-base font-semibold text-amber-200">{f.title}</h3>
+              <p className="mt-2 text-sm text-stone-400">{f.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-amber-400/20 bg-[#060e0c]/95 py-8">
-        <div className="mx-auto max-w-6xl px-4 text-center text-xs text-neutral-400">
-          <p className="mb-2 text-amber-100/80">
+      <footer className="border-t border-amber-300/15 bg-[#050608]/95 py-8">
+        <div className="mx-auto max-w-6xl px-4 text-center text-xs text-stone-500">
+          <p className="mb-2 text-stone-300">
             Populyar brendlər: {POPULAR_WATCH_BRANDS.slice(0, 12).join(" · ")} və digərləri
           </p>
           <p>
@@ -1616,7 +1623,7 @@ export default function HomePage() {
           onClick={() => setActiveWatch(null)}
         >
           <div
-            className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-amber-400/30 bg-[#091613] p-5"
+            className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-amber-300/25 bg-[#0a0c10] p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {(() => {
@@ -1637,22 +1644,22 @@ export default function HomePage() {
                 <>
                   <div className="mb-3 flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs font-semibold text-amber-300">
+                      <p className="text-xs font-semibold tracking-wider text-amber-300/85">
                         {activeWatch.brand}
                       </p>
-                      <h3 className="text-lg font-bold text-white">{activeWatch.name}</h3>
+                      <h3 className="text-lg font-semibold text-stone-100">{activeWatch.name}</h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveWatch(null)}
-                      className="rounded-lg border border-amber-400/25 px-2.5 py-1 text-xs text-amber-100 hover:border-amber-400"
+                      className="rounded-lg border border-amber-300/20 px-2.5 py-1 text-xs text-stone-300 hover:border-amber-300/60 hover:text-white"
                     >
                       Bağla
                     </button>
                   </div>
 
                   <div
-                    className="relative mb-3 aspect-[4/3] overflow-hidden rounded-xl bg-neutral-900"
+                    className="relative mb-3 aspect-[4/3] overflow-hidden rounded-xl bg-[#0d0f14]"
                     onTouchStart={(e) => {
                       touchStartX.current = e.touches[0]?.clientX ?? null;
                     }}
@@ -1678,14 +1685,14 @@ export default function HomePage() {
                         <button
                           type="button"
                           onClick={goPrev}
-                          className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-amber-200 hover:bg-black"
+                          className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-amber-300/20 bg-black/70 px-3 py-1.5 text-sm text-amber-200 hover:bg-black"
                         >
                           ‹
                         </button>
                         <button
                           type="button"
                           onClick={goNext}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-amber-200 hover:bg-black"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-amber-300/20 bg-black/70 px-3 py-1.5 text-sm text-amber-200 hover:bg-black"
                         >
                           ›
                         </button>
@@ -1694,7 +1701,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setZoomed((z) => !z)}
-                      className="absolute bottom-2 right-2 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] text-amber-100"
+                      className="absolute bottom-2 right-2 rounded-lg border border-amber-300/20 bg-black/75 px-2.5 py-1 text-[11px] text-amber-100"
                     >
                       {zoomed ? "Kiçilt" : "Yaxınlaşdır"}
                     </button>
@@ -1711,7 +1718,7 @@ export default function HomePage() {
                             setModalGalleryIdx(i);
                           }}
                           className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 ${
-                            i === modalGalleryIdx ? "border-amber-400" : "border-neutral-800"
+                            i === modalGalleryIdx ? "border-amber-300" : "border-stone-800"
                           }`}
                         >
                           <img src={img} alt="" className="h-full w-full object-cover" />
@@ -1721,44 +1728,44 @@ export default function HomePage() {
                   )}
 
                   {activeVariant && (
-                    <p className="mb-2 text-xs font-semibold text-amber-300">
+                    <p className="mb-2 text-xs font-semibold text-amber-200">
                       Seçilmiş variant: {activeVariant.label}
                     </p>
                   )}
 
-                  <p className="text-sm leading-relaxed text-neutral-200">
+                  <p className="text-sm leading-relaxed text-stone-300">
                     {activeWatch.description}
                   </p>
 
-                  <dl className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-amber-400/20 bg-[#0d211d]/80 p-3 text-xs">
+                  <dl className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-amber-300/15 bg-white/[0.02] p-3 text-xs">
                     <div>
-                      <dt className="text-neutral-400">Mexanizm</dt>
-                      <dd className="font-medium text-amber-50">
+                      <dt className="text-stone-500">Mexanizm</dt>
+                      <dd className="font-medium text-stone-100">
                         {activeWatch.details.movement}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-neutral-400">Şüşə</dt>
-                      <dd className="font-medium text-amber-50">
+                      <dt className="text-stone-500">Şüşə</dt>
+                      <dd className="font-medium text-stone-100">
                         {activeWatch.details.glass}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-neutral-400">Material</dt>
-                      <dd className="font-medium text-amber-50">
+                      <dt className="text-stone-500">Material</dt>
+                      <dd className="font-medium text-stone-100">
                         {activeWatch.details.material}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-neutral-400">Kilid</dt>
-                      <dd className="font-medium text-amber-50">
+                      <dt className="text-stone-500">Kilid</dt>
+                      <dd className="font-medium text-stone-100">
                         {activeWatch.details.clasp}
                       </dd>
                     </div>
                   </dl>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-amber-400/15 pt-4">
-                    <span className="text-xl font-extrabold text-amber-300">
+                  <div className="mt-4 flex items-center justify-between border-t border-amber-300/15 pt-4">
+                    <span className="text-xl font-bold text-amber-200">
                       {activeWatch.price}
                     </span>
                     <div className="flex gap-2">
@@ -1768,7 +1775,7 @@ export default function HomePage() {
                           addToCart(activeWatch);
                           setActiveWatch(null);
                         }}
-                        className="rounded-xl border border-amber-400/35 px-4 py-2 text-xs font-semibold text-amber-100 hover:border-amber-400"
+                        className="rounded-xl border border-amber-300/25 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-amber-100 hover:border-amber-300/60"
                       >
                         Səbətə at
                       </button>
@@ -1776,7 +1783,7 @@ export default function HomePage() {
                         href={buildSingleWaUrl(activeWatch)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 px-4 py-2 text-xs font-extrabold text-neutral-950 hover:brightness-105"
+                        className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-4 py-2 text-xs font-bold text-neutral-950 hover:brightness-105"
                       >
                         WhatsApp
                       </a>
@@ -1796,23 +1803,23 @@ export default function HomePage() {
           onClick={() => setCartOpen(false)}
         >
           <aside
-            className="flex h-full w-full max-w-md flex-col justify-between border-l border-amber-400/25 bg-[#091613] p-5"
+            className="flex h-full w-full max-w-md flex-col justify-between border-l border-amber-300/20 bg-[#0a0c10] p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-y-auto pr-1">
-              <div className="mb-4 flex items-center justify-between border-b border-amber-400/20 pb-3">
-                <h3 className="text-lg font-bold text-white">Səbət ({totalCount})</h3>
+              <div className="mb-4 flex items-center justify-between border-b border-amber-300/15 pb-3">
+                <h3 className="text-lg font-semibold text-stone-100">Səbət ({totalCount})</h3>
                 <button
                   type="button"
                   onClick={() => setCartOpen(false)}
-                  className="rounded-lg border border-amber-400/25 px-2.5 py-1 text-xs text-amber-100 hover:border-amber-400"
+                  className="rounded-lg border border-amber-300/20 px-2.5 py-1 text-xs text-stone-300 hover:border-amber-300/60 hover:text-white"
                 >
                   Bağla
                 </button>
               </div>
 
               {cart.length === 0 ? (
-                <p className="py-10 text-center text-sm text-neutral-400">
+                <p className="py-10 text-center text-sm text-stone-500">
                   Səbət hələ boşdur.
                 </p>
               ) : (
@@ -1820,7 +1827,7 @@ export default function HomePage() {
                   {cart.map((item) => (
                     <li
                       key={item.key}
-                      className="flex gap-3 rounded-xl border border-amber-400/20 bg-[#0d211d]/80 p-3"
+                      className="flex gap-3 rounded-xl border border-amber-300/15 bg-white/[0.02] p-3"
                     >
                       <img
                         src={item.image}
@@ -1828,19 +1835,19 @@ export default function HomePage() {
                         className="h-16 w-14 rounded-lg object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-white">{item.name}</p>
+                        <p className="truncate text-sm font-semibold text-stone-100">{item.name}</p>
                         {item.variantLabel && (
-                          <p className="text-xs text-amber-200/80">{item.variantLabel}</p>
+                          <p className="text-xs text-stone-400">{item.variantLabel}</p>
                         )}
                         <div className="mt-2 flex items-center justify-between">
-                          <span className="text-xs font-bold text-amber-300">
+                          <span className="text-xs font-bold text-amber-200">
                             {(item.priceNum * item.qty).toFixed(2)} AZN
                           </span>
                           <div className="flex items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() => updateQty(item.key, -1)}
-                              className="h-6 w-6 rounded bg-[#16362f] text-xs font-bold text-amber-100"
+                              className="h-6 w-6 rounded bg-stone-800 text-xs font-bold text-stone-200"
                             >
                               -
                             </button>
@@ -1848,7 +1855,7 @@ export default function HomePage() {
                             <button
                               type="button"
                               onClick={() => updateQty(item.key, 1)}
-                              className="h-6 w-6 rounded bg-[#16362f] text-xs font-bold text-amber-100"
+                              className="h-6 w-6 rounded bg-stone-800 text-xs font-bold text-stone-200"
                             >
                               +
                             </button>
@@ -1861,10 +1868,10 @@ export default function HomePage() {
               )}
             </div>
 
-            <div className="border-t border-amber-400/20 pt-4">
+            <div className="border-t border-amber-300/15 pt-4">
               <div className="mb-3 flex items-center justify-between text-sm">
-                <span className="text-neutral-300">Cəmi məbləğ</span>
-                <span className="text-lg font-extrabold text-amber-300">
+                <span className="text-stone-400">Cəmi məbləğ</span>
+                <span className="text-lg font-bold text-amber-200">
                   {totalPrice.toFixed(2)} AZN
                 </span>
               </div>
@@ -1873,10 +1880,10 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-disabled={cart.length === 0}
-                className={`block w-full rounded-xl px-4 py-3 text-center text-sm font-extrabold transition ${
+                className={`block w-full rounded-xl px-4 py-3 text-center text-sm font-bold transition ${
                   cart.length > 0
-                    ? "bg-gradient-to-r from-amber-300 to-amber-500 text-neutral-950 hover:brightness-105"
-                    : "cursor-not-allowed bg-neutral-800 text-neutral-500"
+                    ? "bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 text-neutral-950 hover:brightness-105"
+                    : "cursor-not-allowed bg-stone-800 text-stone-500"
                 }`}
               >
                 Səbəti WhatsApp-da göndər
