@@ -1388,59 +1388,138 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Resmi vitrin Hero bölməsi */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="mx-auto flex max-w-4xl flex-col items-center rounded-3xl border border-amber-300/20 bg-gradient-to-b from-[#111318]/92 via-[#0a0c10]/95 to-[#07080b]/95 px-6 py-10 text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-md">
-          <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-amber-300/50 bg-[#0d0f14] p-1.5 ring-4 ring-amber-300/10">
-            <img
-              src={HERO_WATCH_IMAGE}
-              alt="WATCHAM"
-              className="h-full w-full rounded-full object-cover"
+      {/* Əsilzadə çərçivə + sallanan bəzəkli Hero bölməsi */}
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
+        <div className="relative mx-auto max-w-4xl rounded-3xl border border-amber-300/25 bg-gradient-to-b from-[#12141a]/95 via-[#0a0c10]/95 to-[#060709]/95 px-6 py-11 text-center shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-md sm:px-10">
+          {/* Yuxarı kənardan sallanan zərif qızılı bəzək (sol və sağ) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 150"
+            className="pointer-events-none absolute -top-1 left-5 h-28 w-24 text-amber-300/55 sm:left-10 sm:h-36 sm:w-28"
+            fill="none"
+          >
+            <path
+              d="M18 0V42M46 0V26M74 0V16"
+              stroke="currentColor"
+              strokeWidth="0.9"
+              strokeDasharray="2 3"
             />
-          </div>
+            <path
+              d="M18 42c-7 9-7 19 0 28 7-9 7-19 0-28zm28-16c-5 7-5 15 0 22 5-7 5-15 0-22zm28-10c-4 5-4 11 0 16 4-5 4-11 0-16z"
+              stroke="currentColor"
+              strokeWidth="1.1"
+            />
+            <circle cx="18" cy="77" r="2.3" fill="currentColor" />
+            <circle cx="46" cy="54" r="1.8" fill="currentColor" />
+            <path
+              d="M18 79v22m0 0-5 7m5-7 5 7"
+              stroke="currentColor"
+              strokeWidth="0.9"
+            />
+          </svg>
 
-          <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-amber-300/80">
-            WATCHAM · Məmmədov Əli
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-stone-100 sm:text-5xl">
-            Zaman və Dəqiqlik{" "}
-            <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
-              Şedevrləri
-            </span>
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-400">
-            Saffir və mineral şüşə, paslanmaz polad korpuslar və mexaniki dəqiqlik.
-            Gəncə, Bakı və bütün bölgələrə sürətli çatdırılma ·{" "}
-            <span className="font-medium text-amber-200/90">{WHATSAPP_DISPLAY}</span>
-          </p>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 150"
+            className="pointer-events-none absolute -top-1 right-5 h-28 w-24 -scale-x-100 text-amber-300/55 sm:right-10 sm:h-36 sm:w-28"
+            fill="none"
+          >
+            <path
+              d="M18 0V42M46 0V26M74 0V16"
+              stroke="currentColor"
+              strokeWidth="0.9"
+              strokeDasharray="2 3"
+            />
+            <path
+              d="M18 42c-7 9-7 19 0 28 7-9 7-19 0-28zm28-16c-5 7-5 15 0 22 5-7 5-15 0-22zm28-10c-4 5-4 11 0 16 4-5 4-11 0-16z"
+              stroke="currentColor"
+              strokeWidth="1.1"
+            />
+            <circle cx="18" cy="77" r="2.3" fill="currentColor" />
+            <circle cx="46" cy="54" r="1.8" fill="currentColor" />
+            <path
+              d="M18 79v22m0 0-5 7m5-7 5 7"
+              stroke="currentColor"
+              strokeWidth="0.9"
+            />
+          </svg>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#kataloq"
-              className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-lg shadow-amber-500/10 transition hover:brightness-105"
-            >
-              Kolleksiya
-            </a>
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                "Salam WATCHAM! Saat kolleksiyası haqqında məlumat almaq istəyirəm."
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-amber-300/30 bg-white/[0.03] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-100 transition hover:border-amber-300/70 hover:bg-white/[0.06]"
-            >
-              WhatsApp
-            </a>
-          </div>
+          {/* 4 küncdə incə qızılı filigran */}
+          <span className="pointer-events-none absolute left-3 top-3 h-6 w-6 rounded-tl-xl border-l-2 border-t-2 border-amber-300/65" />
+          <span className="pointer-events-none absolute right-3 top-3 h-6 w-6 rounded-tr-xl border-r-2 border-t-2 border-amber-300/65" />
+          <span className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 rounded-bl-xl border-b-2 border-l-2 border-amber-300/65" />
+          <span className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 rounded-br-xl border-b-2 border-r-2 border-amber-300/65" />
 
-          <div className="mt-6 flex items-center justify-center gap-6 text-xs text-stone-400">
-            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
-              Instagram: @watcham.az
-            </a>
-            <span className="text-amber-300/40">✦</span>
-            <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-amber-200">
-              TikTok: @watcham.az
-            </a>
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-amber-300/60 bg-[#0d0f14] p-1.5 ring-4 ring-amber-300/10 shadow-[0_0_35px_rgba(229,193,88,0.16)]">
+              <img
+                src={HERO_WATCH_IMAGE}
+                alt="WATCHAM"
+                className="h-full w-full rounded-full object-cover"
+              />
+            </div>
+
+            <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-amber-300/85">
+              WATCHAM · Məmmədov Əli
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-stone-100 sm:text-5xl">
+              Zaman və Dəqiqlik{" "}
+              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
+                Şedevrləri
+              </span>
+            </h1>
+
+            {/* İncə bəzəkli ayırıcı xətt */}
+            <div className="mt-4 flex w-56 items-center gap-3 text-amber-300/65">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/60" />
+              <span className="text-xs">❖</span>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/60" />
+            </div>
+
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-300/90">
+              Saffir və mineral şüşə, paslanmaz polad korpuslar və mexaniki dəqiqlik.
+              Gəncə, Bakı və bütün bölgələrə sürətli çatdırılma ·{" "}
+              <span className="font-medium text-amber-200">{WHATSAPP_DISPLAY}</span>
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#kataloq"
+                className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-lg shadow-amber-500/15 transition hover:brightness-105"
+              >
+                Kolleksiya
+              </a>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  "Salam WATCHAM! Saat kolleksiyası haqqında məlumat almaq istəyirəm."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl border border-amber-300/35 bg-white/[0.03] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-100 transition hover:border-amber-300/75 hover:bg-white/[0.06]"
+              >
+                WhatsApp
+              </a>
+            </div>
+
+            <div className="mt-6 flex items-center justify-center gap-6 text-xs text-stone-400">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-200"
+              >
+                Instagram: @watcham.az
+              </a>
+              <span className="text-amber-300/50">✦</span>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-200"
+              >
+                TikTok: @watcham.az
+              </a>
+            </div>
           </div>
         </div>
       </section>
