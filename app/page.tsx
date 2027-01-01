@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import WatchamVideoStrip from "./components/WatchamVideoStrip";
 
 const WHATSAPP_NUMBER = "994558202244";
@@ -1017,10 +1017,10 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
       },
     ],
   },
-  // YENİ ƏLAVƏ OLUNANLAR (VİTRİNDƏ ƏN YUXARIDA GÖRÜNƏCƏK)
+  // YENİ ƏLAVƏ OLUNANLAR (TƏMİZ ADLAR, # YOXDUR)
   {
     id: "watcham-classic-rect-leather-4990",
-    brand: "WATCHAM",
+    brand: "LONGINES & SEIKO & CARTIER",
     name: "KLASSİK DÜZBUCAQLI DƏRİ KƏMƏR SERİYASI",
     category: "Qol saatı",
     specs: "Kvars · Mineral şüşə · Timsah naxışlı dəri kəmər · 5 rəng seçimi",
@@ -1032,7 +1032,7 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
       clasp: "Klassik toqqa",
     },
     description:
-      "70 AZN yox, sadəcə 49.90 AZN. Düzbucaqlı korpuslu, timsah naxışlı dəri kəmərli seriya — 00, 97, 96, 95 və 94 variantları eyni kartda.",
+      "70 AZN yox, sadəcə 49.90 AZN. Düzbucaqlı korpuslu, timsah naxışlı dəri kəmərli seriya — 5 fərqli rəng və korpus seçimi eyni kartda.",
     price: "49.90 AZN",
     promoText: "70 AZN yox, sadəcə 49.90 AZN",
     badge: "5 rəng seçimi",
@@ -1047,31 +1047,31 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
     ],
     variants: [
       {
-        label: "00 · Qızılı / Göy / Qəhvəyi dəri",
+        label: "Qızılı / Göy / Qəhvəyi dəri",
         swatch: "#7c4a2d",
         image: watchSrc("5312357397189829500.jpg"),
         gallery: [watchSrc("5312357397189829500.jpg")],
       },
       {
-        label: "97 · Polad / Yaşıl / Qara dəri",
+        label: "Polad / Yaşıl / Qara dəri",
         swatch: "#14532d",
         image: watchSrc("5312357397189829497.jpg"),
         gallery: [watchSrc("5312357397189829497.jpg")],
       },
       {
-        label: "96 · Qızılı / Gümüşü / Qara dəri",
+        label: "Qızılı / Gümüşü / Qara dəri",
         swatch: "#d4d4d8",
         image: watchSrc("5312357397189829496.jpg"),
         gallery: [watchSrc("5312357397189829496.jpg")],
       },
       {
-        label: "95 · Qızılı / Qara / Qara dəri",
+        label: "Qızılı / Qara / Qara dəri",
         swatch: "#d4af37",
         image: watchSrc("5312357397189829495.jpg"),
         gallery: [watchSrc("5312357397189829495.jpg")],
       },
       {
-        label: "94 · Polad / Göy / Qara dəri",
+        label: "Polad / Göy / Qara dəri",
         swatch: "#1e3a8a",
         image: watchSrc("5312357397189829494.jpg"),
         gallery: [watchSrc("5312357397189829494.jpg")],
@@ -1080,8 +1080,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   },
   {
     id: "watcham-model-93",
-    brand: "WATCHAM",
-    name: "AÇIQ MEXANİZMLİ POLAD MODEL (#93)",
+    brand: "TOURBILLON CHRONO",
+    name: "AÇIQ MEXANİZMLİ POLAD MODEL",
     category: "Kişi qol saatı",
     specs: "Mexanika · Polad korpus və qolbaq · Açıq balans pəncərəsi",
     details: {
@@ -1100,8 +1100,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   },
   {
     id: "watcham-model-92",
-    brand: "WATCHAM",
-    name: "QAŞLI ROSE GOLD SKELET (#92)",
+    brand: "SKELETON ROSE",
+    name: "QAŞLI ROSE GOLD SKELET",
     category: "Qol saatı",
     specs: "Mexanika · Qaşlı bezel · Rose gold qolbaq · Məhdud sayda",
     details: {
@@ -1121,8 +1121,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   },
   {
     id: "watcham-model-91",
-    brand: "WATCHAM",
-    name: "QARA SKELET METAL QOLBAQ (#91)",
+    brand: "CARTIER SKELETON",
+    name: "QARA SKELET METAL QOLBAQ",
     category: "Kişi qol saatı",
     specs: "Mexanika · Qara metal qolbaq · Tünd göy daxili halqa",
     details: {
@@ -1141,8 +1141,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   },
   {
     id: "watcham-model-85",
-    brand: "WATCHAM",
-    name: "TÜND GÖY AÇIQ BALANSLI DƏRİ KƏMƏR (#85)",
+    brand: "ORIENT AUTOMATIC",
+    name: "TÜND GÖY AÇIQ BALANSLI DƏRİ KƏMƏR",
     category: "Kişi qol saatı",
     specs: "Mexanika · Roma rəqəmləri · Qara timsah naxışlı dəri kəmər",
     details: {
@@ -1161,8 +1161,8 @@ const FEATURED_WATCHES_RAW: WatchItem[] = [
   },
   {
     id: "watcham-model-82",
-    brand: "WATCHAM",
-    name: "BAREL SİLİKON SPORT SKELET (#82)",
+    brand: "TONNEAU SPORT",
+    name: "BAREL SİLİKON SPORT SKELET",
     category: "Qol saatı",
     specs: "Kvars/Mexanika · Çəllək korpus · Silikon kəmər",
     details: {
@@ -1222,8 +1222,10 @@ export default function HomePage() {
   const [selectedVariantIdx, setSelectedVariantIdx] = useState<Record<string, number>>({});
   const [activeWatch, setActiveWatch] = useState<WatchItem | null>(null);
   const [modalGalleryIdx, setModalGalleryIdx] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const filteredWatches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -1330,6 +1332,7 @@ export default function HomePage() {
   const openModal = (watch: WatchItem) => {
     setActiveWatch(watch);
     setModalGalleryIdx(0);
+    setZoomed(false);
   };
 
   return (
@@ -1447,13 +1450,13 @@ export default function HomePage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Model, brend və ya kod axtar (00, 93, 92, 82)..."
+            placeholder="Marka və ya model axtar (Rolex, Hublot, Rado...)"
             className="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-4 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none sm:w-80"
           />
         </div>
 
-        {/* Məhsul kartları */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Mobil 2 sütun, planşet 2, masaüstü 3 */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {filteredWatches.map((watch) => {
             const activeVariant = getActiveVariant(watch);
             const cardImage = getCardImage(watch);
@@ -1461,13 +1464,13 @@ export default function HomePage() {
             return (
               <article
                 key={watch.id}
-                className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-950 p-4 shadow-sm"
+                className="flex flex-col justify-between rounded-2xl border border-neutral-800 bg-neutral-950 p-3 shadow-sm sm:p-4"
               >
                 <div>
                   <button
                     type="button"
                     onClick={() => openModal(watch)}
-                    className="group relative mb-4 block aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-900"
+                    className="group relative mb-3 block aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-900"
                   >
                     <img
                       src={cardImage}
@@ -1475,7 +1478,7 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <span
-                      className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                      className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:py-1 sm:text-xs ${
                         watch.badgeStyle === "gold"
                           ? "bg-amber-400 text-neutral-950"
                           : "bg-neutral-900/90 text-neutral-100"
@@ -1483,28 +1486,32 @@ export default function HomePage() {
                     >
                       {watch.badge}
                     </span>
-                    <span className="absolute bottom-3 right-3 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] text-neutral-200">
+                    <span className="absolute bottom-2 right-2 rounded-lg bg-black/75 px-2 py-0.5 text-[10px] text-neutral-200 sm:text-[11px]">
                       Ətraflı bax
                     </span>
                   </button>
 
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                    {watch.brand} · {watch.category}
+                  <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-amber-400 sm:text-[11px]">
+                    {watch.brand}
                   </p>
-                  <h2 className="mt-1 text-base font-bold leading-snug">{watch.name}</h2>
-                  <p className="mt-1 text-xs text-neutral-400">{watch.specs}</p>
+                  <h2 className="mt-0.5 line-clamp-2 text-xs font-bold leading-snug sm:text-base">
+                    {watch.name}
+                  </h2>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-neutral-400 sm:text-xs">
+                    {watch.specs}
+                  </p>
                   {watch.promoText && (
-                    <p className="mt-1.5 text-xs font-semibold text-amber-300">
+                    <p className="mt-1 text-[11px] font-semibold text-amber-300 sm:text-xs">
                       {watch.promoText}
                     </p>
                   )}
 
                   {watch.variants && watch.variants.length > 0 && (
-                    <div className="mt-3">
-                      <p className="mb-1.5 text-[11px] text-neutral-400">
-                        Seçim: <span className="text-neutral-200">{activeVariant?.label}</span>
+                    <div className="mt-2.5">
+                      <p className="mb-1 truncate text-[10px] text-neutral-400 sm:text-[11px]">
+                        Rəng: <span className="text-neutral-200">{activeVariant?.label}</span>
                       </p>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {watch.variants.map((v, idx) => {
                           const isActive = (selectedVariantIdx[watch.id] ?? 0) === idx;
                           return (
@@ -1518,7 +1525,7 @@ export default function HomePage() {
                                   [watch.id]: idx,
                                 }))
                               }
-                              className={`h-7 w-7 rounded-full border-2 transition ${
+                              className={`h-5 w-5 rounded-full border-2 transition sm:h-6 sm:w-6 ${
                                 isActive ? "scale-110 border-amber-400" : "border-neutral-700"
                               }`}
                               style={{ backgroundColor: v.swatch }}
@@ -1530,13 +1537,15 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <div className="mt-5 border-t border-neutral-800 pt-3">
-                  <p className="text-lg font-extrabold text-amber-400">{watch.price}</p>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="mt-4 border-t border-neutral-800 pt-2.5">
+                  <p className="text-sm font-extrabold text-amber-400 sm:text-lg">
+                    {watch.price}
+                  </p>
+                  <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2">
                     <button
                       type="button"
                       onClick={() => addToCart(watch)}
-                      className="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-xs font-semibold text-neutral-100 hover:border-amber-400"
+                      className="rounded-xl border border-neutral-700 bg-neutral-900 px-2.5 py-2 text-[11px] font-semibold text-neutral-100 hover:border-amber-400 sm:text-xs"
                     >
                       Səbətə at
                     </button>
@@ -1544,7 +1553,7 @@ export default function HomePage() {
                       href={buildSingleWaUrl(watch)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-xl bg-amber-400 px-3 py-2.5 text-center text-xs font-bold text-neutral-950 hover:bg-amber-300"
+                      className="rounded-xl bg-amber-400 px-2.5 py-2 text-center text-[11px] font-bold text-neutral-950 hover:bg-amber-300 sm:text-xs"
                     >
                       WhatsApp
                     </a>
@@ -1583,20 +1592,29 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* Məhsul Detal Modalı */}
+      {/* Məhsul Detal Modalı (Yaxınlaşdırma + Yana Sürüşdürmə) */}
       {activeWatch && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
           onClick={() => setActiveWatch(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-5"
+            className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-5"
             onClick={(e) => e.stopPropagation()}
           >
             {(() => {
               const gallery = getModalGallery(activeWatch);
               const currentImg = gallery[modalGalleryIdx] ?? gallery[0];
               const activeVariant = getActiveVariant(activeWatch);
+
+              const goNext = () => {
+                setZoomed(false);
+                setModalGalleryIdx((prev) => (prev + 1) % gallery.length);
+              };
+              const goPrev = () => {
+                setZoomed(false);
+                setModalGalleryIdx((prev) => (prev - 1 + gallery.length) % gallery.length);
+              };
 
               return (
                 <>
@@ -1616,12 +1634,53 @@ export default function HomePage() {
                     </button>
                   </div>
 
-                  <div className="mb-3 aspect-[4/3] overflow-hidden rounded-xl bg-neutral-900">
+                  <div
+                    className="relative mb-3 aspect-[4/3] overflow-hidden rounded-xl bg-neutral-900"
+                    onTouchStart={(e) => {
+                      touchStartX.current = e.touches[0]?.clientX ?? null;
+                    }}
+                    onTouchEnd={(e) => {
+                      if (touchStartX.current === null || zoomed) return;
+                      const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+                      const diff = touchStartX.current - endX;
+                      if (diff > 45 && gallery.length > 1) goNext();
+                      if (diff < -45 && gallery.length > 1) goPrev();
+                      touchStartX.current = null;
+                    }}
+                  >
                     <img
                       src={currentImg}
                       alt={activeWatch.name}
-                      className="h-full w-full object-cover"
+                      onClick={() => setZoomed((z) => !z)}
+                      className={`h-full w-full cursor-zoom-in object-cover transition-transform duration-300 ${
+                        zoomed ? "scale-150 cursor-zoom-out" : "scale-100"
+                      }`}
                     />
+                    {gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={goPrev}
+                          className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-white hover:bg-black"
+                        >
+                          ‹
+                        </button>
+                        <button
+                          type="button"
+                          onClick={goNext}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-sm text-white hover:bg-black"
+                        >
+                          ›
+                        </button>
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setZoomed((z) => !z)}
+                      className="absolute bottom-2 right-2 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] text-neutral-200"
+                    >
+                      {zoomed ? "Kiçilt" : "Yaxınlaşdır"}
+                    </button>
                   </div>
 
                   {gallery.length > 1 && (
@@ -1630,7 +1689,10 @@ export default function HomePage() {
                         <button
                           key={img}
                           type="button"
-                          onClick={() => setModalGalleryIdx(i)}
+                          onClick={() => {
+                            setZoomed(false);
+                            setModalGalleryIdx(i);
+                          }}
                           className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 ${
                             i === modalGalleryIdx ? "border-amber-400" : "border-neutral-800"
                           }`}
