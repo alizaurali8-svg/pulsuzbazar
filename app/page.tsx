@@ -16,13 +16,14 @@ const SOCIAL_LINKS = {
 };
 
 const OBSIDIAN_LUXURY_BG: CSSProperties = {
-  backgroundColor: "#060709",
+  backgroundColor: "#090806",
   backgroundImage: `
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 65%),
-    radial-gradient(circle at 12% 28%, rgba(16, 185, 129, 0.05), transparent 45%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e5c158' stroke-opacity='0.065' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='38' stroke-dasharray='2 4'/%3E%3Cpath d='M60 12v8M60 100v8M12 60h8M100 60h8'/%3E%3Cpath d='M60 60l18-14M60 60l-11-22' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E")
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(234, 179, 8, 0.22), transparent 62%),
+    radial-gradient(circle at 15% 45%, rgba(217, 119, 6, 0.14), transparent 50%),
+    radial-gradient(circle at 88% 78%, rgba(250, 204, 21, 0.12), transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23f5c84c' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle cx='70' cy='70' r='50'/%3E%3Ccircle cx='70' cy='70' r='36' stroke-dasharray='3 4'/%3E%3Cpath d='M70 10v12M70 118v12M10 70h12M118 70h12'/%3E%3Cpath d='M28 28l9 9M103 103l9 9M112 28l-9 9M37 103l-9 9'/%3E%3Cpath d='M70 70l22-16M70 70l-12-26' stroke-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E")
   `,
-  backgroundSize: "100% 100%, 100% 100%, 120px 120px",
+  backgroundSize: "100% 100%, 100% 100%, 100% 100%, 140px 140px",
 };
 
 const ROLEX_FILES = {
@@ -1346,9 +1347,83 @@ export default function HomePage() {
   };
 
   return (
-    <main style={OBSIDIAN_LUXURY_BG} className="min-h-screen text-stone-100">
+    <main
+      style={OBSIDIAN_LUXURY_BG}
+      className="watcham-bg-motion relative min-h-screen overflow-x-clip text-stone-100"
+    >
+      {/* Hərəkət edən qızılı naxışlar və ornamentlər (arxa fon) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        {/* Yuxarı sol fırlanan qızılı siferblat filiqranı */}
+        <svg
+          viewBox="0 0 240 240"
+          className="watcham-spin-slow absolute -left-24 top-20 h-64 w-64 text-amber-300/20 sm:h-80 sm:w-80"
+          fill="none"
+        >
+          <circle cx="120" cy="120" r="102" stroke="currentColor" strokeWidth="1" strokeDasharray="5 7" />
+          <circle cx="120" cy="120" r="76" stroke="currentColor" strokeWidth="0.9" />
+          <path
+            d="M120 12v18M120 210v18M12 120h18M210 120h18M44 44l14 14M182 182l14 14M196 44l-14 14M58 182l-14 14"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+          <path d="M120 120l48-34M120 120l-26-58" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+
+        {/* Orta sağ əks istiqamətdə fırlanan qızılı naxış */}
+        <svg
+          viewBox="0 0 240 240"
+          className="watcham-spin-reverse absolute -right-28 top-[44%] h-72 w-72 text-amber-400/20 sm:h-96 sm:w-96"
+          fill="none"
+        >
+          <circle cx="120" cy="120" r="108" stroke="currentColor" strokeWidth="1" strokeDasharray="2 6" />
+          <circle cx="120" cy="120" r="84" stroke="currentColor" strokeWidth="0.8" />
+          <path
+            d="M120 8v16M120 216v16M8 120h16M216 120h16"
+            stroke="currentColor"
+            strokeWidth="1.4"
+          />
+          <polygon points="120,26 146,120 120,214 94,120" stroke="currentColor" strokeWidth="0.9" />
+        </svg>
+
+        {/* Aşağı sol qızılı filigran */}
+        <svg
+          viewBox="0 0 240 240"
+          className="watcham-spin-slow absolute -bottom-24 left-6 h-64 w-64 text-amber-300/15"
+          fill="none"
+        >
+          <circle cx="120" cy="120" r="95" stroke="currentColor" strokeWidth="1" strokeDasharray="6 8" />
+          <circle cx="120" cy="120" r="54" stroke="currentColor" strokeWidth="0.9" />
+        </svg>
+
+        {/* Üzən qızılı ulduz/almaz parıltıları */}
+        <span
+          className="watcham-float-gold absolute left-[12%] top-[28%] text-lg text-amber-300"
+          style={{ animationDelay: "0s" }}
+        >
+          ✦
+        </span>
+        <span
+          className="watcham-float-gold absolute right-[14%] top-[36%] text-xl text-amber-200"
+          style={{ animationDelay: "1.8s" }}
+        >
+          ❖
+        </span>
+        <span
+          className="watcham-float-gold absolute left-[22%] top-[68%] text-base text-amber-400"
+          style={{ animationDelay: "3.1s" }}
+        >
+          ✦
+        </span>
+        <span
+          className="watcham-float-gold absolute right-[20%] top-[78%] text-lg text-amber-300"
+          style={{ animationDelay: "4.4s" }}
+        >
+          ✧
+        </span>
+      </div>
+
       {/* Üst başlıq */}
-      <header className="sticky top-0 z-30 border-b border-amber-300/15 bg-[#060709]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-amber-300/20 bg-[#090806]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 overflow-hidden rounded-full border border-amber-300/60 bg-[#0d0f14] shadow-md">
@@ -1365,7 +1440,7 @@ export default function HomePage() {
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-xl border border-amber-300/20 bg-white/[0.03] px-3 py-2 text-xs text-stone-200 transition hover:border-amber-300/60 sm:inline-block"
+              className="hidden rounded-xl border border-amber-300/25 bg-amber-400/[0.05] px-3 py-2 text-xs text-stone-200 transition hover:border-amber-300/65 sm:inline-block"
             >
               Instagram
             </a>
@@ -1373,14 +1448,14 @@ export default function HomePage() {
               href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-xl border border-amber-300/20 bg-white/[0.03] px-3 py-2 text-xs text-stone-200 transition hover:border-amber-300/60 sm:inline-block"
+              className="hidden rounded-xl border border-amber-300/25 bg-amber-400/[0.05] px-3 py-2 text-xs text-stone-200 transition hover:border-amber-300/65 sm:inline-block"
             >
               TikTok
             </a>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-4 py-2 text-xs font-bold tracking-[0.16em] text-neutral-950 shadow-lg shadow-amber-500/10 transition hover:brightness-105"
+              className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-4 py-2 text-xs font-bold tracking-[0.16em] text-neutral-950 shadow-lg shadow-amber-500/15 transition hover:brightness-105"
             >
               SƏBƏT ({totalCount})
             </button>
@@ -1389,13 +1464,13 @@ export default function HomePage() {
       </header>
 
       {/* Əsilzadə çərçivə + sallanan bəzəkli Hero bölməsi */}
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
-        <div className="relative mx-auto max-w-4xl rounded-3xl border border-amber-300/25 bg-gradient-to-b from-[#12141a]/95 via-[#0a0c10]/95 to-[#060709]/95 px-6 py-11 text-center shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-md sm:px-10">
+      <section className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:py-12">
+        <div className="relative mx-auto max-w-4xl rounded-3xl border border-amber-300/30 bg-gradient-to-b from-[#17130c]/92 via-[#0d0b08]/92 to-[#080705]/95 px-6 py-11 text-center shadow-[0_24px_80px_rgba(0,0,0,0.75)] backdrop-blur-md sm:px-10">
           {/* Yuxarı kənardan sallanan zərif qızılı bəzək (sol və sağ) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 120 150"
-            className="pointer-events-none absolute -top-1 left-5 h-28 w-24 text-amber-300/55 sm:left-10 sm:h-36 sm:w-28"
+            className="pointer-events-none absolute -top-1 left-5 h-28 w-24 text-amber-300/60 sm:left-10 sm:h-36 sm:w-28"
             fill="none"
           >
             <path
@@ -1421,7 +1496,7 @@ export default function HomePage() {
           <svg
             aria-hidden="true"
             viewBox="0 0 120 150"
-            className="pointer-events-none absolute -top-1 right-5 h-28 w-24 -scale-x-100 text-amber-300/55 sm:right-10 sm:h-36 sm:w-28"
+            className="pointer-events-none absolute -top-1 right-5 h-28 w-24 -scale-x-100 text-amber-300/60 sm:right-10 sm:h-36 sm:w-28"
             fill="none"
           >
             <path
@@ -1445,13 +1520,13 @@ export default function HomePage() {
           </svg>
 
           {/* 4 küncdə incə qızılı filigran */}
-          <span className="pointer-events-none absolute left-3 top-3 h-6 w-6 rounded-tl-xl border-l-2 border-t-2 border-amber-300/65" />
-          <span className="pointer-events-none absolute right-3 top-3 h-6 w-6 rounded-tr-xl border-r-2 border-t-2 border-amber-300/65" />
-          <span className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 rounded-bl-xl border-b-2 border-l-2 border-amber-300/65" />
-          <span className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 rounded-br-xl border-b-2 border-r-2 border-amber-300/65" />
+          <span className="pointer-events-none absolute left-3 top-3 h-6 w-6 rounded-tl-xl border-l-2 border-t-2 border-amber-300/70" />
+          <span className="pointer-events-none absolute right-3 top-3 h-6 w-6 rounded-tr-xl border-r-2 border-t-2 border-amber-300/70" />
+          <span className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 rounded-bl-xl border-b-2 border-l-2 border-amber-300/70" />
+          <span className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 rounded-br-xl border-b-2 border-r-2 border-amber-300/70" />
 
           <div className="relative z-10 flex flex-col items-center">
-            <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-amber-300/60 bg-[#0d0f14] p-1.5 ring-4 ring-amber-300/10 shadow-[0_0_35px_rgba(229,193,88,0.16)]">
+            <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-amber-300/60 bg-[#0d0f14] p-1.5 ring-4 ring-amber-300/15 shadow-[0_0_35px_rgba(229,193,88,0.2)]">
               <img
                 src={HERO_WATCH_IMAGE}
                 alt="WATCHAM"
@@ -1459,7 +1534,7 @@ export default function HomePage() {
               />
             </div>
 
-            <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-amber-300/85">
+            <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-amber-300/90">
               WATCHAM · Məmmədov Əli
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-stone-100 sm:text-5xl">
@@ -1470,10 +1545,10 @@ export default function HomePage() {
             </h1>
 
             {/* İncə bəzəkli ayırıcı xətt */}
-            <div className="mt-4 flex w-56 items-center gap-3 text-amber-300/65">
-              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/60" />
+            <div className="mt-4 flex w-56 items-center gap-3 text-amber-300/70">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/65" />
               <span className="text-xs">❖</span>
-              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/60" />
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/65" />
             </div>
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-300/90">
@@ -1485,7 +1560,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#kataloq"
-                className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-lg shadow-amber-500/15 transition hover:brightness-105"
+                className="rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-lg shadow-amber-500/20 transition hover:brightness-105"
               >
                 Kolleksiya
               </a>
@@ -1495,7 +1570,7 @@ export default function HomePage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-amber-300/35 bg-white/[0.03] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-100 transition hover:border-amber-300/75 hover:bg-white/[0.06]"
+                className="rounded-xl border border-amber-300/40 bg-amber-400/[0.06] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-100 transition hover:border-amber-300/80 hover:bg-amber-400/[0.12]"
               >
                 WhatsApp
               </a>
@@ -1510,7 +1585,7 @@ export default function HomePage() {
               >
                 Instagram: @watcham.az
               </a>
-              <span className="text-amber-300/50">✦</span>
+              <span className="text-amber-300/60">✦</span>
               <a
                 href={SOCIAL_LINKS.tiktok}
                 target="_blank"
@@ -1525,12 +1600,12 @@ export default function HomePage() {
       </section>
 
       {/* Video bölməsi */}
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="relative z-10 mx-auto max-w-6xl px-4">
         <WatchamVideoStrip />
       </div>
 
       {/* Axtarış və kateqoriyalar */}
-      <section id="kataloq" className="mx-auto max-w-6xl px-4 py-10">
+      <section id="kataloq" className="relative z-10 mx-auto max-w-6xl px-4 py-10">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (
@@ -1541,7 +1616,7 @@ export default function HomePage() {
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                   category === cat
                     ? "bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 text-neutral-950"
-                    : "border border-amber-300/15 bg-[#0c0e13]/90 text-stone-300 hover:border-amber-300/45"
+                    : "border border-amber-300/20 bg-[#120f0a]/90 text-stone-300 hover:border-amber-300/55"
                 }`}
               >
                 {cat}
@@ -1554,7 +1629,7 @@ export default function HomePage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Marka və ya model axtar (Rolex, Hublot, Rado...)"
-            className="w-full rounded-xl border border-amber-300/20 bg-[#0c0e13]/90 px-4 py-2.5 text-sm text-stone-100 placeholder:text-stone-500 focus:border-amber-300/60 focus:outline-none sm:w-80"
+            className="w-full rounded-xl border border-amber-300/25 bg-[#120f0a]/90 px-4 py-2.5 text-sm text-stone-100 placeholder:text-stone-500 focus:border-amber-300/65 focus:outline-none sm:w-80"
           />
         </div>
 
@@ -1567,7 +1642,7 @@ export default function HomePage() {
             return (
               <article
                 key={watch.id}
-                className="flex flex-col justify-between rounded-2xl border border-amber-300/15 bg-gradient-to-b from-[#101218]/95 to-[#090a0d]/95 p-3 shadow-[0_14px_40px_rgba(0,0,0,0.5)] backdrop-blur-sm transition hover:border-amber-300/35 sm:p-4"
+                className="flex flex-col justify-between rounded-2xl border border-amber-300/20 bg-gradient-to-b from-[#16120b]/95 to-[#0b0906]/95 p-3 shadow-[0_14px_40px_rgba(0,0,0,0.55)] backdrop-blur-sm transition hover:border-amber-300/45 sm:p-4"
               >
                 <div>
                   <button
@@ -1589,7 +1664,7 @@ export default function HomePage() {
                     >
                       {watch.badge}
                     </span>
-                    <span className="absolute bottom-2 right-2 rounded-lg border border-amber-300/20 bg-black/75 px-2 py-0.5 text-[10px] text-amber-100 sm:text-[11px]">
+                    <span className="absolute bottom-2 right-2 rounded-lg border border-amber-300/25 bg-black/75 px-2 py-0.5 text-[10px] text-amber-100 sm:text-[11px]">
                       Ətraflı bax
                     </span>
                   </button>
@@ -1640,7 +1715,7 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <div className="mt-4 border-t border-amber-300/10 pt-2.5">
+                <div className="mt-4 border-t border-amber-300/15 pt-2.5">
                   <p className="text-sm font-bold text-amber-200 sm:text-lg">
                     {watch.price}
                   </p>
@@ -1648,7 +1723,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => addToCart(watch)}
-                      className="rounded-xl border border-amber-300/25 bg-white/[0.03] px-2.5 py-2 text-[11px] font-semibold text-amber-100 transition hover:border-amber-300/60 hover:bg-white/[0.06] sm:text-xs"
+                      className="rounded-xl border border-amber-300/30 bg-amber-400/[0.05] px-2.5 py-2 text-[11px] font-semibold text-amber-100 transition hover:border-amber-300/65 hover:bg-amber-400/[0.1] sm:text-xs"
                     >
                       Səbətə at
                     </button>
@@ -1669,12 +1744,12 @@ export default function HomePage() {
       </section>
 
       {/* Çatdırılma və üstünlüklər */}
-      <section className="mx-auto max-w-6xl px-4 py-10">
+      <section className="relative z-10 mx-auto max-w-6xl px-4 py-10">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {DELIVERY_FEATURES.map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl border border-amber-300/15 bg-[#0c0e13]/90 p-5"
+              className="rounded-2xl border border-amber-300/20 bg-[#120f0a]/90 p-5"
             >
               <h3 className="text-base font-semibold text-amber-200">{f.title}</h3>
               <p className="mt-2 text-sm text-stone-400">{f.text}</p>
@@ -1684,7 +1759,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-amber-300/15 bg-[#050608]/95 py-8">
+      <footer className="relative z-10 border-t border-amber-300/20 bg-[#080705]/95 py-8">
         <div className="mx-auto max-w-6xl px-4 text-center text-xs text-stone-500">
           <p className="mb-2 text-stone-300">
             Populyar brendlər: {POPULAR_WATCH_BRANDS.slice(0, 12).join(" · ")} və digərləri
@@ -1702,7 +1777,7 @@ export default function HomePage() {
           onClick={() => setActiveWatch(null)}
         >
           <div
-            className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-amber-300/25 bg-[#0a0c10] p-5 shadow-2xl"
+            className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-amber-300/30 bg-[#0e0c08] p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {(() => {
@@ -1882,7 +1957,7 @@ export default function HomePage() {
           onClick={() => setCartOpen(false)}
         >
           <aside
-            className="flex h-full w-full max-w-md flex-col justify-between border-l border-amber-300/20 bg-[#0a0c10] p-5"
+            className="flex h-full w-full max-w-md flex-col justify-between border-l border-amber-300/20 bg-[#0e0c08] p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-y-auto pr-1">
